@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title description">
   <title id="title">Drop the Act</title>
-  <desc id="description">Less theater. Straight answers. Four lines for your coding agent. An abstract four-line instruction file accompanies the project wordmark.</desc>
+  <desc id="description">Less defensive. More human. Conversation rules for Codex. An abstract instruction file accompanies the project wordmark.</desc>
   <rect width="1280" height="420" rx="24" fill="#f8faff"/>
   <path d="M784 0h472a24 24 0 0 1 24 24v372a24 24 0 0 1-24 24H784Z" fill="#edf3ff"/>
   <g fill="#2457f5" transform="translate(58 43)">
@@ -11,9 +11,9 @@
   </g>
   <g font-family="Segoe UI, Arial, sans-serif" fill="#17243b">
     <text x="112" y="69" font-size="26" font-weight="650" letter-spacing="-.6">Drop the Act</text>
-    <text x="58" y="188" font-size="62" font-weight="650" letter-spacing="-2.5">Less theater.</text>
-    <text x="58" y="260" font-size="62" font-weight="650" letter-spacing="-2.5">Straight answers.</text>
-    <text x="61" y="323" font-size="23" fill="#53637c">Four lines for your coding agent.</text>
+    <text x="58" y="188" font-size="62" font-weight="650" letter-spacing="-2.5">Less defensive.</text>
+    <text x="58" y="260" font-size="62" font-weight="650" letter-spacing="-2.5">More human.</text>
+    <text x="61" y="323" font-size="23" fill="#53637c">Conversation rules for Codex.</text>
   </g>
   <rect x="831" y="82" width="386" height="284" rx="15" fill="#dae6fc"/>
   <rect x="823" y="70" width="386" height="284" rx="15" fill="#fff" stroke="#d7e1f1"/>
@@ -22,7 +22,7 @@
     <path d="M848 87h11l6 6v14h-17Z"/>
     <path d="M859 87v6h6"/>
   </g>
-  <text x="879" y="103" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#17243b">four-lines.md</text>
+  <text x="879" y="103" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#17243b">conversation.md</text>
   <g font-family="Consolas, monospace" font-size="14" fill="#677a96">
     <text x="848" y="157">1</text>
     <text x="848" y="209">2</text>

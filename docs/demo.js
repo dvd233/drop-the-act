@@ -7,9 +7,9 @@
   const languageLinks = [...document.querySelectorAll('[data-language-link]')]
     .map(link => ({ link, base: link.getAttribute('href').split('#')[0] }));
 
-  function fragmentId() {
+  function fragmentId(hash = window.location.hash) {
     try {
-      return decodeURIComponent(window.location.hash.slice(1));
+      return decodeURIComponent(hash.slice(1));
     } catch {
       return '';
     }
@@ -29,6 +29,24 @@
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
     });
+  }
+
+  function revealTarget(target) {
+    if (!target) return false;
+    const panel = target.closest('[data-case-panel]');
+    let changed = false;
+    if (panels.includes(panel)) {
+      changed = panel.hidden;
+      selectCase(panel.id);
+    }
+    // A fragment can point inside an archived case or a nested disclosure.
+    for (let element = target; element; element = element.parentElement) {
+      if (element.tagName === 'DETAILS' && !element.open) {
+        element.open = true;
+        changed = true;
+      }
+    }
+    return changed;
   }
 
   function navigateTab(tab) {
@@ -80,23 +98,26 @@
     selectCase(panels.some(panel => panel.id === fragmentId()) ? fragmentId() : panels[0].id);
   }
 
-  // Reveal a linked panel before the browser follows a normal page anchor.
+  // Reveal hidden ancestors before the browser follows a normal page anchor.
   document.addEventListener('click', event => {
     const anchor = event.target.closest('a[href^="#"]');
     if (!anchor || event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    selectCase(anchor.getAttribute('href').slice(1));
+    revealTarget(document.getElementById(fragmentId(anchor.getAttribute('href'))));
   });
 
   window.addEventListener('hashchange', () => {
     const target = window.location.hash
-      ? panels.find(panel => panel.id === fragmentId())
+      ? document.getElementById(fragmentId())
       : panels[0];
-    const wasHidden = target?.hidden;
-    selectCase(target?.id);
+    const wasHidden = revealTarget(target);
     updateLanguageLinks();
     if (wasHidden && window.location.hash) target.scrollIntoView({ block: 'start' });
   });
+  const initialTarget = document.getElementById(fragmentId());
+  if (revealTarget(initialTarget) && window.location.hash) {
+    initialTarget.scrollIntoView({ block: 'start' });
+  }
   updateLanguageLinks();
 
   const copyStatus = document.getElementById('copy-status');
@@ -124,6 +145,7 @@
       } catch {
         if (operation !== latestCopy) return;
         // A denied clipboard request must not be presented as a successful copy.
+        revealTarget(target);
         target.tabIndex = -1;
         target.focus({ preventScroll: true });
         const range = document.createRange();

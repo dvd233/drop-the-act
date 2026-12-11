@@ -45,14 +45,11 @@
         <header class="section-heading"><h2 id="demo-title">$demo_title</h2><p>$demo_description</p></header>
         <div class="workbench">
           <nav class="case-tabs" data-case-tabs aria-label="$nav_demo">
-            <a data-case-tab id="tab-changed-file" href="#changed-file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8zm0 0v5h5M8 12h8m-8 4h5"/></svg>$tab_changed</a>
-            <a data-case-tab id="tab-ship-normal" href="#ship-normal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 2 2 4-4m3 2h7M4 17h6m3 0h7"/></svg>$tab_normal</a>
-            <a data-case-tab id="tab-ship-full" href="#ship-full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 2 2 4-4m3 2h7M4 17l2 2 4-4m3 2h7"/></svg>$tab_full</a>
-            <a data-case-tab id="tab-explain" href="#explain"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M8 8l4 4m0-4-4 4"/></svg>$tab_explain</a>
+            $conversation_tabs
           </nav>
-          <div class="case-panels">$cases</div>
+          <div class="case-panels">$conversation_cases</div>
         </div>
-        <p class="demo-note"><span class="note-symbol" aria-hidden="true">i</span>$human_status<a href="$text_url">$text_version</a></p>
+        <p class="demo-note">$recorded<a href="conversation-cases.json">$source_records</a></p>
       </div>
     </section>
     <section class="principles-section wrap" id="principles" aria-labelledby="principles-title">
@@ -70,7 +67,7 @@
             <div class="code-heading"><span>AGENTS.md</span><span>Markdown</span></div>
             <p class="install-label">$install_label</p>
             <pre id="setup-rules" class="rule-code" lang="zh-CN">$setup_rules</pre>
-            <div class="copy-row"><button class="button button-primary enhanced-only" type="button" data-copy="setup-rules" data-idle="$copy_rules" data-success="$copied">$copy_rules</button><a href="https://github.com/dvd233/drop-the-act/blob/main/rules/four-lines.md">$nav_source</a></div>
+            <div class="copy-row"><button class="button button-primary enhanced-only" type="button" data-copy="setup-rules" data-idle="$copy_rules" data-success="$copied">$copy_rules</button><a href="https://github.com/dvd233/drop-the-act/blob/main/rules/conversation.md">$nav_source</a></div>
             <p class="install-note">$install_note</p>
           </div>
           <ol class="setup-steps">
@@ -85,9 +82,10 @@
     </section>
     <section class="source-section wrap" id="source" aria-labelledby="source-title">
       <header class="section-heading"><h2 id="source-title">$source_title</h2><p>$source_description</p></header>
+      <details class="technical-archive" id="technical"><summary>$legacy_title</summary><p>$legacy_description</p><div class="legacy-cases">$cases</div><a href="$text_url">$text_version</a></details>
       <div class="source-grid">
-        <a class="source-link" href="https://github.com/dvd233/drop-the-act/blob/main/replay/README.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5m8 0h6"/></svg><h3>$source_replay</h3><p>$source_replay_note</p><span aria-hidden="true">↗</span></a>
-        <a class="source-link" href="https://github.com/dvd233/drop-the-act/blob/main/docs/cases.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8m-8 5h8m-8 5h5"/></svg><h3>$source_records</h3><p>$source_records_note</p><span aria-hidden="true">↗</span></a>
+        <a class="source-link" href="https://github.com/dvd233/drop-the-act/blob/main/docs/conversation-method.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5m8 0h6"/></svg><h3>$source_replay</h3><p>$source_replay_note</p><span aria-hidden="true">↗</span></a>
+        <a class="source-link" href="conversation-cases.json"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8m-8 5h8m-8 5h5"/></svg><h3>$source_records</h3><p>$source_records_note</p><span aria-hidden="true">↗</span></a>
         <a class="source-link" href="https://github.com/dvd233/drop-the-act/issues/new?template=reproducible-case.yml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h5"/></svg><h3>$source_feedback</h3><p>$source_feedback_note</p><span aria-hidden="true">↗</span></a>
       </div>
     </section>

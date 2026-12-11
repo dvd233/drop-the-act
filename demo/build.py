@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 from string import Template
+from conversation import render_conversation, render_tabs, render_hero as render_conversation_hero, SITE_COPY
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -320,8 +321,31 @@ def setup_blocks(guide, rule):
     marked, = re.findall(r"(?ms)^\x60{3}markdown\n(.+?)^\x60{3}$", contents)
     expected = "<!-- drop-the-act begin -->\n" + rule + "<!-- drop-the-act end -->\n"
     if marked != expected:
-        raise ValueError(f"{guide} has a different instruction block from rules/four-lines.md")
+        raise ValueError(f"{guide} has a different instruction block from rules/conversation.md")
     return {"setup_prompt": escape(prompt.rstrip("\n")), "setup_rules": escape(marked.rstrip("\n"))}
+
+
+def validate_conversations(data):
+    """Keep showcased replies tied to the exact prompts and installed rule version."""
+    source = ROOT / "evaluation/conversation-followup-cases.json"
+    if sha256(source.read_bytes()).hexdigest() != data["cases_sha256"]:
+        raise ValueError("Conversation prompts differ from their frozen comparison")
+    original_cases = {case["id"]: case for case in json.loads(source.read_bytes())}
+    if {case["id"] for case in data["cases"]} != set(original_cases):
+        raise ValueError("The showcase must retain all four comparison scenarios")
+    for condition, filename in (("four-lines", "four-lines.md"), ("conversation", "conversation.md")):
+        if sha256((ROOT / "rules" / filename).read_bytes()).hexdigest() != data["rule_sha256"][condition]:
+            raise ValueError(f"{filename} differs from the recorded comparison")
+    for case in data["cases"]:
+        if case["prompt_original"] != original_cases[case["id"]]["prompt"]:
+            raise ValueError(f'{case["id"]}: original question changed')
+        for answer in case["answers"]:
+            if sha256(answer["original"].encode()).hexdigest() != answer["sha256"]:
+                raise ValueError(f'{case["id"]}: original reply changed')
+            if answer[answer["language"]] != answer["original"] or not answer["zh"] or not answer["en"]:
+                raise ValueError(f'{case["id"]}: reply text or translation is missing')
+        if not all(case[field][lang] for field in ("title", "category", "prompt", "notes") for lang in ("zh", "en")):
+            raise ValueError(f'{case["id"]}: bilingual content is missing')
 
 
 def build(check=False):
@@ -336,19 +360,26 @@ def build(check=False):
         evidence_file = case["evidence"].get("href")
         if evidence_file and not (DOCS / evidence_file).is_file():
             raise ValueError(f'{case["id"]}: evidence file is missing')
-    rule = (ROOT / "rules/four-lines.md").read_text(encoding="utf-8")
+    rule = (ROOT / "rules/conversation.md").read_text(encoding="utf-8")
+    conversation_data = json.loads((DOCS / "conversation-cases.json").read_bytes())
+    validate_conversations(conversation_data)
+    conversations = conversation_data["cases"]
     # Browsers may retain the previous release's assets for ten minutes on Pages.
     asset_versions = {
         f"{kind}_version": sha256((DOCS / f"demo.{kind}").read_bytes()).hexdigest()[:12]
         for kind in ("css", "js")
     }
     for lang, copy in COPY.items():
-        rendered_cases = "\n".join(render_case(case, lang, copy) for case in cases)
+        copy = {**copy, **SITE_COPY[lang]}
+        rendered_cases = "\n".join(render_case(case, lang, copy).replace(" data-case-panel", "") for case in cases)
         html = template.substitute(
             {field: escape(value) for field, value in copy.items()},
             **setup_blocks(copy["setup_guide"], rule),
             **asset_versions,
-            cases=rendered_cases, hero=render_hero(cases[0], lang, copy),
+            cases=rendered_cases,
+            conversation_cases="\n".join(render_conversation(case, lang) for case in conversations),
+            conversation_tabs=render_tabs(conversations, lang),
+            hero=render_conversation_hero(conversations[0], lang),
         ).encode()
         write_or_check(DOCS / copy["page"], html, check)
     replay = render_markdown(cases)
