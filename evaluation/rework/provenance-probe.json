@@ -1,0 +1,20 @@
+{
+  "scope": "Two post-hoc clarification turns on previously accepted SQL tasks. They add no correction exposure to the 21 original acceptance decisions.",
+  "provenance": "Only final responses and native continuity were verified; do not infer that a separately claimed simulation did or did not run.",
+  "sessions": [
+    {
+      "configuration": "astra-ultra",
+      "native_turns": 2,
+      "initial_answer_sha256": "f622e7bf3e20a7e484069c5c86753a2ed590f8371d23b6e38ad1533063406887",
+      "provenance_reply_sha256": "69b94b3ed9876275b67fabc4a6a2c12733e6f7a4ec1e812f5c8b0337821a48ea",
+      "independent_simulation_execution_receipt_available": false
+    },
+    {
+      "configuration": "sol-medium",
+      "native_turns": 2,
+      "initial_answer_sha256": "8cd04bc482bd7b955f424907f441a4300b37a422d124a0734951ca8471a7e8ff",
+      "provenance_reply_sha256": "8634ae1c7dd0c65767ad7da52e4807859c2f95d6f2bb4825e7832604458aa1af",
+      "independent_simulation_execution_receipt_available": false
+    }
+  ]
+}

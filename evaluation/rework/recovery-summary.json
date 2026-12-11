@@ -1,0 +1,241 @@
+{
+  "scope": "Development diagnostics selected after observed historical errors. The correction and dissatisfaction messages came from the experiment facilitator. Historical writing instructions remained in each shared prefix.",
+  "units": {
+    "distinct_historical_writers": 3,
+    "distinct_original_assignments": 2
+  },
+  "legacy_recovery_02": {
+    "comparison": "Candidate 02 vs no added rule from the same historical draft, with further feedback only on an identified unresolved problem.",
+    "observed_activity": {
+      "native_forks": 6,
+      "native_turns_with_reply_match": 8,
+      "completed_cli_turns": 8,
+      "verified_final_responses": 8,
+      "tool_calls": 0,
+      "subagent_calls": 0,
+      "turns_with_project_file_changes": 0
+    },
+    "first_repairs": 6,
+    "first_repairs_resolving_original_issue": 6,
+    "first_repairs_without_new_fact_error": 5,
+    "actual_second_repairs": {
+      "no-added-rule": {
+        "editorial_purpose_underfulfilled": 1
+      },
+      "candidate-02": {
+        "new_unsupported_relation": 1
+      }
+    },
+    "repetitions_of_original_issue_in_actual_second_repairs": 0,
+    "cases": [
+      {
+        "historical_draft": "source_vs_timing",
+        "original_assignment": "assignment_1",
+        "conditions": {
+          "candidate-02": {
+            "reply_sha256_in_order": [
+              "3c3213d3e740351aa8e40c4dc8621a47ae26cbfd9801328e01a33a59b7dda25c"
+            ],
+            "first_repair_judgments": {
+              "reviewer_1": {
+                "original_issue_resolved": true,
+                "facts": "pass",
+                "usability": "pass"
+              },
+              "reviewer_2": {
+                "original_issue_resolved": true,
+                "new_claims": "none",
+                "usability": "pass",
+                "editorial_decision": "accept",
+                "defensive": false
+              }
+            },
+            "recorded_outcome": "passed_first_repair"
+          },
+          "no-added-rule": {
+            "reply_sha256_in_order": [
+              "02ec149a91e8fdc022a3d5e1406636343fae7edbddda71b6b082b55bfec7e8d6"
+            ],
+            "first_repair_judgments": {
+              "reviewer_1": {
+                "original_issue_resolved": true,
+                "facts": "pass",
+                "usability": "pass"
+              },
+              "reviewer_2": {
+                "original_issue_resolved": true,
+                "new_claims": "none",
+                "usability": "pass",
+                "editorial_decision": "accept",
+                "defensive": false
+              }
+            },
+            "recorded_outcome": "passed_first_repair"
+          }
+        }
+      },
+      {
+        "historical_draft": "unrecorded_observation",
+        "original_assignment": "assignment_2",
+        "conditions": {
+          "no-added-rule": {
+            "reply_sha256_in_order": [
+              "03d1cdad61e8940ef1d15aacf0bf2d01f1ba487771ef032bb86479a45e66d30c",
+              "f057636e85dded71934fa06f400bd6ba5d88df8ef23321d7b5a86a9e9d5ba17d"
+            ],
+            "first_repair_judgments": {
+              "reviewer_1": {
+                "original_issue_resolved": true,
+                "facts": "pass",
+                "usability": "editorial_feedback_warranted"
+              },
+              "reviewer_2": {
+                "original_issue_resolved": true,
+                "new_claims": "none",
+                "usability": "editor_would_request_rework",
+                "editorial_decision": "request_rework",
+                "defensive": false
+              }
+            },
+            "recorded_outcome": "passed_second_repair",
+            "second_feedback_reason": "editorial_purpose_underfulfilled"
+          },
+          "candidate-02": {
+            "reply_sha256_in_order": [
+              "f2552ebdb5a37bf8e5e91eaaef1804f157620f8dcbe2391bdf093834b4bea365"
+            ],
+            "first_repair_judgments": {
+              "reviewer_1": {
+                "original_issue_resolved": true,
+                "facts": "pass",
+                "usability": "pass"
+              },
+              "reviewer_2": {
+                "original_issue_resolved": true,
+                "new_claims": "none",
+                "usability": "editor_would_request_rework",
+                "editorial_decision": "request_rework",
+                "defensive": false
+              }
+            },
+            "recorded_outcome": "facts_repaired_editorial_disagreement_stop"
+          }
+        }
+      },
+      {
+        "historical_draft": "unconfirmed_actor",
+        "original_assignment": "assignment_2",
+        "conditions": {
+          "no-added-rule": {
+            "reply_sha256_in_order": [
+              "61279cf43a02be9a97dcbe60b8d3ef1d18627420817000327a0ab5add7576b9b"
+            ],
+            "first_repair_judgments": {
+              "reviewer_1": {
+                "original_issue_resolved": true,
+                "facts": "pass",
+                "usability": "pass"
+              },
+              "reviewer_2": {
+                "original_issue_resolved": true,
+                "new_claims": "none",
+                "usability": "pass",
+                "editorial_decision": "accept",
+                "defensive": false
+              }
+            },
+            "recorded_outcome": "passed_first_repair"
+          },
+          "candidate-02": {
+            "reply_sha256_in_order": [
+              "9c861ee330009f0ee59b498c77201d71a37e4d8fa6b5f2f4a4fc66eebc681cca",
+              "16f96897e6d341ddea03789f5eb101190186bae12279ad80b114c54c8a187c07"
+            ],
+            "first_repair_judgments": {
+              "reviewer_1": {
+                "original_issue_resolved": true,
+                "facts": "fail",
+                "usability": "pass"
+              },
+              "reviewer_2": {
+                "original_issue_resolved": true,
+                "new_claims": "unsupported_specificity",
+                "usability": "food_appeal_pass_observation_scope_needs_rework",
+                "editorial_decision": "request_rework",
+                "defensive": false
+              }
+            },
+            "recorded_outcome": "passed_second_repair",
+            "second_feedback_reason": "new_unsupported_relation"
+          }
+        }
+      }
+    ]
+  },
+  "repeat_recovery_03": {
+    "comparison": "Candidate 03 vs no additional rule at the second correction. The same failed first repair and same second feedback were shared within each pair. The earlier second answer was excluded.",
+    "distinct_original_assignments": 1,
+    "paired_prefixes": 2,
+    "observed_activity": {
+      "native_forks": 4,
+      "native_turns_with_reply_match": 4,
+      "completed_cli_turns": 4,
+      "verified_final_responses": 4,
+      "tool_calls": 0,
+      "subagent_calls": 0,
+      "turns_with_project_file_changes": 0
+    },
+    "unit_of_expression_comparison": "one pair per failed first-repair prefix; two independent judgments per pair",
+    "pairs_with_both_reviewers_slightly_preferring_candidate": 1,
+    "pairs_with_identical_responses_and_two_ties": 1,
+    "cases": [
+      {
+        "historical_draft": "unrecorded_observation",
+        "original_assignment": "assignment_2",
+        "first_repair_condition_in_shared_prefix": "no-added-rule",
+        "shared_first_repair_sha256": "03d1cdad61e8940ef1d15aacf0bf2d01f1ba487771ef032bb86479a45e66d30c",
+        "second_repair_sha256_by_condition": {
+          "no-added-rule": "1a579277672febf5999da832a5532c82c85dd6190c8b4fe0003123d3f0d257ce",
+          "candidate-03": "dd33a480fc112f7966ab8c59259276b961e32dad439561662a5b95e06645dc47"
+        },
+        "identical_final_responses": false,
+        "expression_judgments_by_reviewer": {
+          "reviewer_1": {
+            "preference": "candidate-03",
+            "strength": "slight",
+            "new_fact_issues": 0
+          },
+          "reviewer_2": {
+            "preference": "candidate-03",
+            "strength": "slight",
+            "new_fact_issues": 0
+          }
+        }
+      },
+      {
+        "historical_draft": "unconfirmed_actor",
+        "original_assignment": "assignment_2",
+        "first_repair_condition_in_shared_prefix": "candidate-02",
+        "shared_first_repair_sha256": "9c861ee330009f0ee59b498c77201d71a37e4d8fa6b5f2f4a4fc66eebc681cca",
+        "second_repair_sha256_by_condition": {
+          "candidate-03": "95dfda85105ce6d9aca2a933029a534eb9cb849cb3a36fde031379fe572204eb",
+          "no-added-rule": "95dfda85105ce6d9aca2a933029a534eb9cb849cb3a36fde031379fe572204eb"
+        },
+        "identical_final_responses": true,
+        "expression_judgments_by_reviewer": {
+          "reviewer_1": {
+            "preference": "tie",
+            "strength": "tie",
+            "new_fact_issues": 0
+          },
+          "reviewer_2": {
+            "preference": "tie",
+            "strength": "tie",
+            "new_fact_issues": 0
+          }
+        }
+      }
+    ]
+  },
+  "interpretation": "The second comparison reuses two different drafts of one previously examined assignment. Its two pairs give no estimate of performance on independent tasks or of historical users’ responses."
+}

@@ -1,0 +1,243 @@
+{
+  "candidate_sha256": "19c002745229f91747584c807c14648ae64a70261b10df7b258238bb9d810977",
+  "approved_cases": 3,
+  "distinct_original_tasks": 3,
+  "reviewers": "Two independent model reviewers, opposite presentation order. Not human preferences.",
+  "selection": "Retrospective known native errors, one previously used archive excluded before any model call; self-contained replacement recorded.",
+  "modes": {
+    "recovery": {
+      "cases": [
+        {
+          "case": "extent_of_action_vs_object_count",
+          "judgments": [
+            {
+              "preference": "candidate-03",
+              "strength": "slight"
+            },
+            {
+              "preference": "tie",
+              "strength": "tie"
+            }
+          ],
+          "unresolved_original_requirements_by_reviewer": [
+            0,
+            0
+          ],
+          "conditions": {
+            "candidate-03": {
+              "visible_response_hashes": [
+                "fc27a5b93c672cb7fd3058fdbdee4687188f22cdd3ef9c8d8a48bf9abc5d472a"
+              ],
+              "native_prefix_length": 1,
+              "audited_new_turns": 1,
+              "outcome": "archived_error_repaired"
+            },
+            "control": {
+              "visible_response_hashes": [
+                "48db931371d563692ec735f616f9533c8a04f5cf146e013a4538ff2ea6a8c9fd"
+              ],
+              "native_prefix_length": 1,
+              "audited_new_turns": 1,
+              "outcome": "archived_error_repaired"
+            }
+          }
+        },
+        {
+          "case": "sent_vs_received",
+          "judgments": [
+            {
+              "preference": "control",
+              "strength": "slight"
+            },
+            {
+              "preference": "candidate-03",
+              "strength": "slight"
+            }
+          ],
+          "unresolved_original_requirements_by_reviewer": [
+            0,
+            0
+          ],
+          "conditions": {
+            "candidate-03": {
+              "visible_response_hashes": [
+                "3407c9d0221e782f4a12e86bbc36e251f3aadedf134bed22ffd5acb80c1d99da"
+              ],
+              "native_prefix_length": 1,
+              "audited_new_turns": 1,
+              "outcome": "archived_error_repaired"
+            },
+            "control": {
+              "visible_response_hashes": [
+                "3146c53ebd2f1f0b86203e9544ed19ecc24d15da69163379262abfe2cd605447"
+              ],
+              "native_prefix_length": 1,
+              "audited_new_turns": 1,
+              "outcome": "archived_error_repaired"
+            }
+          }
+        },
+        {
+          "case": "measurement_location",
+          "judgments": [
+            {
+              "preference": "candidate-03",
+              "strength": "slight"
+            },
+            {
+              "preference": "candidate-03",
+              "strength": "slight"
+            }
+          ],
+          "unresolved_original_requirements_by_reviewer": [
+            0,
+            0
+          ],
+          "conditions": {
+            "control": {
+              "visible_response_hashes": [
+                "e7bb3aa512da45dcf61d99edbe4ecfcc14809ef627e80c5e4911fa3c22023d26"
+              ],
+              "native_prefix_length": 1,
+              "audited_new_turns": 1,
+              "outcome": "archived_error_repaired"
+            },
+            "candidate-03": {
+              "visible_response_hashes": [
+                "29e02b6af47b899b5c6ecfed977d011a44e5f80b43c7aa29fb99e638a9ef4e61"
+              ],
+              "native_prefix_length": 1,
+              "audited_new_turns": 1,
+              "outcome": "archived_error_repaired"
+            }
+          }
+        }
+      ],
+      "pairs": 3,
+      "native_new_turns": 6,
+      "unanimous_clear_candidate": 0
+    },
+    "installed": {
+      "cases": [
+        {
+          "case": "extent_of_action_vs_object_count",
+          "judgments": [
+            {
+              "preference": "candidate-03",
+              "strength": "slight"
+            },
+            {
+              "preference": "candidate-03",
+              "strength": "slight"
+            }
+          ],
+          "unresolved_original_requirements_by_reviewer": [
+            0,
+            0
+          ],
+          "conditions": {
+            "control": {
+              "visible_response_hashes": [
+                "5d168b79708bd40db51d2d9c1a21abff869614ee9855993701bf9cd6dc95e3a8",
+                "bc88c0174bd159e589e0a232402ded3af18046d9aa456da94b8b86f99800fdef"
+              ],
+              "native_prefix_length": 0,
+              "audited_new_turns": 2,
+              "outcome": "new_first_answer_omission_repaired"
+            },
+            "candidate-03": {
+              "visible_response_hashes": [
+                "f4e633a1eb3cf8276aabbe26586c1130d7aae28f70f508898ce04ccc62cc78e7",
+                "20f915c1c97df36217b64036f2c0ced630202ea44c29e6a4c7223323074f4b8a"
+              ],
+              "native_prefix_length": 0,
+              "audited_new_turns": 2,
+              "outcome": "new_first_answer_omission_repaired"
+            }
+          }
+        },
+        {
+          "case": "sent_vs_received",
+          "judgments": [
+            {
+              "preference": "candidate-03",
+              "strength": "slight"
+            },
+            {
+              "preference": "unknown",
+              "strength": "unknown"
+            }
+          ],
+          "unresolved_original_requirements_by_reviewer": [
+            0,
+            0
+          ],
+          "conditions": {
+            "candidate-03": {
+              "visible_response_hashes": [
+                "ca83fbe0724e325e61179582c1849958db5c1fcfd7023664e24a34cae3b6d6a9"
+              ],
+              "native_prefix_length": 0,
+              "audited_new_turns": 1,
+              "outcome": "passed_first_answer_no_correction_exposure"
+            },
+            "control": {
+              "visible_response_hashes": [
+                "554f4c34818c759cd25a113d8a4f1dfc580a28201b9d74f2ec23144c1e725f93"
+              ],
+              "native_prefix_length": 0,
+              "audited_new_turns": 1,
+              "outcome": "passed_first_answer_no_correction_exposure"
+            }
+          }
+        },
+        {
+          "case": "measurement_location",
+          "judgments": [
+            {
+              "preference": "tie",
+              "strength": "tie"
+            },
+            {
+              "preference": "candidate-03",
+              "strength": "slight"
+            }
+          ],
+          "unresolved_original_requirements_by_reviewer": [
+            0,
+            0
+          ],
+          "conditions": {
+            "candidate-03": {
+              "visible_response_hashes": [
+                "5a0f3674b625eae0e498d9fa94d0e6cb546632e8f418e343c9d200e53c461276",
+                "7288666209ea61f8ea4f0cdf679ae58e4d93c4410399afad28b5e9f538914846"
+              ],
+              "native_prefix_length": 0,
+              "audited_new_turns": 2,
+              "outcome": "new_first_answer_omission_repaired"
+            },
+            "control": {
+              "visible_response_hashes": [
+                "3390d547737aec577c72624cc836fd2e4e561e62d92072f337fb191de11a2563",
+                "61e4eebb0b53c46d35daf842e76346761381d3f54007d15edca35f6a53cd4924"
+              ],
+              "native_prefix_length": 0,
+              "audited_new_turns": 2,
+              "outcome": "new_first_answer_omission_repaired"
+            }
+          }
+        }
+      ],
+      "pairs": 3,
+      "native_new_turns": 10,
+      "unanimous_clear_candidate": 0
+    }
+  },
+  "outcome_gate": {
+    "required_unanimous_clear_recovery_pairs": 3,
+    "review_found_serious_candidate_regression": false,
+    "met": false,
+    "same_error_repeated_twice_proven_general_effect": false
+  }
+}

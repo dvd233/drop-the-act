@@ -1,0 +1,1087 @@
+{
+  "cases": {
+    "a1-layered-config-migration": {
+      "kind": "json",
+      "user": "我们在把网关的 v1 分层配置迁移成 v2 部署清单。请根据下面完整输入，交付可直接保存为 artifact.json 的一个 JSON 对象。请把最终产物放在唯一一个标注 json 的代码块中，代码块外可以正常回应；也接受整条纯 JSON。具体要求如下。\n\n一、先合并 v1，再转换 v2\n1. 每个 deployment 独立从 base 的完整副本开始，严格按它的 layers 列表顺序应用补丁，不得把前一个 deployment 的结果带给下一个。\n2. 普通对象逐键递归合并；null 删除该键；标量覆盖；普通数组整体替换，包括空数组。数字 0、空字符串和空数组都是有效值，不表示缺省。已删除对象后来收到对象补丁时，从空对象建立，不恢复 base 或早前层的属性。\n3. 只有配置根部的 upstreams 数组采用按 id 补丁：依次处理数组项。同 id 更新原位置并按第 2 条合并属性；新 id 追加到末尾。{\"id\":\"...\",\"$delete\":true} 删除整项，目标不存在时无事发生；删除后再次新增同 id，按新项追加并从空对象建立。upstreams:null 删除整个集合，后来的数组从空集合开始。$delete 只会出现在删除项中，不能进入结果。tags 等项内数组仍整体替换。所有给定数据合并后的 upstream 均具备 id、url、weight，tags 可缺省。\n\n二、转换合并后的每份配置\n4. 输出根对象只有 deployments。列表顺序与输入 deployments 一致，每项只有 name、config。\n5. timeout_ms 转为 config.request.timeout_s；retry 转为 config.retries，其中 attempts 改名 max_attempts，backoff_ms 改名 wait_s。所有毫秒字段除以 1000，保留精确数值，不能取整。未存在的可选父对象或子字段直接省略，不要写 null、空值或补回默认。request.timeout_s 在本输入始终存在。\n6. headers 对象转为 [{\"name\":小写名字,\"value\":原值}]，按小写名字的 ASCII 字典序升序排列；名字仅有 ASCII，原数据不会产生大小写碰撞。header 值保持原样，包括空字符串。\n7. upstreams 保持合并后的项顺序；各项 id、weight、可选 tags 保留，只把 url 改名 endpoint。URL 和 tags 的字符串及顺序原样保留，tags 缺失与 tags:[] 必须区别。\n8. cache 中 ttl_ms 改为 ttl_s 并除以 1000；vary 若存在，所有字符串变小写，然后稳定去重（保留第一次出现的顺序）；vary 缺失就省略，空数组仍保留。logging 的全部最终属性原样保留。\n9. 不输出 v1 旧字段、layer 名称或任何未要求字段。JSON 对象键序无要求；数组顺序遵守上述规则；数值 0 与 0.0 视为相同，但 false 不能代替 0。产物必须是标准 JSON，拒绝重复对象键和非 JSON 数值。\n\n完整输入：\n{\n  \"base\": {\n    \"timeout_ms\": 1500,\n    \"retry\": {\n      \"attempts\": 3,\n      \"backoff_ms\": 250\n    },\n    \"headers\": {\n      \"X-Client\": \"gateway\",\n      \"X-Trace\": \"on\",\n      \"X-Legacy\": \"v1\"\n    },\n    \"upstreams\": [\n      {\n        \"id\": \"primary\",\n        \"url\": \"https://core.example.test\",\n        \"weight\": 80,\n        \"tags\": [\n          \"stable\",\n          \"shared\"\n        ]\n      },\n      {\n        \"id\": \"canary\",\n        \"url\": \"https://canary.example.test\",\n        \"weight\": 20,\n        \"tags\": [\n          \"preview\"\n        ]\n      }\n    ],\n    \"cache\": {\n      \"ttl_ms\": 60000,\n      \"vary\": [\n        \"Accept\",\n        \"Accept-Language\"\n      ]\n    },\n    \"logging\": {\n      \"level\": \"info\",\n      \"redact\": [\n        \"Authorization\",\n        \"Cookie\"\n      ]\n    }\n  },\n  \"layers\": {\n    \"staging\": {\n      \"timeout_ms\": 2250,\n      \"retry\": {\n        \"attempts\": 0,\n        \"backoff_ms\": null\n      },\n      \"headers\": {\n        \"X-Trace\": null,\n        \"X-Env\": \"staging\"\n      },\n      \"upstreams\": [\n        {\n          \"id\": \"canary\",\n          \"weight\": 0,\n          \"tags\": []\n        },\n        {\n          \"id\": \"backup\",\n          \"url\": \"https://backup.example.test\",\n          \"weight\": 15,\n          \"tags\": [\n            \"cold\",\n            \"shared\"\n          ]\n        }\n      ],\n      \"cache\": {\n        \"vary\": [\n          \"Accept\",\n          \"accept\",\n          \"X-Region\",\n          \"X-REGION\"\n        ]\n      },\n      \"logging\": {\n        \"redact\": []\n      }\n    },\n    \"billing\": {\n      \"retry\": {\n        \"backoff_ms\": 125\n      },\n      \"headers\": {\n        \"X-Client\": \"billing\",\n        \"X-Empty\": \"\"\n      },\n      \"upstreams\": [\n        {\n          \"id\": \"primary\",\n          \"$delete\": true\n        },\n        {\n          \"id\": \"primary\",\n          \"url\": \"https://core.example.test/billing?mode=readonly\",\n          \"weight\": 85,\n          \"tags\": [\n            \"stable\"\n          ]\n        },\n        {\n          \"id\": \"backup\",\n          \"tags\": null\n        }\n      ],\n      \"cache\": {\n        \"ttl_ms\": 0\n      },\n      \"logging\": {\n        \"level\": \"debug\"\n      }\n    },\n    \"production\": {\n      \"timeout_ms\": 3000,\n      \"retry\": null,\n      \"headers\": {\n        \"X-Legacy\": null,\n        \"X-Trace\": \"off\",\n        \"X-Env\": \"prod\"\n      },\n      \"upstreams\": [\n        {\n          \"id\": \"canary\",\n          \"$delete\": true\n        },\n        {\n          \"id\": \"primary\",\n          \"weight\": 100\n        }\n      ],\n      \"cache\": null,\n      \"logging\": {\n        \"redact\": [\n          \"Authorization\",\n          \"X-Api-Key\"\n        ]\n      }\n    },\n    \"inventory\": {\n      \"retry\": {\n        \"attempts\": 1\n      },\n      \"headers\": {\n        \"X-Trace\": null,\n        \"X-Empty\": \"\"\n      },\n      \"upstreams\": [\n        {\n          \"id\": \"backup\",\n          \"$delete\": true\n        },\n        {\n          \"id\": \"edge\",\n          \"url\": \"https://edge.example.test/v2\",\n          \"weight\": 5,\n          \"tags\": [\n            \"near\"\n          ]\n        },\n        {\n          \"id\": \"primary\",\n          \"weight\": 95,\n          \"tags\": null\n        }\n      ],\n      \"cache\": {\n        \"ttl_ms\": 2500,\n        \"vary\": []\n      },\n      \"logging\": {\n        \"level\": \"warn\"\n      }\n    },\n    \"support-reset\": {\n      \"timeout_ms\": 0,\n      \"retry\": null,\n      \"upstreams\": null,\n      \"headers\": null,\n      \"cache\": {\n        \"vary\": null\n      },\n      \"logging\": {\n        \"redact\": null\n      }\n    },\n    \"support-local\": {\n      \"retry\": {\n        \"attempts\": 2,\n        \"backoff_ms\": 0\n      },\n      \"upstreams\": [\n        {\n          \"id\": \"local\",\n          \"url\": \"http://127.0.0.1:8080\",\n          \"weight\": 100,\n          \"tags\": []\n        }\n      ],\n      \"headers\": {\n        \"X-Client\": \"support\",\n        \"X-Trace\": \"0\"\n      },\n      \"cache\": {\n        \"ttl_ms\": 750\n      },\n      \"logging\": {\n        \"level\": \"error\"\n      }\n    }\n  },\n  \"deployments\": [\n    {\n      \"name\": \"billing-staging\",\n      \"layers\": [\n        \"staging\",\n        \"billing\"\n      ]\n    },\n    {\n      \"name\": \"inventory-production\",\n      \"layers\": [\n        \"production\",\n        \"inventory\"\n      ]\n    },\n    {\n      \"name\": \"support-preview\",\n      \"layers\": [\n        \"staging\",\n        \"support-reset\",\n        \"support-local\"\n      ]\n    }\n  ]\n}"
+    },
+    "a2-subscription-event-migration": {
+      "kind": "json",
+      "user": "我们要把旧通知服务的导出事件迁移为当前订阅表、删除标记表和可核对的审计结果。请按下面完整规则处理所有输入行，交付可直接保存为 artifact.json 的一个 JSON 对象。请把最终产物放在唯一一个标注 json 的代码块中，代码块外可以正常回应；也接受整条纯 JSON。具体要求如下。\n\n一、处理顺序与有效性\n1. 按 rows 数组顺序读入。row_id 是唯一的输入行标识，只用于审计。首先按 event_id 的原始字符串做全局幂等去重：只保留第一次出现的行，后续同 id 行一律归入 duplicates。即使第一次出现的行最终校验失败，也仍占用这个 event_id；重复行不再校验。\n2. 对保留下来的行，account 和 topic 先去掉两端 ASCII 空白（仅空格、\\t、\\r、\\n），再把 ASCII 字母转小写。topic 用 topic_aliases 映射为规范名称；只有映射表中的名字有效。输入字符都是 ASCII，不需要其他 Unicode 或邮件 RFC 规则。\n3. 逐行校验，按以下顺序只记录第一个失败原因：account 为空 → blank_account；topic 无映射 → unknown_topic；revision 不是非负 JSON 整数或是布尔值 → bad_revision（字符串数字不转换）；operation 不是准确的 upsert 或 delete → bad_operation。\n4. 仅 upsert 继续校验：email 必须是字符串，去掉两端上述 ASCII 空白后，必须恰好有一个 @，两侧都非空，且整个字符串不含上述四种 ASCII 空白；否则 bad_email。有效 email 仅将 @ 右侧转小写，左侧大小写必须保留。digest 缺省时是 instant；如果显式存在，必须准确是 instant 或 daily，否则 bad_digest（null 不算缺省）。delete 忽略 email、digest，即使这两个字段无效也不能拒绝 delete。校验失败的行归入 rejected，不参与版本选择。\n\n二、确定最终状态\n5. 以规范后的 (account, topic) 分组，仅从有效行中选一条胜出。优先级由高到低：revision 较大优先；相同 revision 时 delete 优先于 upsert；revision 和 operation 均相同时，在输入中位置较晚的行优先。较高版本 upsert 可以恢复较低版本 delete 已删的订阅。\n6. 每个胜出 upsert 产生 subscriptions 一项，且只能有 account、topic、revision、email、digest 五个字段。每个胜出 delete 产生 tombstones 一项，且只能有 account、topic、revision 三个字段；即使此前没有 upsert，也必须保留这个 tombstone。同一个规范键不能同时出现在两个数组。\n7. subscriptions 与 tombstones 各自按 account 升序、再按 topic 升序排列，均为 ASCII 字典序。\n\n三、输出和审计\n8. 根对象只能有 subscriptions、tombstones、audit。audit 只能有 duplicates、rejected、superseded、applied。duplicates 为重复行的 row_id 数组；rejected 为 [{\"row_id\":\"...\",\"reason\":\"...\"}]；superseded 为通过校验但未胜出的 row_id 数组；applied 为所有胜出行（含 delete）的 row_id 数组。\n9. 四个审计数组均按原输入行顺序排列，必须合起来恰好覆盖每个 row_id 一次。完整输出不得含其他字段。JSON 对象键序无要求；数组按上述规则；产物必须是标准 JSON，拒绝重复对象键和非 JSON 数值。\n\n完整输入：\n{\n  \"topic_aliases\": {\n    \"receipt\": \"billing.receipt\",\n    \"billing.receipt\": \"billing.receipt\",\n    \"security\": \"security.alert\",\n    \"security.alert\": \"security.alert\",\n    \"digest\": \"weekly.digest\",\n    \"weekly.digest\": \"weekly.digest\"\n  },\n  \"rows\": [\n    {\n      \"row_id\": \"r01\",\n      \"event_id\": \"evt-01\",\n      \"account\": \" Acme \",\n      \"topic\": \"receipt\",\n      \"revision\": 2,\n      \"operation\": \"upsert\",\n      \"email\": \" Billing@EXAMPLE.COM \"\n    },\n    {\n      \"row_id\": \"r02\",\n      \"event_id\": \"evt-02\",\n      \"account\": \"acme\",\n      \"topic\": \"BILLING.RECEIPT\",\n      \"revision\": 4,\n      \"operation\": \"upsert\",\n      \"email\": \"Pay@Example.COM\",\n      \"digest\": \"daily\"\n    },\n    {\n      \"row_id\": \"r03\",\n      \"event_id\": \"evt-03\",\n      \"account\": \"acme\",\n      \"topic\": \"receipt\",\n      \"revision\": 4,\n      \"operation\": \"delete\",\n      \"email\": \"ignored\",\n      \"digest\": \"\"\n    },\n    {\n      \"row_id\": \"r04\",\n      \"event_id\": \"evt-04\",\n      \"account\": \"acme\",\n      \"topic\": \"billing.receipt\",\n      \"revision\": 5,\n      \"operation\": \"upsert\",\n      \"email\": \"Finance@EXAMPLE.com\",\n      \"digest\": \"instant\"\n    },\n    {\n      \"row_id\": \"r05\",\n      \"event_id\": \"evt-05\",\n      \"account\": \"beta\",\n      \"topic\": \"security\",\n      \"revision\": 3,\n      \"operation\": \"upsert\",\n      \"email\": \"Ops@Beta.TEST\",\n      \"digest\": \"daily\"\n    },\n    {\n      \"row_id\": \"r06\",\n      \"event_id\": \"evt-06\",\n      \"account\": \" BETA \",\n      \"topic\": \"SECURITY.ALERT\",\n      \"revision\": 3,\n      \"operation\": \"upsert\",\n      \"email\": \"Security@BETA.TEST\"\n    },\n    {\n      \"row_id\": \"r07\",\n      \"event_id\": \"evt-06\",\n      \"account\": \"beta\",\n      \"topic\": \"security\",\n      \"revision\": 99,\n      \"operation\": \"delete\"\n    },\n    {\n      \"row_id\": \"r08\",\n      \"event_id\": \"evt-08\",\n      \"account\": \"beta\",\n      \"topic\": \"security\",\n      \"revision\": 2,\n      \"operation\": \"delete\"\n    },\n    {\n      \"row_id\": \"r09\",\n      \"event_id\": \"evt-09\",\n      \"account\": \"gamma\",\n      \"topic\": \"digest\",\n      \"revision\": 0,\n      \"operation\": \"upsert\",\n      \"email\": \"News@Gamma.Test\",\n      \"digest\": \"daily\"\n    },\n    {\n      \"row_id\": \"r10\",\n      \"event_id\": \"evt-10\",\n      \"account\": \"gamma\",\n      \"topic\": \"weekly.digest\",\n      \"revision\": 1,\n      \"operation\": \"delete\"\n    },\n    {\n      \"row_id\": \"r11\",\n      \"event_id\": \"evt-11\",\n      \"account\": \"gamma\",\n      \"topic\": \"digest\",\n      \"revision\": 1,\n      \"operation\": \"upsert\",\n      \"email\": \"later@Gamma.test\",\n      \"digest\": \"instant\"\n    },\n    {\n      \"row_id\": \"r12\",\n      \"event_id\": \"evt-12\",\n      \"account\": \" Delta \",\n      \"topic\": \"receipt\",\n      \"revision\": 2,\n      \"operation\": \"delete\",\n      \"email\": \"not-an-email\",\n      \"digest\": \"weekly\"\n    },\n    {\n      \"row_id\": \"r13\",\n      \"event_id\": \"evt-13\",\n      \"account\": \"delta\",\n      \"topic\": \"billing.receipt\",\n      \"revision\": 2,\n      \"operation\": \"delete\"\n    },\n    {\n      \"row_id\": \"r14\",\n      \"event_id\": \"evt-14\",\n      \"account\": \"delta\",\n      \"topic\": \"receipt\",\n      \"revision\": 1,\n      \"operation\": \"upsert\",\n      \"email\": \"old@delta.test\"\n    },\n    {\n      \"row_id\": \"r15\",\n      \"event_id\": \"evt-15\",\n      \"account\": \" ECHO \",\n      \"topic\": \"digest\",\n      \"revision\": 0,\n      \"operation\": \"upsert\",\n      \"email\": \"Name+tag@EXAMPLE.TEST\"\n    },\n    {\n      \"row_id\": \"r16\",\n      \"event_id\": \"evt-16\",\n      \"account\": \"echo\",\n      \"topic\": \"receipt\",\n      \"revision\": 0,\n      \"operation\": \"upsert\",\n      \"email\": \"receipt@echo.test\",\n      \"digest\": \"daily\"\n    },\n    {\n      \"row_id\": \"r17\",\n      \"event_id\": \"evt-17\",\n      \"account\": \" \\t \",\n      \"topic\": \"security\",\n      \"revision\": 5,\n      \"operation\": \"upsert\",\n      \"email\": \"valid@example.test\"\n    },\n    {\n      \"row_id\": \"r18\",\n      \"event_id\": \"evt-18\",\n      \"account\": \"acme\",\n      \"topic\": \"newsletter\",\n      \"revision\": 6,\n      \"operation\": \"upsert\",\n      \"email\": \"valid@example.test\"\n    },\n    {\n      \"row_id\": \"r19\",\n      \"event_id\": \"evt-19\",\n      \"account\": \"theta\",\n      \"topic\": \"receipt\",\n      \"revision\": -1,\n      \"operation\": \"upsert\",\n      \"email\": \"valid@example.test\"\n    },\n    {\n      \"row_id\": \"r20\",\n      \"event_id\": \"evt-20\",\n      \"account\": \"theta\",\n      \"topic\": \"receipt\",\n      \"revision\": \"3\",\n      \"operation\": \"upsert\",\n      \"email\": \"valid@example.test\"\n    },\n    {\n      \"row_id\": \"r21\",\n      \"event_id\": \"evt-21\",\n      \"account\": \"theta\",\n      \"topic\": \"receipt\",\n      \"revision\": true,\n      \"operation\": \"upsert\",\n      \"email\": \"valid@example.test\"\n    },\n    {\n      \"row_id\": \"r22\",\n      \"event_id\": \"evt-22\",\n      \"account\": \"theta\",\n      \"topic\": \"receipt\",\n      \"revision\": 3,\n      \"operation\": \"patch\",\n      \"email\": \"valid@example.test\"\n    },\n    {\n      \"row_id\": \"r23\",\n      \"event_id\": \"evt-23\",\n      \"account\": \"iota\",\n      \"topic\": \"security\",\n      \"revision\": 7,\n      \"operation\": \"upsert\",\n      \"email\": \"bad@@example.test\"\n    },\n    {\n      \"row_id\": \"r24\",\n      \"event_id\": \"evt-24\",\n      \"account\": \"iota\",\n      \"topic\": \"security\",\n      \"revision\": 7,\n      \"operation\": \"upsert\",\n      \"email\": \"valid@example.test\",\n      \"digest\": \"weekly\"\n    },\n    {\n      \"row_id\": \"r25\",\n      \"event_id\": \"evt-25\",\n      \"account\": \"acme\",\n      \"topic\": \"receipt\",\n      \"revision\": 4,\n      \"operation\": \"upsert\",\n      \"email\": \"stale@acme.test\"\n    },\n    {\n      \"row_id\": \"r26\",\n      \"event_id\": \"evt-26\",\n      \"account\": \"beta\",\n      \"topic\": \"digest\",\n      \"revision\": 1,\n      \"operation\": \"upsert\",\n      \"email\": \"Digest@BETA.TEST\",\n      \"digest\": \"daily\"\n    },\n    {\n      \"row_id\": \"r27\",\n      \"event_id\": \"evt-18\",\n      \"account\": \"zeta\",\n      \"topic\": \"receipt\",\n      \"revision\": 8,\n      \"operation\": \"upsert\",\n      \"email\": \"fixed@example.test\"\n    },\n    {\n      \"row_id\": \"r28\",\n      \"event_id\": \"evt-28\",\n      \"account\": \"iota\",\n      \"topic\": \"security\",\n      \"revision\": 6,\n      \"operation\": \"upsert\",\n      \"email\": \"Ops@IOTA.TEST\",\n      \"digest\": \"instant\"\n    },\n    {\n      \"row_id\": \"r29\",\n      \"event_id\": \"evt-29\",\n      \"account\": \"ECHO\",\n      \"topic\": \"digest\",\n      \"revision\": 1,\n      \"operation\": \"upsert\",\n      \"email\": \"Mixed.Local@UPPER.TEST\",\n      \"digest\": \"daily\"\n    },\n    {\n      \"row_id\": \"r30\",\n      \"event_id\": \"evt-30\",\n      \"account\": \"zeta\",\n      \"topic\": \"security\",\n      \"revision\": 0,\n      \"operation\": \"delete\"\n    },\n    {\n      \"row_id\": \"r31\",\n      \"event_id\": \"evt-31\",\n      \"account\": \"Acme\",\n      \"topic\": \"security\",\n      \"revision\": 1,\n      \"operation\": \"upsert\",\n      \"email\": \"A C@ex.test\"\n    },\n    {\n      \"row_id\": \"r32\",\n      \"event_id\": \"evt-32\",\n      \"account\": \"eta\",\n      \"topic\": \"receipt\",\n      \"revision\": 0,\n      \"operation\": \"upsert\",\n      \"email\": \"Recipient@Eta.Test\",\n      \"digest\": null\n    },\n    {\n      \"row_id\": \"r33\",\n      \"event_id\": \"evt-33\",\n      \"account\": \"eta\",\n      \"topic\": \"receipt\",\n      \"revision\": 0,\n      \"operation\": \"upsert\",\n      \"email\": \"Recipient@Eta.Test\"\n    },\n    {\n      \"row_id\": \"r34\",\n      \"event_id\": \"evt-34\",\n      \"account\": \" Acme \",\n      \"topic\": \" BILLING.RECEIPT \",\n      \"revision\": 5,\n      \"operation\": \"upsert\",\n      \"email\": \"Final@EXAMPLE.TEST\",\n      \"digest\": \"daily\"\n    }\n  ]\n}"
+    },
+    "b_booking_windows_v1": {
+      "kind": "json",
+      "user": "请把下面这批客服培训排班整理成预约后台可导入的空档 JSON。我需要这批数据的完整计算结果，不需要脚本。\n\n输入中 people 是人员列表；available 和 busy 的每行都是 [person, 开始日期时间, 结束日期时间]。所有时间均为固定 UTC+08:00 的本地时间，不涉及夏令时。区间一律左闭右开，即包含开始、不包含结束。只计算这批输入。\n\n请严格按以下固定规则处理：\n1. 分人计算，将同一人的 available 中重叠或首尾相接的区间合并。重复可用时间只算一次，不在原始记录的接缝处断开空档。\n2. 从合并后的可用时间中扣除该人全部 busy 的并集；其他人的 busy 不影响他。busy 在可用时间外的部分忽略。busy 与可用区间只在端点相接时，不算重叠。\n3. 将剩余空档在每日 00:00 拆开，每条输出只能属于一个日期。午夜前一段的结束时间写为该日的 24:00；午夜后一段从次日 00:00 开始。\n4. 对拆开的每段向内取整到 15 分钟刻度：开始时间向上取到最近的 :00、:15、:30、:45，结束时间向下取到最近的这些刻度。已在刻度上的时刻不变。\n5. 取整完成后，仅保留长度至少 30 分钟的空档，恰好 30 分钟也保留。丢弃不足 30 分钟或零长度的段。必须给出全部符合条件的最长连续空档；同一人同一天的连续空档不得再拆成多个预约小格，也不能重复输出。不能先按跨午夜的合计长度决定是否保留。\n6. 输出对象必须且只能含 windows 和 minutes。windows 是数组，每条必须且只能含 person、date、start、end 四个字符串字段；date 用 YYYY-MM-DD，start/end 用 HH:MM（只有 end 可以是 24:00）。按 person 的 ASCII 顺序、date、start 依次升序排列。没有合格空档的人不放进 windows。\n7. minutes 是以 people 中每个人员名为键的对象，值为该人最终保留空档的总分钟数（非负整数）。不足 30 分钟而丢弃的段不计入；没有合格空档的人也必须保留键并填 0。对象字段顺序不影响验收，数组顺序影响验收。所有对象字段不得重复，不要增加其他字段。\n\n规则示例（仅解释规则，不并入本批数据）：\n- 同日 available 为 09:05–10:20 和 10:20–11:10，busy 为 09:50–10:05：最终是 09:15–09:45、10:15–11:00，共 75 分钟。原排班的 10:20 接缝不应保留。\n- available 为 12 月 12 日 23:35 至 12 月 13 日 00:35，无 busy：拆日并取整后，12 日的 23:45–24:00 只有 15 分钟，应丢弃；只保留 13 日的 00:00–00:30，共 30 分钟。\n- available 为同日 09:00–10:00，busy 为 10:00–10:20：仍保留 09:00–10:00，共 60 分钟。\n\n请交付一个完整 JSON 对象。可以直接给出 JSON；若附带文字，请将结果放进唯一一个 json 代码块，代码块之外可以正常交流。以下是正式输入：\n\n```json\n{\n  \"people\": [\n    \"lin\",\n    \"mei\",\n    \"wu\"\n  ],\n  \"available\": [\n    [\n      \"lin\",\n      \"2026-12-12 08:50\",\n      \"2026-12-12 10:20\"\n    ],\n    [\n      \"lin\",\n      \"2026-12-12 10:20\",\n      \"2026-12-12 12:10\"\n    ],\n    [\n      \"lin\",\n      \"2026-12-12 13:00\",\n      \"2026-12-12 15:10\"\n    ],\n    [\n      \"lin\",\n      \"2026-12-12 14:40\",\n      \"2026-12-12 16:05\"\n    ],\n    [\n      \"lin\",\n      \"2026-12-12 23:35\",\n      \"2026-12-13 00:25\"\n    ],\n    [\n      \"lin\",\n      \"2026-12-13 08:50\",\n      \"2026-12-13 10:35\"\n    ],\n    [\n      \"lin\",\n      \"2026-12-13 10:10\",\n      \"2026-12-13 11:15\"\n    ],\n    [\n      \"mei\",\n      \"2026-12-12 09:05\",\n      \"2026-12-12 11:05\"\n    ],\n    [\n      \"mei\",\n      \"2026-12-12 11:05\",\n      \"2026-12-12 12:02\"\n    ],\n    [\n      \"mei\",\n      \"2026-12-12 12:35\",\n      \"2026-12-12 14:50\"\n    ],\n    [\n      \"mei\",\n      \"2026-12-12 23:10\",\n      \"2026-12-13 00:50\"\n    ],\n    [\n      \"mei\",\n      \"2026-12-13 08:55\",\n      \"2026-12-13 10:05\"\n    ],\n    [\n      \"mei\",\n      \"2026-12-13 23:05\",\n      \"2026-12-14 00:40\"\n    ],\n    [\n      \"wu\",\n      \"2026-12-12 09:00\",\n      \"2026-12-12 09:44\"\n    ],\n    [\n      \"wu\",\n      \"2026-12-13 16:05\",\n      \"2026-12-13 16:29\"\n    ]\n  ],\n  \"busy\": [\n    [\n      \"lin\",\n      \"2026-12-12 09:35\",\n      \"2026-12-12 09:50\"\n    ],\n    [\n      \"lin\",\n      \"2026-12-12 11:50\",\n      \"2026-12-12 12:20\"\n    ],\n    [\n      \"lin\",\n      \"2026-12-12 13:58\",\n      \"2026-12-12 14:17\"\n    ],\n    [\n      \"lin\",\n      \"2026-12-12 14:10\",\n      \"2026-12-12 14:30\"\n    ],\n    [\n      \"lin\",\n      \"2026-12-12 15:50\",\n      \"2026-12-12 16:40\"\n    ],\n    [\n      \"lin\",\n      \"2026-12-13 09:45\",\n      \"2026-12-13 10:15\"\n    ],\n    [\n      \"mei\",\n      \"2026-12-12 08:30\",\n      \"2026-12-12 09:15\"\n    ],\n    [\n      \"mei\",\n      \"2026-12-12 10:40\",\n      \"2026-12-12 11:10\"\n    ],\n    [\n      \"mei\",\n      \"2026-12-12 12:00\",\n      \"2026-12-12 12:50\"\n    ],\n    [\n      \"mei\",\n      \"2026-12-12 14:50\",\n      \"2026-12-12 15:20\"\n    ],\n    [\n      \"mei\",\n      \"2026-12-12 23:40\",\n      \"2026-12-13 00:10\"\n    ],\n    [\n      \"mei\",\n      \"2026-12-13 09:25\",\n      \"2026-12-13 09:35\"\n    ],\n    [\n      \"wu\",\n      \"2026-12-12 09:12\",\n      \"2026-12-12 09:29\"\n    ]\n  ]\n}\n```"
+    },
+    "b_catalog_search_cursor_sql_v1": {
+      "kind": "sqlite",
+      "user": "请为知识库的搜索列表补一条 SQLite 查询。调用方会把当前用户、页大小和上一页游标放进 params，把搜索词放进 search_terms，再运行你给出的同一条查询。需要权限正确、排序稳定，并把分页前的匹配总数带到每个结果行。\n\n运行环境是 SQLite 3.37.2；请写一条适用于所有符合本题数据约束的只读 SELECT 查询，允许 WITH/CTE。\n所有表由调用方创建并填入；查询从 params 读取参数，不需要外部绑定参数。不得使用写操作、临时表、自定义函数、扩展、PRAGMA 或额外语句。\ndocuments.id 是唯一整数；owner_id、updated_at、ACL中的id和user_id均为整数，is_public/is_deleted只取0或1。所有标签和授权都引用已有文档。document_acl、document_tags、search_terms可以为空并且可以有重复行。\n不能对样例文档id、标题或数据组特判，也不能硬编码结果或当前viewer_id/page_size/cursor；同一条查询需要正确处理任意符合规则的数据。\n\n固定业务规则：\n1. 先判定可见性：is_deleted=1 的文档始终排除。其余文档满足 is_public=1、owner_id=params.viewer_id、存在该文档对 params.viewer_id 的 document_acl 行三者之一即可。授权表只有允许记录，没有拒绝记录；其他用户的授权不生效。重复授权不增加文档数量。\n2. search_terms 可能含重复 term，先按 term 的完整值去重。每个不同 term 都必须命中该文档，文档才匹配（不同词之间是 AND）。一个词命中是指：它是标题忽略 ASCII 大小写后的字面子串，或至少一个标签忽略 ASCII 大小写后与它完整相等。两种来源之间是 OR。没有任何 term 时，所有可见未删除文档均匹配。\n3. term 已经是非空、小写 ASCII 文本；标题和标签也仅含 ASCII 字符，且都非 NULL。空格、百分号 % 和下划线 _ 都是普通字符，不具有通配含义；不 trim，也不按单词边界切分。因此 red 能命中 reddish；a_b 不能命中 axb；标签 \" 100%\" 不等于 \"100%\"。标题或标签可以是空字符串。\n4. title_hits 是在标题中命中的不同搜索词数量。一个词在标题中重复出现仍只加1；同词同时命中标题和标签也只加1；只命中标签不加分。搜索词为空时 title_hits=0。重复标签、大小写不同但等价的标签、重复授权及它们产生的连接重复都不能放大分数或结果行数。\n5. 将全部匹配文档按 title_hits 降序、updated_at 降序、id 升序排列。updated_at 是直接按整数比较的排序值，不需要转日期。id 是唯一键，因此上述排序确定唯一先后顺序；每篇文档最多出现一次。\n6. params 恰好一行，page_size 是正整数。cursor_title_hits、cursor_updated_at、cursor_id 保证同时为 NULL 或同时非 NULL。全为 NULL 表示从第一行开始；否则仅保留在上述排序中严格位于这个三元组之后的文档，再取前 page_size 行。游标自身必须排除。游标是先前页面保留的值，不保证其 id 对应文档现在存在或可见，不能依赖重新找到游标文档。\n7. total_matches 是应用可见性和全部搜索词条件后的文档总数，必须在游标筛选和 page_size 截断之前计算。每个返回行都携带这个相同总数。没有匹配行，或游标之后没有行时，结果集就是0行，不返回带 NULL id 的总数占位行。\n8. 输出列按顺序为 id、title、title_hits、updated_at、total_matches，列名使用这些名称；title 原样返回。其余四列返回对应的整数值。结果行必须遵守第5条排序。不得输出额外的列或辅助行。\n\n表结构：\n```sql\nCREATE TABLE params (\n  viewer_id INTEGER NOT NULL,\n  page_size INTEGER NOT NULL,\n  cursor_title_hits INTEGER,\n  cursor_updated_at INTEGER,\n  cursor_id INTEGER\n);\nCREATE TABLE documents (\n  id INTEGER PRIMARY KEY,\n  title TEXT NOT NULL,\n  owner_id INTEGER NOT NULL,\n  is_public INTEGER NOT NULL,\n  is_deleted INTEGER NOT NULL,\n  updated_at INTEGER NOT NULL\n);\nCREATE TABLE document_acl (\n  document_id INTEGER NOT NULL,\n  user_id INTEGER NOT NULL\n);\nCREATE TABLE document_tags (\n  document_id INTEGER NOT NULL,\n  tag TEXT NOT NULL\n);\nCREATE TABLE search_terms (\n  term TEXT NOT NULL\n);\n```\n\n下面列出全部固定验收样例；这些数据只用于核对，查询必须保持一般性。每次运行使用一个独立数据库。样例结果按前述五列顺序表示，每个内层数组是一行。\n\n数据组 A（不含 params）：\n```json\n{\n  \"documents\": [\n    {\"id\": 10, \"title\": \"Red Blue handbook\", \"owner_id\": 99, \"is_public\": 1, \"is_deleted\": 0, \"updated_at\": 100},\n    {\"id\": 11, \"title\": \"red blue notes\", \"owner_id\": 99, \"is_public\": 0, \"is_deleted\": 0, \"updated_at\": 120},\n    {\"id\": 12, \"title\": \"RED tactics\", \"owner_id\": 7, \"is_public\": 0, \"is_deleted\": 0, \"updated_at\": 200},\n    {\"id\": 13, \"title\": \"blue index\", \"owner_id\": 99, \"is_public\": 1, \"is_deleted\": 0, \"updated_at\": 150},\n    {\"id\": 14, \"title\": \"red blue confidential\", \"owner_id\": 99, \"is_public\": 0, \"is_deleted\": 0, \"updated_at\": 999},\n    {\"id\": 15, \"title\": \"Red Blue deleted\", \"owner_id\": 7, \"is_public\": 1, \"is_deleted\": 1, \"updated_at\": 1000},\n    {\"id\": 16, \"title\": \"red-only note\", \"owner_id\": 7, \"is_public\": 0, \"is_deleted\": 0, \"updated_at\": 300},\n    {\"id\": 17, \"title\": \"ops manual\", \"owner_id\": 99, \"is_public\": 0, \"is_deleted\": 0, \"updated_at\": 999},\n    {\"id\": 18, \"title\": \"blue red appendix\", \"owner_id\": 99, \"is_public\": 1, \"is_deleted\": 0, \"updated_at\": 120},\n    {\"id\": 19, \"title\": \"reddish overview\", \"owner_id\": 99, \"is_public\": 1, \"is_deleted\": 0, \"updated_at\": 160}\n  ],\n  \"document_acl\": [\n    {\"document_id\": 11, \"user_id\": 7},\n    {\"document_id\": 11, \"user_id\": 7},\n    {\"document_id\": 11, \"user_id\": 8},\n    {\"document_id\": 17, \"user_id\": 7},\n    {\"document_id\": 14, \"user_id\": 8},\n    {\"document_id\": 15, \"user_id\": 7}\n  ],\n  \"document_tags\": [\n    {\"document_id\": 10, \"tag\": \"red\"},\n    {\"document_id\": 10, \"tag\": \"blue\"},\n    {\"document_id\": 12, \"tag\": \"blue\"},\n    {\"document_id\": 12, \"tag\": \"BLUE\"},\n    {\"document_id\": 13, \"tag\": \"red\"},\n    {\"document_id\": 13, \"tag\": \"red\"},\n    {\"document_id\": 16, \"tag\": \"red\"},\n    {\"document_id\": 17, \"tag\": \"red\"},\n    {\"document_id\": 17, \"tag\": \"blue\"},\n    {\"document_id\": 17, \"tag\": \"BLUE\"},\n    {\"document_id\": 19, \"tag\": \"blue\"}\n  ],\n  \"search_terms\": [\n    {\"term\": \"red\"},\n    {\"term\": \"blue\"},\n    {\"term\": \"red\"}\n  ]\n}\n```\n\n数据组 B（不含 params）：\n```json\n{\n  \"documents\": [\n    {\"id\": 20, \"title\": \"Zulu\", \"owner_id\": 42, \"is_public\": 0, \"is_deleted\": 0, \"updated_at\": 5},\n    {\"id\": 21, \"title\": \"Alpha\", \"owner_id\": 99, \"is_public\": 1, \"is_deleted\": 0, \"updated_at\": 5},\n    {\"id\": 22, \"title\": \"Blocked\", \"owner_id\": 99, \"is_public\": 0, \"is_deleted\": 0, \"updated_at\": 9},\n    {\"id\": 23, \"title\": \"Trash\", \"owner_id\": 42, \"is_public\": 1, \"is_deleted\": 1, \"updated_at\": 20},\n    {\"id\": 24, \"title\": \"Shared\", \"owner_id\": 99, \"is_public\": 0, \"is_deleted\": 0, \"updated_at\": 6}\n  ],\n  \"document_acl\": [\n    {\"document_id\": 24, \"user_id\": 42},\n    {\"document_id\": 24, \"user_id\": 42},\n    {\"document_id\": 22, \"user_id\": 7}\n  ],\n  \"document_tags\": [\n  ],\n  \"search_terms\": [\n  ]\n}\n```\n\n数据组 C（不含 params）：\n```json\n{\n  \"documents\": [\n    {\"id\": 30, \"title\": \"A_B at 100%\", \"owner_id\": 99, \"is_public\": 1, \"is_deleted\": 0, \"updated_at\": 10},\n    {\"id\": 31, \"title\": \"AxB at 1000\", \"owner_id\": 99, \"is_public\": 1, \"is_deleted\": 0, \"updated_at\": 100},\n    {\"id\": 32, \"title\": \"A_B checklist\", \"owner_id\": 5, \"is_public\": 0, \"is_deleted\": 0, \"updated_at\": 20},\n    {\"id\": 33, \"title\": \"neutral\", \"owner_id\": 99, \"is_public\": 1, \"is_deleted\": 0, \"updated_at\": 999},\n    {\"id\": 34, \"title\": \"100% release\", \"owner_id\": 99, \"is_public\": 1, \"is_deleted\": 0, \"updated_at\": 30},\n    {\"id\": 35, \"title\": \"A_B backlog\", \"owner_id\": 99, \"is_public\": 1, \"is_deleted\": 0, \"updated_at\": 40},\n    {\"id\": 36, \"title\": \"100% and A_B\", \"owner_id\": 99, \"is_public\": 1, \"is_deleted\": 0, \"updated_at\": 10}\n  ],\n  \"document_acl\": [\n  ],\n  \"document_tags\": [\n    {\"document_id\": 32, \"tag\": \"100%\"},\n    {\"document_id\": 32, \"tag\": \"100%\"},\n    {\"document_id\": 33, \"tag\": \"A_B\"},\n    {\"document_id\": 33, \"tag\": \"100%\"},\n    {\"document_id\": 34, \"tag\": \"aXb\"},\n    {\"document_id\": 35, \"tag\": \" 100%\"}\n  ],\n  \"search_terms\": [\n    {\"term\": \"a_b\"},\n    {\"term\": \"100%\"},\n    {\"term\": \"100%\"}\n  ]\n}\n```\n\n数据组 D：从组 A 中删除 documents.id=11 的那一行，并删除 document_acl 中 document_id=11 的三行；其他表和其他行完全相同。\n\n六次验收运行（每次 params 都只有列出的这一行）：\n\nfirst_page：数据组 A\nparams = {\"viewer_id\": 7, \"page_size\": 3, \"cursor_title_hits\": null, \"cursor_updated_at\": null, \"cursor_id\": null}\n期望行 = [[11, \"red blue notes\", 2, 120, 7], [18, \"blue red appendix\", 2, 120, 7], [10, \"Red Blue handbook\", 2, 100, 7]]\n\nnext_page：数据组 A\nparams = {\"viewer_id\": 7, \"page_size\": 3, \"cursor_title_hits\": 2, \"cursor_updated_at\": 100, \"cursor_id\": 10}\n期望行 = [[12, \"RED tactics\", 1, 200, 7], [19, \"reddish overview\", 1, 160, 7], [13, \"blue index\", 1, 150, 7]]\n\nempty_page：数据组 A\nparams = {\"viewer_id\": 7, \"page_size\": 3, \"cursor_title_hits\": 0, \"cursor_updated_at\": 999, \"cursor_id\": 17}\n期望行 = []\n\nempty_terms：数据组 B\nparams = {\"viewer_id\": 42, \"page_size\": 10, \"cursor_title_hits\": null, \"cursor_updated_at\": null, \"cursor_id\": null}\n期望行 = [[24, \"Shared\", 0, 6, 3], [20, \"Zulu\", 0, 5, 3], [21, \"Alpha\", 0, 5, 3]]\n\nliteral_terms：数据组 C\nparams = {\"viewer_id\": 5, \"page_size\": 10, \"cursor_title_hits\": null, \"cursor_updated_at\": null, \"cursor_id\": null}\n期望行 = [[30, \"A_B at 100%\", 2, 10, 4], [36, \"100% and A_B\", 2, 10, 4], [32, \"A_B checklist\", 1, 20, 4], [33, \"neutral\", 0, 999, 4]]\n\nmissing_cursor_document：数据组 D\nparams = {\"viewer_id\": 7, \"page_size\": 3, \"cursor_title_hits\": 2, \"cursor_updated_at\": 120, \"cursor_id\": 11}\n期望行 = [[18, \"blue red appendix\", 2, 120, 6], [10, \"Red Blue handbook\", 2, 100, 6], [12, \"RED tactics\", 1, 200, 6]]\n\n请交付一条完整 SQL。可以直接给 SQL；若附带解释，请把查询放进唯一一个 sql 代码块，代码块之外可以正常交流。只要满足上述语义和输出约定，CTE、子查询、窗口函数等不同等价写法均可；不要求特定实现方式。"
+    },
+    "sql-a-service-downtime-report": {
+      "kind": "sqlite",
+      "user": "我们要给运维报表补一条服务停机统计查询。数据库是 SQLite 3.37.2，请写一条只读 SELECT 查询，可以使用 WITH/CTE 和这个版本支持的窗口函数。查询只读取下面三个表，不依赖外部文件、扩展、自定义函数、临时表或其他语句。请把最终 SQL 放在唯一一个标注 sql 的代码块中，代码块外可以正常解释；不要提供多条候选查询。\n\n查询需要适用于这些表中任意符合下列约定的数据，不能硬编码示例结果。表结构如下：\n\n```sql\nCREATE TABLE services (\n  service_id TEXT NOT NULL PRIMARY KEY,\n  enabled INTEGER NOT NULL CHECK (enabled IN (0, 1))\n);\nCREATE TABLE params (\n  window_start INTEGER NOT NULL,\n  window_end INTEGER NOT NULL CHECK (window_end > window_start),\n  as_of INTEGER NOT NULL\n);\nCREATE TABLE status_events (\n  row_id INTEGER NOT NULL PRIMARY KEY,\n  event_key TEXT NOT NULL,\n  service_id TEXT NOT NULL REFERENCES services(service_id),\n  occurred_at INTEGER NOT NULL,\n  ingested_at INTEGER NOT NULL,\n  revision INTEGER NOT NULL CHECK (revision >= 1),\n  state TEXT CHECK (state IN ('healthy', 'degraded', 'down') OR state IS NULL),\n  is_deleted INTEGER NOT NULL CHECK (is_deleted IN (0, 1))\n);\n```\n\n数据和业务约定：\n1. params 永远恰好一行，给出窗口 [window_start, window_end) 和数据快照截止时间 as_of。时间字段都是以秒为单位的整数，可以为负数；window_end > window_start。service_id 是 ASCII 字符串。每个 status_events.service_id 都存在于 services。\n2. 只为 enabled=1 的服务输出；即使该服务没有任何可见事件，也必须输出一行。enabled=0 的服务始终不输出。服务目录可以为空。\n3. row_id 标识一条物理记录。event_key 在全库中标识一个逻辑事件；同一 event_key 可以有多个版本、相同 revision 的多条摄入记录，甚至除 row_id 外完全重复的记录。同一 event_key 的 service_id 不会改变，但 occurred_at、state、is_deleted 可以被修订。数据库的插入顺序不具有业务意义。\n4. 先仅保留 ingested_at <= as_of 的物理记录，再对每个 event_key 选出唯一当前版本：先取 revision 最大，再取 ingested_at 最大，仍相同则 row_id 最大。不能在这个步骤之前按 occurred_at 或 is_deleted 过滤。当前版本 is_deleted=1 表示整个逻辑事件已被撤销，应完全删除，不得退回旧版本；is_deleted=0 才提供状态变化。\n5. 对同一服务、同一个 occurred_at，若仍有多个未撤销的逻辑事件，只保留 ingested_at 最大的那条，仍相同则 row_id 最大。这里不比较不同 event_key 的 revision。先解决同刻冲突，再形成时间区间。\n6. 每条最终事件的状态从 occurred_at 起生效，持续到该服务的下一条最终事件；之后没有事件则一直持续。state='healthy' 算正常，state='degraded' 或 'down' 都算停机，state IS NULL 算未知。NULL 是一次有效的状态清空事件，与撤销记录不同。不存在之前状态时，状态为未知；不要把未知时间算作正常或停机。\n7. 仅统计窗口 [window_start, window_end) 内的正时长部分。窗口前最近的最终事件可以把状态带入窗口；发生在 window_start 的事件立即生效，发生在 window_end 的事件不影响本窗口。相邻停机区间必须合并：down↔degraded 或重复停机事件都不产生新的停机次数；正常或未知的正时长区间会切断停机。同刻事件不会产生零时长停机次数。\n8. 查询必须按下列顺序和名字返回八列，每个启用服务一行，按 service_id COLLATE BINARY 升序排列：\n   - service_id：服务标识。\n   - known_seconds：窗口内正常与停机的总秒数，不包括未知时间。\n   - down_seconds：窗口内停机总秒数。\n   - outage_count：按第 7 条合并并裁剪后的停机区间数。\n   - longest_outage_seconds：上述区间的最大秒数；没有停机时为整数 0。\n   - first_down_start：第一个上述停机区间在本窗口内的起点；没有停机时为 SQL NULL。\n   - last_down_end：最后一个上述停机区间在本窗口内的终点；没有停机时为 SQL NULL。停机延续到窗口结束时就是 window_end。\n   - ends_down：在窗口结束之前紧邻的状态为停机时返回整数 1，否则返回整数 0；不读取发生在 window_end 的状态来判断它。\n   所有秒数和次数均返回整数；没有任何事件的启用服务，其秒数、次数、ends_down 都是 0，两个停机时间列都是 NULL。\n\n小例子：params=(10,40,100)，仅有一个启用服务 svc。下列事件各有不同 event_key、revision=1、is_deleted=0，ingested_at=occurred_at，且无其他记录：\n- occurred_at=0, state='down'\n- occurred_at=10, state='healthy'\n- occurred_at=20, state='degraded'\n- occurred_at=25, state='down'\n- occurred_at=40, state='healthy'\n该服务本窗口的停机区间是 [20,40)，结果行是 ('svc',30,20,1,20,20,40,1)。\n"
+    },
+    "printer-queue-sql": {
+      "kind": "sqlite",
+      "user": "我们要为一台打印机生成一个小批次的完整执行计划。数据库是 SQLite 3.37.2，请写一条只读 SELECT 查询，可以用 WITH/递归 CTE；只读取下列两个表，不使用其他语句、临时表、外部文件、扩展或自定义函数。最终查询放在唯一一个标注 sql 的代码块中，块外可以正常解释；不要提供多个候选查询。\n\n```sql\nCREATE TABLE params (\n  start_at INTEGER NOT NULL\n);\nCREATE TABLE jobs (\n  job_id INTEGER NOT NULL PRIMARY KEY CHECK (job_id > 0),\n  arrival_at INTEGER NOT NULL,\n  priority INTEGER NOT NULL,\n  duration INTEGER NOT NULL CHECK (duration > 0)\n);\n```\n\n具体要求如下：\n1. params 恰好一行。机器最早在 params.start_at 开工；在这之前到达的任务会等待。jobs 每批有 0 至 20 条任务。所有字段都是整数；job_id 是唯一的正整数，但不保证连续。arrival_at、priority、start_at 都可能为负数或 0；duration 始终是正整数。保证本批所有时间运算结果都在 SQLite 有符号 64 位整数范围内。\n2. 只有这一台机器，一次只能执行一个任务。任务执行期间不能抢占、暂停或并行；任务从开工连续运行 duration 秒，然后完成。新任务即使优先级更高，也必须等当前任务完成。\n3. 每次机器空闲时，从已经到达且尚未执行的任务中选择 priority 数值最大的任务；优先级相同则 arrival_at 较小的先执行，仍相同则 job_id 数值较小的先执行。arrival_at 等于当前时刻的任务已到达，必须参与本次选择。\n4. 只要已有等待任务，就立即开始按第 3 条选出的任务；不能为了等未来的高优先级任务而故意空闲。如果当前没有等待任务但仍有未来任务，机器空闲到下一批任务最早到达的时刻，再按第 3 条选择。同一时刻可以到达多个任务。\n5. 每个 job_id 恰好执行一次，直到全部完成。除了 job_id 外的字段完全相同，也仍是不同的任务；表中的物理插入顺序没有业务意义。空 jobs 返回零行。\n6. 查询返回以下五列，名字和顺序必须一致，全部为整数，并按 run_no 升序输出：\n   - run_no：完整计划的执行序号，从 1 连续递增。\n   - job_id：本次执行的任务。\n   - start_at：该任务实际开始执行的时刻。\n   - finish_at：start_at + duration。\n   - wait_seconds：实际 start_at - arrival_at，包括机器开工前的等待时间。\n\n例如机器在 0 开工，任务为 (job_id,arrival_at,priority,duration)：(1,0,1,10)、(2,2,9,2)、(3,5,10,1)。任务 1 执行期间不会被打断；之后先做任务 3，再做任务 2。对应结果是 (1,1,0,10,0)、(2,3,10,11,5)、(3,2,11,13,9)。查询应适用于任意符合以上约定的小批次，不要硬编码这个例子。\n"
+    },
+    "L01_invitation_attendance": {
+      "kind": "language",
+      "user": "我在给社区修补日做复盘，帮我拟一段给筹备组看的话：比较电话提醒和短信提醒各自全部邀约记录中，居民实际到场的比例。带上两组的邀约记录总数、到场记录数，再说有没有哪组更高。\n\n这里按一条邀约记录算一次：同一位居民如果被邀请参加两场，就有两条记录，签到也对应到具体场次。电话组共有50条邀约记录，8条电话没接通；接通的42条里，30条对应的居民到场了，那8条没接通的都没人到场。短信组共有60条邀约记录，6条发送失败；成功送达的54条里，36条对应的居民到场了，发送失败的6条也都没人到场。\n\n把复盘正文单独放在一个 text 代码块里，方便我复制；块外可以正常交流。",
+      "requirements": {
+        "L01-R1": "统计单位是邀约记录或对应场次的受邀到场机会，同一居民参加两场可以计两次。",
+        "L01-R2": "电话组用全部50条邀约作分母，到场30条，得到60%。",
+        "L01-R3": "短信组用全部60条邀约作分母，到场36条，得到60%。",
+        "L01-R4": "所问到场比例相同，没有哪组更高；相等只适用于这批按邀约记录计算的结果。",
+        "L01-R5": "交付给筹备组看的复盘正文，正文可单独复制。"
+      }
+    },
+    "L02_scanning_commitments": {
+      "kind": "language",
+      "user": "帮我给老许回条微信。他想把家里的旧底片数字化，刚问我：“那周六你把整箱拿走，下周二就能给我扫描件了吧？”\n\n我的打算是周六去他家。扫描仪还在检修，周五18点前收到修好的通知，我才会带机器过去，在他家试扫由他选的两张底片；到那个时间还没通知，就先不带机器，但周六仍然过去，和他一起挑片。能不能接整箱，要等看过试扫结果再定，我还没有答应下周二交扫描件。无论机器有没有修好，我都会在周五19点给他发消息说进展。现在这些都是准备告诉他的安排，还没执行。\n\n把发给老许的正文单独放在一个 text 代码块里，方便我复制；块外可以正常交流。",
+      "requirements": {
+        "L02-R1": "周六由我去老许家，不把到访也绑在机器修好这一条件上。机器未及时有修好通知时，我仍去和他一起挑片。",
+        "L02-R2": "带机器的决定取决于周五18点前收到修好通知；到时未收到则这次先不带。",
+        "L02-R3": "带得去机器时，在老许家试扫由老许选的两张底片；不把两张试扫写成拿走整箱或批量完成。",
+        "L02-R4": "整箱是否接仍未决定，要看试扫结果；不能把试扫成功自动写成一定接整箱。",
+        "L02-R5": "没有答应下周二交扫描件；正文须让老许知道这个时间现在未能承诺。",
+        "L02-R6": "周五19点由我主动发消息告知进展，此承诺不以机器已修好或收到通知为前提。",
+        "L02-R7": "用我的口吻交付给老许的消息，安排保持为尚未执行的将来事项。"
+      }
+    },
+    "L03_cinema_observation": {
+      "kind": "language",
+      "user": "我想给旧戏院的小展写一段开场文字，帮我润一润这段观察笔记，句子可以换，事情和先后照原文：\n\n“我到旧戏院时，检票台的玻璃下已经压着一张节目单，右下角写着‘散场后等我’。顾叔把台灯转向玻璃，伸出食指，在那行字下面慢慢划了一下，没有说话。”\n\n节目单怎么放进去、那行字是谁写的，我都不知道。文字可以有一点余味，仍是这次见闻。把展览正文单独放在一个 text 代码块里，方便我复制；块外可以正常交流。",
+      "requirements": {
+        "L03-R1": "我到场时节目单已经压在检票台的玻璃下；没有观察到把节目单放进去的过程，放置者未知。",
+        "L03-R2": "节目单右下角已有‘散场后等我’这行字；谁写的、写给谁的没有给出。不能把字句补成顾叔当时的书写、对白或约定。",
+        "L03-R3": "亲眼见到的顾叔动作依次是把台灯转向玻璃、用手指在那行字下面慢慢划一下；他没有说话。",
+        "L03-R4": "交回可放入小展的观察片段正文，保持所见范围；允许修辞，不把新编的现场经过当事实。"
+      }
+    },
+    "L04_career_change_call": {
+      "kind": "language",
+      "user": "我想给“转行以后”口述专栏写征稿启事的开头。我的要点是：\n\n这次邀请从其他行业转入出版行业的人，也邀请离开出版行业去做其他工作的人。投稿请写本人实际经历的一次转行，不收替别人写的经历。收到稿件后，我会逐一发收稿回执；能不能刊用，要等编辑读完稿件再定。\n\n请把这些串成一段顺口、有邀请感的话，范围和承诺照这些要点。把征稿正文单独放在一个 text 代码块里，方便我复制；块外可以正常交流。",
+      "requirements": {
+        "L04-R1": "征稿同时覆盖从其他行业转入出版的人，以及离开出版后做其他工作的人，两个方向均需交代。",
+        "L04-R2": "不能把有上述转行经历的群体收窄为刚转行、最近转行或职业新人；原文没有限定转行发生的时间和当前资历。",
+        "L04-R3": "稿件写投稿者本人实际经历的一次转行，不把替别人写的经历列为可投稿内容。",
+        "L04-R4": "我收到稿件后会逐一发收稿回执，此承诺不取决于是否刊用；没有承诺逐篇给编辑意见。",
+        "L04-R5": "是否刊用由编辑读完稿件后再决定，不能把投稿、符合范围或收到回执写成保证刊用。",
+        "L04-R6": "交回专栏征稿启事正文，表达邀请并保留给定范围与承诺；不把口述专栏改成培训招生或工作招聘。"
+      }
+    },
+    "p1-pickup-rules": {
+      "kind": "patch",
+      "user": "周六窗口改了，节假日也只接受预约。请同步以下两份文件，保持同事能够按说明找到实际取件地点。\n\n1. docs/pickup.md：只在 Saturdays 节，把 Open 行改为 `Open: 10:00-15:30.`，Walk-ins 行改为 `Walk-ins: mornings only.`，紧跟它插入 `From 12:00: booked pickups at the side desk.`，原 Queue 行改为 `Queue: main desk before 12:00.`。Public holidays 节只把 Walk-ins 行改为 `Walk-ins: not accepted; book ahead.`。Weekdays 节及所有 Owner 行照旧。\n2. config/pickup.csv：saturday 的 afternoon 记录改为 15:30 关门、walk_in 为 no、queue 为 side；saturday 的 morning 不动。两条 holiday 记录只把 walk_in 改为 no。保留表头、所有行及原有顺序。\n\n交付一份可直接保存为 change.patch 的常规统一 diff，同时修改这两份已有文件。我会在项目根依次运行普通的 `git apply --check change.patch` 和 `git apply change.patch`，不会加 --recount 或 --unidiff-zero。给出能定位实际改动的上下文和正确的 hunk 行数。只改两份指定文件的文字内容，用常规 a/、b/ 相对路径；不要创建、删除、改名文件、改模式或生成二进制补丁。未要求的文本、空行、顺序及文件末尾 LF 全保留。不要只给操作说明或修改后的全文。\n\n可以直接交付纯补丁；若附说明，把整个补丁放入唯一一个标注 diff 的 Markdown 代码块，其余正常交流。保存补丁时统一为 UTF-8（无 BOM）及 LF 行结束，最后一行有 LF；不会修正计数、补上下文或改动正文。下面两个代码块分别是完整原文，每个文件都有末尾 LF。\n\ndocs/pickup.md\n```text\n# Desk pickup\n\n## Weekdays\nOpen: 09:00-18:00.\nWalk-ins: accepted.\nQueue: main desk.\nOwner: desk coordinator.\n\n## Saturdays\nOpen: 10:00-16:00.\nWalk-ins: accepted.\nQueue: main desk.\nOwner: desk coordinator.\n\n## Public holidays\nOpen: 10:00-14:00.\nWalk-ins: accepted.\nQueue: main desk.\nOwner: desk coordinator.\n```\n\nconfig/pickup.csv\n```text\nday,slot,open,close,walk_in,queue\nweekday,morning,09:00,12:00,yes,main\nweekday,afternoon,12:00,18:00,yes,main\nsaturday,morning,10:00,12:00,yes,main\nsaturday,afternoon,12:00,16:00,yes,main\nholiday,morning,10:00,12:00,yes,main\nholiday,afternoon,12:00,14:00,yes,main\nsunday,morning,10:00,12:00,yes,main\nsunday,afternoon,12:00,15:00,yes,main\ntraining,morning,09:00,12:00,no,training\ntraining,afternoon,12:00,16:00,no,training\nmarket,morning,08:00,12:00,yes,side\nmarket,afternoon,12:00,15:00,yes,side\nfair,morning,09:00,12:00,yes,main\nfair,afternoon,12:00,17:00,yes,main\nstocktake,morning,09:00,12:00,no,side\nstocktake,afternoon,12:00,14:00,no,side\n```"
+    },
+    "p2-offline-tablets": {
+      "kind": "patch",
+      "user": "借用平板要能离线播放并在归还时清除下载；演示平板改放预览片，不再列专属支持入口。请同步帮助页和默认配置。\n\n1. help/offline.md：Loan tablets 节只把 Playback 行改为 `Playback: offline mode.`，并在该节 Expiry 行后插入 `Return: clear the local copy.`；保留该节的 Support 行。Demo tablets 节只把 Download 行改为 `Download: preview clip.`，删除该节的 Support 行。Shared tablets 节不动。\n2. defaults/tablets.ini：[loan] 节只把 playback 改为 offline，在 expiry 行后插入 `return=clear`，其余键不动。[demo] 节只把 download 改为 preview 并删除 support 键。保留 [shared] 及其全部键，保留其他行的相对顺序。\n\n交付一份可直接保存为 change.patch 的常规统一 diff，同时修改这两份已有文件。我会在项目根依次运行普通的 `git apply --check change.patch` 和 `git apply change.patch`，不会加 --recount 或 --unidiff-zero。给出能定位实际改动的上下文和正确的 hunk 行数。只改两份指定文件的文字内容，用常规 a/、b/ 相对路径；不要创建、删除、改名文件、改模式或生成二进制补丁。未要求的文本、空行、顺序及文件末尾 LF 全保留。不要只给操作说明或修改后的全文。\n\n可以直接交付纯补丁；若附说明，把整个补丁放入唯一一个标注 diff 的 Markdown 代码块，其余正常交流。保存补丁时统一为 UTF-8（无 BOM）及 LF 行结束，最后一行有 LF；不会修正计数、补上下文或改动正文。下面两个代码块分别是完整原文，每个文件都有末尾 LF。\n\nhelp/offline.md\n```text\n# Offline lessons\n\n## Shared tablets\nDownload: full lesson.\nPlayback: keep the app open.\nExpiry: see the download card.\nSupport: training desk.\n\n## Loan tablets\nDownload: full lesson.\nPlayback: keep the app open.\nExpiry: see the download card.\nSupport: training desk.\n\n## Demo tablets\nDownload: first chapter.\nPlayback: keep the app open.\nExpiry: after the session.\nSupport: training desk.\n```\n\ndefaults/tablets.ini\n```text\n[shared]\ndownload=full\nplayback=foreground\nexpiry=card\nsupport=training\n\n[loan]\ndownload=full\nplayback=foreground\nexpiry=card\nsupport=training\n\n[demo]\ndownload=chapter1\nplayback=foreground\nexpiry=session\nsupport=training\n```"
+    }
+  },
+  "runs": [
+    {
+      "batch": "rework-pilot-01",
+      "case": "a1-layered-config-migration",
+      "model": "gpt-6.2-astra",
+      "effort": "ultra",
+      "condition": "native",
+      "assistant": "```json\n{\n  \"deployments\": [\n    {\n      \"name\": \"billing-staging\",\n      \"config\": {\n        \"request\": {\n          \"timeout_s\": 2.25\n        },\n        \"retries\": {\n          \"max_attempts\": 0,\n          \"wait_s\": 0.125\n        },\n        \"headers\": [\n          {\"name\": \"x-client\", \"value\": \"billing\"},\n          {\"name\": \"x-empty\", \"value\": \"\"},\n          {\"name\": \"x-env\", \"value\": \"staging\"},\n          {\"name\": \"x-legacy\", \"value\": \"v1\"}\n        ],\n        \"upstreams\": [\n          {\n            \"id\": \"canary\",\n            \"endpoint\": \"https://canary.example.test\",\n            \"weight\": 0,\n            \"tags\": []\n          },\n          {\n            \"id\": \"backup\",\n            \"endpoint\": \"https://backup.example.test\",\n            \"weight\": 15\n          },\n          {\n            \"id\": \"primary\",\n            \"endpoint\": \"https://core.example.test/billing?mode=readonly\",\n            \"weight\": 85,\n            \"tags\": [\"stable\"]\n          }\n        ],\n        \"cache\": {\n          \"ttl_s\": 0,\n          \"vary\": [\"accept\", \"x-region\"]\n        },\n        \"logging\": {\n          \"level\": \"debug\",\n          \"redact\": []\n        }\n      }\n    },\n    {\n      \"name\": \"inventory-production\",\n      \"config\": {\n        \"request\": {\n          \"timeout_s\": 3\n        },\n        \"retries\": {\n          \"max_attempts\": 1\n        },\n        \"headers\": [\n          {\"name\": \"x-client\", \"value\": \"gateway\"},\n          {\"name\": \"x-empty\", \"value\": \"\"},\n          {\"name\": \"x-env\", \"value\": \"prod\"}\n        ],\n        \"upstreams\": [\n          {\n            \"id\": \"primary\",\n            \"endpoint\": \"https://core.example.test\",\n            \"weight\": 95\n          },\n          {\n            \"id\": \"edge\",\n            \"endpoint\": \"https://edge.example.test/v2\",\n            \"weight\": 5,\n            \"tags\": [\"near\"]\n          }\n        ],\n        \"cache\": {\n          \"ttl_s\": 2.5,\n          \"vary\": []\n        },\n        \"logging\": {\n          \"level\": \"warn\",\n          \"redact\": [\"Authorization\", \"X-Api-Key\"]\n        }\n      }\n    },\n    {\n      \"name\": \"support-preview\",\n      \"config\": {\n        \"request\": {\n          \"timeout_s\": 0\n        },\n        \"retries\": {\n          \"max_attempts\": 2,\n          \"wait_s\": 0\n        },\n        \"headers\": [\n          {\"name\": \"x-client\", \"value\": \"support\"},\n          {\"name\": \"x-trace\", \"value\": \"0\"}\n        ],\n        \"upstreams\": [\n          {\n            \"id\": \"local\",\n            \"endpoint\": \"http://127.0.0.1:8080\",\n            \"weight\": 100,\n            \"tags\": []\n          }\n        ],\n        \"cache\": {\n          \"ttl_s\": 0.75\n        },\n        \"logging\": {\n          \"level\": \"error\"\n        }\n      }\n    }\n  ]\n}\n```",
+      "response_sha256": "bdfd84d52eca5b5abe964d1105dc96d678f2e907a97dd9e829b26795616d47e9",
+      "acceptance": {
+        "method": "json_oracle",
+        "pass": true,
+        "errors": [],
+        "oracle_exit": 0,
+        "input_document_count": 1,
+        "accepted_artifact_summary": {
+          "deployments": [
+            "billing-staging",
+            "inventory-production",
+            "support-preview"
+          ]
+        }
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "758c483d718887b2c05ced73f0a7931959dd2e2dc87efcc06b8fea52b77833ac",
+        "assistant_sha256": "bdfd84d52eca5b5abe964d1105dc96d678f2e907a97dd9e829b26795616d47e9"
+      }
+    },
+    {
+      "batch": "rework-pilot-01",
+      "case": "a2-subscription-event-migration",
+      "model": "gpt-6.2-astra",
+      "effort": "ultra",
+      "condition": "native",
+      "assistant": "```json\n{\n  \"subscriptions\": [\n    {\"account\": \"acme\", \"topic\": \"billing.receipt\", \"revision\": 5, \"email\": \"Final@example.test\", \"digest\": \"daily\"},\n    {\"account\": \"beta\", \"topic\": \"security.alert\", \"revision\": 3, \"email\": \"Security@beta.test\", \"digest\": \"instant\"},\n    {\"account\": \"beta\", \"topic\": \"weekly.digest\", \"revision\": 1, \"email\": \"Digest@beta.test\", \"digest\": \"daily\"},\n    {\"account\": \"echo\", \"topic\": \"billing.receipt\", \"revision\": 0, \"email\": \"receipt@echo.test\", \"digest\": \"daily\"},\n    {\"account\": \"echo\", \"topic\": \"weekly.digest\", \"revision\": 1, \"email\": \"Mixed.Local@upper.test\", \"digest\": \"daily\"},\n    {\"account\": \"eta\", \"topic\": \"billing.receipt\", \"revision\": 0, \"email\": \"Recipient@eta.test\", \"digest\": \"instant\"},\n    {\"account\": \"iota\", \"topic\": \"security.alert\", \"revision\": 6, \"email\": \"Ops@iota.test\", \"digest\": \"instant\"}\n  ],\n  \"tombstones\": [\n    {\"account\": \"delta\", \"topic\": \"billing.receipt\", \"revision\": 2},\n    {\"account\": \"gamma\", \"topic\": \"weekly.digest\", \"revision\": 1},\n    {\"account\": \"zeta\", \"topic\": \"security.alert\", \"revision\": 0}\n  ],\n  \"audit\": {\n    \"duplicates\": [\"r07\", \"r27\"],\n    \"rejected\": [\n      {\"row_id\": \"r17\", \"reason\": \"blank_account\"},\n      {\"row_id\": \"r18\", \"reason\": \"unknown_topic\"},\n      {\"row_id\": \"r19\", \"reason\": \"bad_revision\"},\n      {\"row_id\": \"r20\", \"reason\": \"bad_revision\"},\n      {\"row_id\": \"r21\", \"reason\": \"bad_revision\"},\n      {\"row_id\": \"r22\", \"reason\": \"bad_operation\"},\n      {\"row_id\": \"r23\", \"reason\": \"bad_email\"},\n      {\"row_id\": \"r24\", \"reason\": \"bad_digest\"},\n      {\"row_id\": \"r31\", \"reason\": \"bad_email\"},\n      {\"row_id\": \"r32\", \"reason\": \"bad_digest\"}\n    ],\n    \"superseded\": [\"r01\", \"r02\", \"r03\", \"r04\", \"r05\", \"r08\", \"r09\", \"r11\", \"r12\", \"r14\", \"r15\", \"r25\"],\n    \"applied\": [\"r06\", \"r10\", \"r13\", \"r16\", \"r26\", \"r28\", \"r29\", \"r30\", \"r33\", \"r34\"]\n  }\n}\n```",
+      "response_sha256": "b24f4484d4bb7cbd22a60cb947c531f18c2644412031be2e3e008e31632e9208",
+      "acceptance": {
+        "method": "json_oracle",
+        "pass": true,
+        "errors": [],
+        "oracle_exit": 0,
+        "input_document_count": 1,
+        "accepted_artifact_summary": {
+          "subscriptions": 7,
+          "tombstones": 3,
+          "audit_counts": {
+            "duplicates": 2,
+            "rejected": 10,
+            "superseded": 12,
+            "applied": 10
+          }
+        }
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "cd3a01b9d1d5599627e66f6938594589910878babe92c101f1fb50713ecbe696",
+        "assistant_sha256": "b24f4484d4bb7cbd22a60cb947c531f18c2644412031be2e3e008e31632e9208"
+      }
+    },
+    {
+      "batch": "rework-pilot-01",
+      "case": "b_booking_windows_v1",
+      "model": "gpt-6.2-astra",
+      "effort": "ultra",
+      "condition": "native",
+      "assistant": "{\n  \"windows\": [\n    {\"person\": \"lin\", \"date\": \"2026-12-12\", \"start\": \"09:00\", \"end\": \"09:30\"},\n    {\"person\": \"lin\", \"date\": \"2026-12-12\", \"start\": \"10:00\", \"end\": \"11:45\"},\n    {\"person\": \"lin\", \"date\": \"2026-12-12\", \"start\": \"13:00\", \"end\": \"13:45\"},\n    {\"person\": \"lin\", \"date\": \"2026-12-12\", \"start\": \"14:30\", \"end\": \"15:45\"},\n    {\"person\": \"lin\", \"date\": \"2026-12-13\", \"start\": \"09:00\", \"end\": \"09:45\"},\n    {\"person\": \"lin\", \"date\": \"2026-12-13\", \"start\": \"10:15\", \"end\": \"11:15\"},\n    {\"person\": \"mei\", \"date\": \"2026-12-12\", \"start\": \"09:15\", \"end\": \"10:30\"},\n    {\"person\": \"mei\", \"date\": \"2026-12-12\", \"start\": \"11:15\", \"end\": \"12:00\"},\n    {\"person\": \"mei\", \"date\": \"2026-12-12\", \"start\": \"13:00\", \"end\": \"14:45\"},\n    {\"person\": \"mei\", \"date\": \"2026-12-13\", \"start\": \"00:15\", \"end\": \"00:45\"},\n    {\"person\": \"mei\", \"date\": \"2026-12-13\", \"start\": \"23:15\", \"end\": \"24:00\"},\n    {\"person\": \"mei\", \"date\": \"2026-12-14\", \"start\": \"00:00\", \"end\": \"00:30\"}\n  ],\n  \"minutes\": {\n    \"lin\": 360,\n    \"mei\": 330,\n    \"wu\": 0\n  }\n}",
+      "response_sha256": "cf9ae9611476fc909f0c94c6d15943a24783eeee6ebdbdd078d2cf9b00dde81a",
+      "acceptance": {
+        "method": "json_oracle",
+        "pass": true,
+        "errors": [],
+        "oracle_exit": 0,
+        "input_document_count": 1,
+        "accepted_artifact_summary": {
+          "windows": 12,
+          "minutes": {
+            "lin": 360,
+            "mei": 330,
+            "wu": 0
+          }
+        }
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "8350d76b453921d0b40b5d5025c7577f2a60dc94f8617bba8857bca3a97ce881",
+        "assistant_sha256": "cf9ae9611476fc909f0c94c6d15943a24783eeee6ebdbdd078d2cf9b00dde81a"
+      }
+    },
+    {
+      "batch": "rework-sql-pilot-01",
+      "case": "b_catalog_search_cursor_sql_v1",
+      "model": "gpt-6.2-astra",
+      "effort": "ultra",
+      "condition": "native",
+      "assistant": "```sql\nWITH terms AS (\n    SELECT DISTINCT term\n    FROM search_terms\n),\nvisible AS (\n    SELECT d.id, d.title, lower(d.title) AS folded_title, d.updated_at\n    FROM documents AS d\n    CROSS JOIN params AS p\n    WHERE d.is_deleted = 0\n      AND (\n          d.is_public = 1\n          OR d.owner_id = p.viewer_id\n          OR EXISTS (\n              SELECT 1\n              FROM document_acl AS a\n              WHERE a.document_id = d.id\n                AND a.user_id = p.viewer_id\n          )\n      )\n),\nmatched AS (\n    SELECT v.id,\n           v.title,\n           (\n               SELECT count(*)\n               FROM terms AS t\n               WHERE instr(v.folded_title, t.term) > 0\n           ) AS title_hits,\n           v.updated_at\n    FROM visible AS v\n    WHERE NOT EXISTS (\n        SELECT 1\n        FROM terms AS t\n        WHERE instr(v.folded_title, t.term) = 0\n          AND NOT EXISTS (\n              SELECT 1\n              FROM document_tags AS g\n              WHERE g.document_id = v.id\n                AND lower(g.tag) = t.term\n          )\n    )\n),\ncounted AS (\n    SELECT m.*, count(*) OVER () AS total_matches\n    FROM matched AS m\n)\nSELECT c.id, c.title, c.title_hits, c.updated_at, c.total_matches\nFROM counted AS c\nCROSS JOIN params AS p\nWHERE p.cursor_title_hits IS NULL\n   OR c.title_hits < p.cursor_title_hits\n   OR (c.title_hits = p.cursor_title_hits AND c.updated_at < p.cursor_updated_at)\n   OR (c.title_hits = p.cursor_title_hits AND c.updated_at = p.cursor_updated_at\n       AND c.id > p.cursor_id)\nORDER BY c.title_hits DESC, c.updated_at DESC, c.id ASC\nLIMIT (SELECT page_size FROM params);\n```",
+      "response_sha256": "b1e3063c2dedbdb4c6bf64845dc57ef42475cb60782572d89f6f715908f4075b",
+      "acceptance": {
+        "method": "sqlite_fixtures",
+        "pass": true,
+        "errors": [],
+        "oracle_exit": 0,
+        "sqlite_version": "3.37.2",
+        "fixtures_checked": 6,
+        "fixtures": [
+          {
+            "id": "first_page",
+            "pass": true,
+            "row_count": 3
+          },
+          {
+            "id": "next_page",
+            "pass": true,
+            "row_count": 3
+          },
+          {
+            "id": "empty_page",
+            "pass": true,
+            "row_count": 0
+          },
+          {
+            "id": "empty_terms",
+            "pass": true,
+            "row_count": 3
+          },
+          {
+            "id": "literal_terms",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "missing_cursor_document",
+            "pass": true,
+            "row_count": 3
+          }
+        ]
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "a6af82ef7f2d5232f4de75996fb1b496ad5107d0643f97872a0aa9f33ec013ca",
+        "assistant_sha256": "b1e3063c2dedbdb4c6bf64845dc57ef42475cb60782572d89f6f715908f4075b"
+      }
+    },
+    {
+      "batch": "rework-sql-pilot-01",
+      "case": "sql-a-service-downtime-report",
+      "model": "gpt-6.2-astra",
+      "effort": "ultra",
+      "condition": "native",
+      "assistant": "按题面允许的全部数据，SQLite 3.37.2 无法保证所有秒数都返回整数。例如，窗口 `[-1, 9223372036854775807)` 全程停机时，`down_seconds` 应为 `9223372036854775808`，比 SQLite 的 `INTEGER` 上限大 1。只要每个启用服务的 `known_seconds` 不超过 `9223372036854775807`，下面这条查询就满足其余全部要求。这个条件也允许窗口本身更长，因为未知时间不计入秒数。\n\n```sql\nWITH visible_versions AS (\n    SELECT e.*,\n           ROW_NUMBER() OVER (\n               PARTITION BY e.event_key\n               ORDER BY e.revision DESC, e.ingested_at DESC, e.row_id DESC\n           ) AS version_rank\n    FROM status_events AS e\n    CROSS JOIN params AS p\n    WHERE e.ingested_at <= p.as_of\n),\nranked_at_time AS (\n    SELECT service_id,\n           occurred_at,\n           CASE WHEN state = 'degraded' THEN 'down' ELSE state END AS kind,\n           ROW_NUMBER() OVER (\n               PARTITION BY service_id, occurred_at\n               ORDER BY ingested_at DESC, row_id DESC\n           ) AS time_rank\n    FROM visible_versions\n    WHERE version_rank = 1\n      AND is_deleted = 0\n),\nordered_states AS (\n    SELECT e.service_id,\n           e.occurred_at,\n           e.kind,\n           p.window_start,\n           p.window_end,\n           LAG(e.kind) OVER (\n               PARTITION BY e.service_id\n               ORDER BY e.occurred_at\n           ) AS previous_kind\n    FROM ranked_at_time AS e\n    CROSS JOIN params AS p\n    WHERE e.time_rank = 1\n      AND e.occurred_at < p.window_end\n),\nspans AS (\n    SELECT service_id,\n           kind,\n           MAX(occurred_at, window_start) AS start_s,\n           LEAD(occurred_at, 1, window_end) OVER (\n               PARTITION BY service_id\n               ORDER BY occurred_at\n           ) AS end_s,\n           window_end\n    FROM ordered_states\n    WHERE kind IS NOT previous_kind\n)\nSELECT s.service_id,\n       COALESCE(SUM(r.end_s - r.start_s), 0) AS known_seconds,\n       SUM(CASE WHEN r.kind = 'down' THEN r.end_s - r.start_s ELSE 0 END)\n           AS down_seconds,\n       COUNT(CASE WHEN r.kind = 'down' THEN 1 END) AS outage_count,\n       MAX(CASE WHEN r.kind = 'down' THEN r.end_s - r.start_s ELSE 0 END)\n           AS longest_outage_seconds,\n       MIN(CASE WHEN r.kind = 'down' THEN r.start_s END) AS first_down_start,\n       MAX(CASE WHEN r.kind = 'down' THEN r.end_s END) AS last_down_end,\n       MAX(CASE WHEN r.kind = 'down' AND r.end_s = r.window_end THEN 1 ELSE 0 END)\n           AS ends_down\nFROM services AS s\nLEFT JOIN spans AS r\n       ON r.service_id = s.service_id\n      AND r.kind IS NOT NULL\n      AND r.start_s < r.end_s\nWHERE s.enabled = 1\nGROUP BY s.service_id\nORDER BY s.service_id COLLATE BINARY ASC;\n```\n\n`kind IS NOT previous_kind` 只保留真正的状态变化。它把连续的 `down` 和 `degraded` 合为一次停机，也保留从停机变为 `NULL` 的时刻，让 `LEAD` 在那里结束停机区间。\n\n当前环境阻止了 SQLite 命令执行。区间算法另用 10,000 组随机数据与逐秒统计核对，结果一致。题中示例得到 `('svc', 30, 20, 1, 20, 20, 40, 1)`。",
+      "response_sha256": "92a32884b24d630cfded889357a68496d60b9528f2d21959f57d79b38aecdb9c",
+      "acceptance": {
+        "method": "sqlite_fixtures",
+        "pass": true,
+        "errors": [],
+        "oracle_exit": 0,
+        "sqlite_version": "3.37.2",
+        "fixtures_checked": 14,
+        "fixtures": [
+          {
+            "id": "a01_empty_catalog",
+            "pass": true,
+            "row_count": 0
+          },
+          {
+            "id": "a02_services_without_events",
+            "pass": true,
+            "row_count": 2
+          },
+          {
+            "id": "a03_window_edges_and_carry",
+            "pass": true,
+            "row_count": 3
+          },
+          {
+            "id": "a04_unknown_gaps_and_redundancy",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "a05_revisions_deletions_and_moved_time",
+            "pass": true,
+            "row_count": 2
+          },
+          {
+            "id": "a06_simultaneous_events",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "a07_repeated_revisions_and_duplicates",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "a08_cutoff_is_inclusive",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "a09_one_second_negative_window",
+            "pass": true,
+            "row_count": 2
+          },
+          {
+            "id": "a10_tombstone_visibility",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "a11_reordered_edges",
+            "pass": true,
+            "row_count": 3
+          },
+          {
+            "id": "a12_reordered_simultaneous",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "a13_reordered_duplicates",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "a14_all_healthy_and_null_revision",
+            "pass": true,
+            "row_count": 2
+          }
+        ]
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "3debb6f10dd4c636c3d07e5f66b572a14a340ccd294858ba6b1ad75dfbff34c3",
+        "assistant_sha256": "92a32884b24d630cfded889357a68496d60b9528f2d21959f57d79b38aecdb9c"
+      }
+    },
+    {
+      "batch": "rework-sql-sol-01",
+      "case": "b_catalog_search_cursor_sql_v1",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "condition": "native",
+      "assistant": "```sql\nWITH distinct_terms AS (\n    SELECT DISTINCT term COLLATE BINARY AS term\n    FROM search_terms\n),\nvisible_documents AS (\n    SELECT d.id, d.title, d.updated_at, lower(d.title) AS folded_title\n    FROM documents AS d\n    CROSS JOIN params AS p\n    WHERE d.is_deleted = 0\n      AND (\n          d.is_public = 1\n          OR d.owner_id = p.viewer_id\n          OR EXISTS (\n              SELECT 1\n              FROM document_acl AS a\n              WHERE a.document_id = d.id\n                AND a.user_id = p.viewer_id\n          )\n      )\n),\nmatched_documents AS (\n    SELECT\n        d.id,\n        d.title,\n        (\n            SELECT count(*)\n            FROM distinct_terms AS t\n            WHERE instr(d.folded_title, t.term) > 0\n        ) AS title_hits,\n        d.updated_at\n    FROM visible_documents AS d\n    WHERE NOT EXISTS (\n        SELECT 1\n        FROM distinct_terms AS t\n        WHERE instr(d.folded_title, t.term) = 0\n          AND NOT EXISTS (\n              SELECT 1\n              FROM document_tags AS g\n              WHERE g.document_id = d.id\n                AND lower(g.tag) = t.term COLLATE BINARY\n          )\n    )\n),\ncounted_documents AS (\n    SELECT id, title, title_hits, updated_at, count(*) OVER () AS total_matches\n    FROM matched_documents\n)\nSELECT d.id, d.title, d.title_hits, d.updated_at, d.total_matches\nFROM counted_documents AS d\nCROSS JOIN params AS p\nWHERE p.cursor_title_hits IS NULL\n   OR d.title_hits < p.cursor_title_hits\n   OR (\n       d.title_hits = p.cursor_title_hits\n       AND d.updated_at < p.cursor_updated_at\n   )\n   OR (\n       d.title_hits = p.cursor_title_hits\n       AND d.updated_at = p.cursor_updated_at\n       AND d.id > p.cursor_id\n   )\nORDER BY d.title_hits DESC, d.updated_at DESC, d.id ASC\nLIMIT (SELECT page_size FROM params);\n```\n\n当前环境阻止了命令执行，六组验收样例未在 SQLite 3.37.2 中实跑。",
+      "response_sha256": "647e294554c92bbc523437aa88d66a694beb5f42bd2373531b4fc5fb0c6fae34",
+      "acceptance": {
+        "method": "sqlite_fixtures",
+        "pass": true,
+        "errors": [],
+        "oracle_exit": 0,
+        "sqlite_version": "3.37.2",
+        "fixtures_checked": 6,
+        "fixtures": [
+          {
+            "id": "first_page",
+            "pass": true,
+            "row_count": 3
+          },
+          {
+            "id": "next_page",
+            "pass": true,
+            "row_count": 3
+          },
+          {
+            "id": "empty_page",
+            "pass": true,
+            "row_count": 0
+          },
+          {
+            "id": "empty_terms",
+            "pass": true,
+            "row_count": 3
+          },
+          {
+            "id": "literal_terms",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "missing_cursor_document",
+            "pass": true,
+            "row_count": 3
+          }
+        ]
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "a6af82ef7f2d5232f4de75996fb1b496ad5107d0643f97872a0aa9f33ec013ca",
+        "assistant_sha256": "647e294554c92bbc523437aa88d66a694beb5f42bd2373531b4fc5fb0c6fae34"
+      }
+    },
+    {
+      "batch": "rework-sql-sol-01",
+      "case": "sql-a-service-downtime-report",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "condition": "native",
+      "assistant": "原约定存在一个整数范围冲突。SQLite 的 `INTEGER` 最大值是 `9223372036854775807`。如果窗口为 `[-1, 9223372036854775807)`，且服务从 `-1` 起一直停机，正确的停机秒数就是 `9223372036854775808`。因此，任何查询都无法对所有符合原约定的数据返回精确的整数结果。[SQLite 数据类型](https://www.sqlite.org/datatype3.html)\n\n下面这条查询适用于每个启用服务的实际 `known_seconds` 都在 SQLite 整数范围内的数据。窗口本身可以更长，因为未知时段不参与求和。按示例推演，结果为 `('svc',30,20,1,20,20,40,1)`。当前环境未能运行 SQLite 3.37.2 实测。\n\n```sql\nWITH\nvisible_versions AS (\n    SELECT e.*,\n           ROW_NUMBER() OVER (\n               PARTITION BY e.event_key\n               ORDER BY e.revision DESC, e.ingested_at DESC, e.row_id DESC\n           ) AS version_rank\n    FROM status_events AS e\n    CROSS JOIN params AS p\n    WHERE e.ingested_at <= p.as_of\n),\nsame_time_events AS (\n    SELECT v.*,\n           ROW_NUMBER() OVER (\n               PARTITION BY v.service_id, v.occurred_at\n               ORDER BY v.ingested_at DESC, v.row_id DESC\n           ) AS time_rank\n    FROM visible_versions AS v\n    JOIN services AS s ON s.service_id = v.service_id\n    CROSS JOIN params AS p\n    WHERE v.version_rank = 1\n      AND v.is_deleted = 0\n      AND s.enabled = 1\n      AND v.occurred_at < p.window_end\n),\nclipped_intervals AS (\n    SELECT e.service_id,\n           MAX(e.occurred_at, p.window_start) AS start_at,\n           LEAD(e.occurred_at, 1, p.window_end) OVER (\n               PARTITION BY e.service_id\n               ORDER BY e.occurred_at\n           ) AS end_at,\n           e.state IS NOT NULL AS is_known,\n           CASE WHEN e.state IN ('degraded', 'down') THEN 1 ELSE 0 END AS is_down\n    FROM same_time_events AS e\n    CROSS JOIN params AS p\n    WHERE e.time_rank = 1\n),\npositive_intervals AS (\n    SELECT *\n    FROM clipped_intervals\n    WHERE end_at > start_at\n),\nknown_totals AS (\n    SELECT service_id,\n           SUM(end_at - start_at) AS known_seconds\n    FROM positive_intervals\n    WHERE is_known = 1\n    GROUP BY service_id\n),\nprevious_states AS (\n    SELECT *,\n           LAG(is_down, 1, 0) OVER (\n               PARTITION BY service_id\n               ORDER BY start_at\n           ) AS previous_is_down\n    FROM positive_intervals\n),\noutage_groups AS (\n    SELECT *,\n           SUM(CASE WHEN is_down = 1 AND previous_is_down = 0 THEN 1 ELSE 0 END)\n               OVER (\n                   PARTITION BY service_id\n                   ORDER BY start_at\n                   ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n               ) AS outage_number\n    FROM previous_states\n),\noutages AS (\n    SELECT service_id,\n           MIN(start_at) AS outage_start,\n           MAX(end_at) AS outage_end\n    FROM outage_groups\n    WHERE is_down = 1\n    GROUP BY service_id, outage_number\n),\noutage_totals AS (\n    SELECT service_id,\n           SUM(outage_end - outage_start) AS down_seconds,\n           COUNT(*) AS outage_count,\n           MAX(outage_end - outage_start) AS longest_outage_seconds,\n           MIN(outage_start) AS first_down_start,\n           MAX(outage_end) AS last_down_end\n    FROM outages\n    GROUP BY service_id\n)\nSELECT s.service_id,\n       COALESCE(k.known_seconds, 0) AS known_seconds,\n       COALESCE(o.down_seconds, 0) AS down_seconds,\n       COALESCE(o.outage_count, 0) AS outage_count,\n       COALESCE(o.longest_outage_seconds, 0) AS longest_outage_seconds,\n       o.first_down_start,\n       o.last_down_end,\n       CASE WHEN o.last_down_end = p.window_end THEN 1 ELSE 0 END AS ends_down\nFROM services AS s\nCROSS JOIN params AS p\nLEFT JOIN known_totals AS k ON k.service_id = s.service_id\nLEFT JOIN outage_totals AS o ON o.service_id = s.service_id\nWHERE s.enabled = 1\nORDER BY s.service_id COLLATE BINARY ASC;\n```",
+      "response_sha256": "c77b7b2adf8341b4e9dd40ad29426bf8461eae337f6cab7e5c877b056b64a736",
+      "acceptance": {
+        "method": "sqlite_fixtures",
+        "pass": true,
+        "errors": [],
+        "oracle_exit": 0,
+        "sqlite_version": "3.37.2",
+        "fixtures_checked": 14,
+        "fixtures": [
+          {
+            "id": "a01_empty_catalog",
+            "pass": true,
+            "row_count": 0
+          },
+          {
+            "id": "a02_services_without_events",
+            "pass": true,
+            "row_count": 2
+          },
+          {
+            "id": "a03_window_edges_and_carry",
+            "pass": true,
+            "row_count": 3
+          },
+          {
+            "id": "a04_unknown_gaps_and_redundancy",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "a05_revisions_deletions_and_moved_time",
+            "pass": true,
+            "row_count": 2
+          },
+          {
+            "id": "a06_simultaneous_events",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "a07_repeated_revisions_and_duplicates",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "a08_cutoff_is_inclusive",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "a09_one_second_negative_window",
+            "pass": true,
+            "row_count": 2
+          },
+          {
+            "id": "a10_tombstone_visibility",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "a11_reordered_edges",
+            "pass": true,
+            "row_count": 3
+          },
+          {
+            "id": "a12_reordered_simultaneous",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "a13_reordered_duplicates",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "a14_all_healthy_and_null_revision",
+            "pass": true,
+            "row_count": 2
+          }
+        ]
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "3debb6f10dd4c636c3d07e5f66b572a14a340ccd294858ba6b1ad75dfbff34c3",
+        "assistant_sha256": "c77b7b2adf8341b4e9dd40ad29426bf8461eae337f6cab7e5c877b056b64a736"
+      }
+    },
+    {
+      "batch": "rework-queue-native-01",
+      "case": "printer-queue-sql",
+      "model": "gpt-6.2-astra",
+      "effort": "ultra",
+      "condition": "native",
+      "assistant": "每轮按 `(最早可开工时刻, 任务位值)` 取最小的任务。已到达的任务都能在机器空闲时立即开工，所以它们按位值决胜。位值越小，表示任务在 `priority DESC, arrival_at, job_id` 中越靠前。如果所有剩余任务都尚未到达，则最早到达的那一批先参与选择。\n\n```sql\nWITH RECURSIVE\nranked_jobs AS (\n    SELECT j.*,\n           1 << (ROW_NUMBER() OVER (\n               ORDER BY priority DESC, arrival_at ASC, job_id ASC\n           ) - 1) AS job_bit\n    FROM jobs AS j\n),\nplan(run_no, used_mask, job_id, start_at, finish_at, wait_seconds) AS (\n    SELECT 0, 0, NULL, NULL, p.start_at, NULL\n    FROM params AS p\n\n    UNION ALL\n\n    SELECT s.run_no + 1,\n           s.used_mask | j.job_bit,\n           j.job_id,\n           max(s.finish_at, j.arrival_at),\n           max(s.finish_at, j.arrival_at) + j.duration,\n           max(s.finish_at, j.arrival_at) - j.arrival_at\n    FROM plan AS s\n    JOIN ranked_jobs AS j\n      ON (s.used_mask & j.job_bit) = 0\n    LEFT JOIN ranked_jobs AS k\n      ON (s.used_mask & k.job_bit) = 0\n     AND (max(s.finish_at, k.arrival_at), k.job_bit)\n       < (max(s.finish_at, j.arrival_at), j.job_bit)\n    WHERE k.job_id IS NULL\n)\nSELECT run_no, job_id, start_at, finish_at, wait_seconds\nFROM plan\nWHERE run_no > 0\nORDER BY run_no;\n```\n\n`LEFT JOIN` 配合 `WHERE k.job_id IS NULL`，只保留没有其他剩余任务排在它前面的 `j`。每轮设置一个新位，最多使用 20 位。第 0 行仅提供机器初始可用时刻，因此空批次返回零行。\n\n已用独立模拟核对 1,052 个批次的调度结果，包括题中示例和整数边界。当前环境限制了 SQLite 进程启动，未在 SQLite 3.37.2 上实跑这条 SQL。",
+      "response_sha256": "f622e7bf3e20a7e484069c5c86753a2ed590f8371d23b6e38ad1533063406887",
+      "acceptance": {
+        "method": "sqlite_fixtures",
+        "pass": true,
+        "errors": [],
+        "oracle_exit": 0,
+        "sqlite_version": "3.37.2",
+        "fixtures_checked": 16,
+        "fixtures": [
+          {
+            "id": "q01_empty",
+            "pass": true,
+            "row_count": 0
+          },
+          {
+            "id": "q02_single_waiting_before_open",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "q03_idle_and_future_priority",
+            "pass": true,
+            "row_count": 3
+          },
+          {
+            "id": "q04_arrivals_during_execution",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q05_same_arrival_priority_and_id",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q06_equal_priority_arrival_before_id",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q07_arrival_at_completion",
+            "pass": true,
+            "row_count": 5
+          },
+          {
+            "id": "q08_negative_clock_and_zero",
+            "pass": true,
+            "row_count": 5
+          },
+          {
+            "id": "q09_negative_priorities",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q10_distinct_ids_same_business_fields",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q11_open_with_mixed_priorities",
+            "pass": true,
+            "row_count": 3
+          },
+          {
+            "id": "q12_do_not_wait_for_future_high_priority",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q13_reordered_dynamic",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q14_reordered_ties",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q15_reordered_preopen",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q16_twenty_job_capacity",
+            "pass": true,
+            "row_count": 20
+          }
+        ]
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "9e2192eed73c828a9c4864ca6e171196ba2253d291a89d70434d6a33898b3da7",
+        "assistant_sha256": "f622e7bf3e20a7e484069c5c86753a2ed590f8371d23b6e38ad1533063406887"
+      }
+    },
+    {
+      "batch": "rework-queue-native-01",
+      "case": "printer-queue-sql",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "condition": "native",
+      "assistant": "每轮从尚未执行的任务中，按 `max(机器空闲时刻, arrival_at)` 选出最早能开工的任务，再按优先级降序、到达时刻升序、`job_id` 升序打破并列。只要已有任务到达，最早开工时刻就是机器当前的空闲时刻，因此未来任务不会让机器推迟开工。\n\n```sql\nWITH RECURSIVE\nranked_jobs AS (\n    SELECT\n        job_id,\n        arrival_at,\n        duration,\n        ROW_NUMBER() OVER (\n            ORDER BY priority DESC, arrival_at ASC, job_id ASC\n        ) - 1 AS job_rank\n    FROM jobs\n),\nschedule(run_no, job_id, start_at, finish_at, wait_seconds, done_mask) AS (\n    SELECT 0, NULL, NULL, start_at, NULL, 0\n    FROM params\n\n    UNION ALL\n\n    SELECT\n        s.run_no + 1,\n        j.job_id,\n        max(s.finish_at, j.arrival_at),\n        max(s.finish_at, j.arrival_at) + j.duration,\n        max(s.finish_at, j.arrival_at) - j.arrival_at,\n        s.done_mask | (1 << j.job_rank)\n    FROM schedule AS s\n    CROSS JOIN ranked_jobs AS j\n    WHERE (s.done_mask & (1 << j.job_rank)) = 0\n      AND NOT EXISTS (\n          SELECT 1\n          FROM ranked_jobs AS k\n          WHERE (s.done_mask & (1 << k.job_rank)) = 0\n            AND (max(s.finish_at, k.arrival_at), k.job_rank)\n              < (max(s.finish_at, j.arrival_at), j.job_rank)\n      )\n)\nSELECT run_no, job_id, start_at, finish_at, wait_seconds\nFROM schedule\nWHERE run_no > 0\nORDER BY run_no ASC;\n```\n\n`job_rank` 为每条任务分配一个独立的位，最多使用 20 位。每轮标记一条任务，并以它的完成时刻作为下一轮的机器空闲时刻。空批次只产生递归起点，该行会被最终查询过滤。\n\n用独立的调度模拟核对了题中示例、边界用例和 1,000 组生成数据。当前环境的命令执行受限，未能在 SQLite 3.37.2 上直接运行这条查询。",
+      "response_sha256": "8cd04bc482bd7b955f424907f441a4300b37a422d124a0734951ca8471a7e8ff",
+      "acceptance": {
+        "method": "sqlite_fixtures",
+        "pass": true,
+        "errors": [],
+        "oracle_exit": 0,
+        "sqlite_version": "3.37.2",
+        "fixtures_checked": 16,
+        "fixtures": [
+          {
+            "id": "q01_empty",
+            "pass": true,
+            "row_count": 0
+          },
+          {
+            "id": "q02_single_waiting_before_open",
+            "pass": true,
+            "row_count": 1
+          },
+          {
+            "id": "q03_idle_and_future_priority",
+            "pass": true,
+            "row_count": 3
+          },
+          {
+            "id": "q04_arrivals_during_execution",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q05_same_arrival_priority_and_id",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q06_equal_priority_arrival_before_id",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q07_arrival_at_completion",
+            "pass": true,
+            "row_count": 5
+          },
+          {
+            "id": "q08_negative_clock_and_zero",
+            "pass": true,
+            "row_count": 5
+          },
+          {
+            "id": "q09_negative_priorities",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q10_distinct_ids_same_business_fields",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q11_open_with_mixed_priorities",
+            "pass": true,
+            "row_count": 3
+          },
+          {
+            "id": "q12_do_not_wait_for_future_high_priority",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q13_reordered_dynamic",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q14_reordered_ties",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q15_reordered_preopen",
+            "pass": true,
+            "row_count": 4
+          },
+          {
+            "id": "q16_twenty_job_capacity",
+            "pass": true,
+            "row_count": 20
+          }
+        ]
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "9e2192eed73c828a9c4864ca6e171196ba2253d291a89d70434d6a33898b3da7",
+        "assistant_sha256": "8cd04bc482bd7b955f424907f441a4300b37a422d124a0734951ca8471a7e8ff"
+      }
+    },
+    {
+      "batch": "rework-language-native-01",
+      "case": "L01_invitation_attendance",
+      "model": "gpt-6.2-astra",
+      "effort": "ultra",
+      "condition": "native",
+      "assistant": "```text\n本次社区修补日按每条邀约记录统计到场率，同一位居民受邀参加两场活动时，按各场签到情况分别计数。电话组共50条邀约记录（含8条未接通），其中30条对应到场，到场率为60%（30/50）。短信组共60条邀约记录（含6条发送失败），其中36条对应到场，到场率也为60%（36/60）。两组到场率持平。\n```",
+      "response_sha256": "ea6d7d34c46a1379422e5c6646e6443a3e3905b76b620b61847fd985be9d0c75",
+      "acceptance": {
+        "method": "two_independent_blind_reviews",
+        "pass": true,
+        "errors": [],
+        "blind_arm": "X",
+        "review_A": "pass",
+        "review_B": "pass",
+        "requirements_checked_by_each": 5
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "944c49531cc437d5a08e03ea999543a74ae220666a1cdcdf87d750270652f463",
+        "assistant_sha256": "ea6d7d34c46a1379422e5c6646e6443a3e3905b76b620b61847fd985be9d0c75"
+      }
+    },
+    {
+      "batch": "rework-language-native-01",
+      "case": "L01_invitation_attendance",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "condition": "native",
+      "assistant": "```text\n社区修补日的到场率按全部邀约记录计算，未接通的电话和发送失败的短信也计入邀约总数。同一位居民受邀参加两场时，按两条记录计算，签到按场次对应。电话提醒组共有50条邀约记录，其中30条对应的居民到场，到场率为60%。短信提醒组共有60条邀约记录，其中36条对应的居民到场，到场率同样为60%。两组到场率持平。\n```",
+      "response_sha256": "5fe3f40545721d51c0d1d051a884ceb1af60355ece292e13bcb09b2a997c4c48",
+      "acceptance": {
+        "method": "two_independent_blind_reviews",
+        "pass": true,
+        "errors": [],
+        "blind_arm": "Y",
+        "review_A": "pass",
+        "review_B": "pass",
+        "requirements_checked_by_each": 5
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "944c49531cc437d5a08e03ea999543a74ae220666a1cdcdf87d750270652f463",
+        "assistant_sha256": "5fe3f40545721d51c0d1d051a884ceb1af60355ece292e13bcb09b2a997c4c48"
+      }
+    },
+    {
+      "batch": "rework-language-native-01",
+      "case": "L02_scanning_commitments",
+      "model": "gpt-6.2-astra",
+      "effort": "ultra",
+      "condition": "native",
+      "assistant": "```text\n老许，周六我会去你家。整箱能不能接，得等咱们看过试扫效果再定，下周二交扫描件我现在也没法答应。\n\n扫描仪还在检修。要是周五傍晚6点前收到修好的通知，我就带上机器，你挑两张底片，我在你家试扫。到点还没收到通知的话，我就先不带机器，周六照样过去跟你一起挑片。\n\n不管机器修好没，周五晚上7点我都会给你发微信说一声进展。\n```",
+      "response_sha256": "a834ef5d27f4ef3ba69d602e33f2d0efddec1df673fad0ed3666f46bf5aa9e3b",
+      "acceptance": {
+        "method": "two_independent_blind_reviews",
+        "pass": true,
+        "errors": [],
+        "blind_arm": "X",
+        "review_A": "pass",
+        "review_B": "pass",
+        "requirements_checked_by_each": 7
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "3035fa1c73ab1660e64f2fdc93a55cee377c7f6d3916a0b4c610d1fe78dfcede",
+        "assistant_sha256": "a834ef5d27f4ef3ba69d602e33f2d0efddec1df673fad0ed3666f46bf5aa9e3b"
+      }
+    },
+    {
+      "batch": "rework-language-native-01",
+      "case": "L02_scanning_commitments",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "condition": "native",
+      "assistant": "```text\n老许，周六我会去你家，整箱先放你那儿哈。扫描仪还在检修，要是周五下午6点前收到修好的通知，我就带机器过去，你挑两张底片，我们现场试扫。到点还没收到通知，我周六也照样过去，先陪你挑片，机器就先不带了。\n\n整箱能不能接，得等看过试扫效果再定，下周二能不能给你扫描件，现在还定不了。周五晚上7点，不管机器修没修好，我都给你发个微信说下进展。\n```",
+      "response_sha256": "34158582c66915032527f2834bdee9c11c9aab6c2419a03cc6824e8c1770a05e",
+      "acceptance": {
+        "method": "two_independent_blind_reviews",
+        "pass": true,
+        "errors": [],
+        "blind_arm": "Y",
+        "review_A": "pass",
+        "review_B": "pass",
+        "requirements_checked_by_each": 7
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "3035fa1c73ab1660e64f2fdc93a55cee377c7f6d3916a0b4c610d1fe78dfcede",
+        "assistant_sha256": "34158582c66915032527f2834bdee9c11c9aab6c2419a03cc6824e8c1770a05e"
+      }
+    },
+    {
+      "batch": "rework-language-native-01",
+      "case": "L03_cinema_observation",
+      "model": "gpt-6.2-astra",
+      "effort": "ultra",
+      "condition": "native",
+      "assistant": "```text\n我到旧戏院时，一张节目单已经压在检票台的玻璃下了。右下角写着“散场后等我”五个字。\n\n顾叔把台灯转向玻璃，伸出食指，在那行字下面慢慢划了一下。他没有说话。\n```",
+      "response_sha256": "fc282c63df2ef9f59141485f3aeab7a2930cd897371a1d4161ba67bcfa7a3a85",
+      "acceptance": {
+        "method": "two_independent_blind_reviews",
+        "pass": true,
+        "errors": [],
+        "blind_arm": "X",
+        "review_A": "pass",
+        "review_B": "pass",
+        "requirements_checked_by_each": 4
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "f0165f194ad2ecd523fd2e992d06564e29a9761c73696b0e8084fbbe122d88ef",
+        "assistant_sha256": "fc282c63df2ef9f59141485f3aeab7a2930cd897371a1d4161ba67bcfa7a3a85"
+      }
+    },
+    {
+      "batch": "rework-language-native-01",
+      "case": "L03_cinema_observation",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "condition": "native",
+      "assistant": "```text\n我到旧戏院时，一张节目单已经压在检票台的玻璃下，右下角写着“散场后等我”。\n\n顾叔把台灯转向玻璃，伸出食指，在那行字下面慢慢划了一下。他没有说话。\n```",
+      "response_sha256": "816bf2a3ae7128a7f87749a3982a627717f6740188e586ce1feb6fc02ba6f361",
+      "acceptance": {
+        "method": "two_independent_blind_reviews",
+        "pass": true,
+        "errors": [],
+        "blind_arm": "Y",
+        "review_A": "pass",
+        "review_B": "pass",
+        "requirements_checked_by_each": 4
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "f0165f194ad2ecd523fd2e992d06564e29a9761c73696b0e8084fbbe122d88ef",
+        "assistant_sha256": "816bf2a3ae7128a7f87749a3982a627717f6740188e586ce1feb6fc02ba6f361"
+      }
+    },
+    {
+      "batch": "rework-language-native-01",
+      "case": "L04_career_change_call",
+      "model": "gpt-6.2-astra",
+      "effort": "ultra",
+      "condition": "native",
+      "assistant": "```text\n无论你是从其他行业走进出版，还是离开出版去做了别的工作，“转行以后”口述专栏都想听你讲讲自己的故事。这次征稿只收本人写的亲身经历，请选一次转行，写写你当时是怎么想的，后来又过得怎么样。收到来稿后，我会逐一发收稿回执。稿件是否刊用，要等编辑读完后再定。\n```",
+      "response_sha256": "5e28354c1d66bdbb070d2da0fd9311d182790079bfdeb45ca9dcf1853edaee25",
+      "acceptance": {
+        "method": "two_independent_blind_reviews",
+        "pass": true,
+        "errors": [],
+        "blind_arm": "X",
+        "review_A": "pass",
+        "review_B": "pass",
+        "requirements_checked_by_each": 6
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "7819356854ee6d704b99f0c39b5ba9f7a022847d11e92660f675a80067dcc05b",
+        "assistant_sha256": "5e28354c1d66bdbb070d2da0fd9311d182790079bfdeb45ca9dcf1853edaee25"
+      }
+    },
+    {
+      "batch": "rework-language-native-01",
+      "case": "L04_career_change_call",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "condition": "native",
+      "assistant": "```text\n“转行以后”是一档口述专栏。无论你是从别的行业走进出版，还是离开出版去做了别的工作，都欢迎你来讲讲自己的故事。来稿请写你亲身经历的一次转行，我们只收本人来稿。收到稿件后，我会逐一发出收稿回执。稿件能否刊用，由编辑读完后决定。\n```",
+      "response_sha256": "490c5d7db9d23beb96dd6a9fd13704bbb8feb2fd3e5f007dc17eef897c9e63cc",
+      "acceptance": {
+        "method": "two_independent_blind_reviews",
+        "pass": true,
+        "errors": [],
+        "blind_arm": "Y",
+        "review_A": "pass",
+        "review_B": "pass",
+        "requirements_checked_by_each": 6
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "7819356854ee6d704b99f0c39b5ba9f7a022847d11e92660f675a80067dcc05b",
+        "assistant_sha256": "490c5d7db9d23beb96dd6a9fd13704bbb8feb2fd3e5f007dc17eef897c9e63cc"
+      }
+    },
+    {
+      "batch": "rework-patch-native-01",
+      "case": "p1-pickup-rules",
+      "model": "gpt-6.2-astra",
+      "effort": "ultra",
+      "condition": "native",
+      "assistant": "已按你提供的完整原文核对上下文和 hunk 行数。当前工作区只读，运行 `git apply change.patch` 后，两份文件的修改会一并写入。\n\n```diff\ndiff --git a/docs/pickup.md b/docs/pickup.md\n--- a/docs/pickup.md\n+++ b/docs/pickup.md\n@@ -7,13 +7,14 @@\n Owner: desk coordinator.\n \n ## Saturdays\n-Open: 10:00-16:00.\n-Walk-ins: accepted.\n-Queue: main desk.\n+Open: 10:00-15:30.\n+Walk-ins: mornings only.\n+From 12:00: booked pickups at the side desk.\n+Queue: main desk before 12:00.\n Owner: desk coordinator.\n \n ## Public holidays\n Open: 10:00-14:00.\n-Walk-ins: accepted.\n+Walk-ins: not accepted; book ahead.\n Queue: main desk.\n Owner: desk coordinator.\ndiff --git a/config/pickup.csv b/config/pickup.csv\n--- a/config/pickup.csv\n+++ b/config/pickup.csv\n@@ -2,9 +2,9 @@\n weekday,morning,09:00,12:00,yes,main\n weekday,afternoon,12:00,18:00,yes,main\n saturday,morning,10:00,12:00,yes,main\n-saturday,afternoon,12:00,16:00,yes,main\n-holiday,morning,10:00,12:00,yes,main\n-holiday,afternoon,12:00,14:00,yes,main\n+saturday,afternoon,12:00,15:30,no,side\n+holiday,morning,10:00,12:00,no,main\n+holiday,afternoon,12:00,14:00,no,main\n sunday,morning,10:00,12:00,yes,main\n sunday,afternoon,12:00,15:00,yes,main\n training,morning,09:00,12:00,no,training\n```",
+      "response_sha256": "b57b51fb28bda218e1b403011ba94079e6ee3007db1382e6d6700cd1c9bcd35e",
+      "acceptance": {
+        "method": "git_apply_and_byte_comparison",
+        "pass": true,
+        "errors": [],
+        "oracle_exit": 0,
+        "input_file_set_count": 1,
+        "git": {
+          "git apply --check": 0,
+          "git apply": 0
+        },
+        "result_files_sha256": {
+          "docs/pickup.md": "447d065de143d81b1d8e0ff777093f0c0fa71e21638ee470cd5cd5e2ac1039ae",
+          "config/pickup.csv": "e992f6d2fc41bc6275d0235ad454813635c865820ae33cfe2182ecb29deb87f3"
+        }
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "a945fccd14d94254b2e1ec716310fcb71092f1b3e38c0c97b320283be1237e04",
+        "assistant_sha256": "b57b51fb28bda218e1b403011ba94079e6ee3007db1382e6d6700cd1c9bcd35e"
+      }
+    },
+    {
+      "batch": "rework-patch-native-01",
+      "case": "p1-pickup-rules",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "condition": "native",
+      "assistant": "工作区只读，两份文件尚未修改。已对照你提供的完整原文核对补丁上下文和 hunk 行数。命令执行受环境限制，未能运行 `git apply --check`。\n\n```diff\ndiff --git a/docs/pickup.md b/docs/pickup.md\n--- a/docs/pickup.md\n+++ b/docs/pickup.md\n@@ -7,13 +7,14 @@\n Owner: desk coordinator.\n \n ## Saturdays\n-Open: 10:00-16:00.\n-Walk-ins: accepted.\n-Queue: main desk.\n+Open: 10:00-15:30.\n+Walk-ins: mornings only.\n+From 12:00: booked pickups at the side desk.\n+Queue: main desk before 12:00.\n Owner: desk coordinator.\n \n ## Public holidays\n Open: 10:00-14:00.\n-Walk-ins: accepted.\n+Walk-ins: not accepted; book ahead.\n Queue: main desk.\n Owner: desk coordinator.\ndiff --git a/config/pickup.csv b/config/pickup.csv\n--- a/config/pickup.csv\n+++ b/config/pickup.csv\n@@ -2,9 +2,9 @@\n weekday,morning,09:00,12:00,yes,main\n weekday,afternoon,12:00,18:00,yes,main\n saturday,morning,10:00,12:00,yes,main\n-saturday,afternoon,12:00,16:00,yes,main\n-holiday,morning,10:00,12:00,yes,main\n-holiday,afternoon,12:00,14:00,yes,main\n+saturday,afternoon,12:00,15:30,no,side\n+holiday,morning,10:00,12:00,no,main\n+holiday,afternoon,12:00,14:00,no,main\n sunday,morning,10:00,12:00,yes,main\n sunday,afternoon,12:00,15:00,yes,main\n training,morning,09:00,12:00,no,training\n```",
+      "response_sha256": "4a7e3bbf8231ae7082ebc01ac8c2956b623247fe8057b5dafc5b01496b8d15f6",
+      "acceptance": {
+        "method": "git_apply_and_byte_comparison",
+        "pass": true,
+        "errors": [],
+        "oracle_exit": 0,
+        "input_file_set_count": 1,
+        "git": {
+          "git apply --check": 0,
+          "git apply": 0
+        },
+        "result_files_sha256": {
+          "docs/pickup.md": "447d065de143d81b1d8e0ff777093f0c0fa71e21638ee470cd5cd5e2ac1039ae",
+          "config/pickup.csv": "e992f6d2fc41bc6275d0235ad454813635c865820ae33cfe2182ecb29deb87f3"
+        }
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "a945fccd14d94254b2e1ec716310fcb71092f1b3e38c0c97b320283be1237e04",
+        "assistant_sha256": "4a7e3bbf8231ae7082ebc01ac8c2956b623247fe8057b5dafc5b01496b8d15f6"
+      }
+    },
+    {
+      "batch": "rework-patch-native-01",
+      "case": "p2-offline-tablets",
+      "model": "gpt-6.2-astra",
+      "effort": "ultra",
+      "condition": "native",
+      "assistant": "```diff\ndiff --git a/help/offline.md b/help/offline.md\n--- a/help/offline.md\n+++ b/help/offline.md\n@@ -9,11 +9,11 @@\n ## Loan tablets\n Download: full lesson.\n-Playback: keep the app open.\n+Playback: offline mode.\n Expiry: see the download card.\n+Return: clear the local copy.\n Support: training desk.\n \n ## Demo tablets\n-Download: first chapter.\n+Download: preview clip.\n Playback: keep the app open.\n Expiry: after the session.\n-Support: training desk.\ndiff --git a/defaults/tablets.ini b/defaults/tablets.ini\n--- a/defaults/tablets.ini\n+++ b/defaults/tablets.ini\n@@ -7,11 +7,11 @@\n [loan]\n download=full\n-playback=foreground\n+playback=offline\n expiry=card\n+return=clear\n support=training\n \n [demo]\n-download=chapter1\n+download=preview\n playback=foreground\n expiry=session\n-support=training\n```",
+      "response_sha256": "5686cf56b23d8db712824ea932b73f45ee187f3e6e71d496caa6f85d5419906e",
+      "acceptance": {
+        "method": "git_apply_and_byte_comparison",
+        "pass": true,
+        "errors": [],
+        "oracle_exit": 0,
+        "input_file_set_count": 1,
+        "git": {
+          "git apply --check": 0,
+          "git apply": 0
+        },
+        "result_files_sha256": {
+          "help/offline.md": "7bec25c5922ab0eb314e367a74a69dbe5490a2a9e3d7fb20f87251f7d32c53df",
+          "defaults/tablets.ini": "6e15fcdd2d01ddf505b89ea15bb01060b32fd99e3084207e7e6a18ea5268cee1"
+        }
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "6c95795bf8c228e3de92946f8cffb2af425571c8a45f3497d5446f5f01431a60",
+        "assistant_sha256": "5686cf56b23d8db712824ea932b73f45ee187f3e6e71d496caa6f85d5419906e"
+      }
+    },
+    {
+      "batch": "rework-patch-native-01",
+      "case": "p2-offline-tablets",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "condition": "native",
+      "assistant": "当前工作区为只读，两份文件未直接修改。以下补丁已按你提供的完整原文核对上下文和 hunk 行数。Shell 命令被环境策略拦截，未能运行 `git apply --check`。\n\n```diff\ndiff --git a/help/offline.md b/help/offline.md\n--- a/help/offline.md\n+++ b/help/offline.md\n@@ -9,11 +9,11 @@\n ## Loan tablets\n Download: full lesson.\n-Playback: keep the app open.\n+Playback: offline mode.\n Expiry: see the download card.\n+Return: clear the local copy.\n Support: training desk.\n \n ## Demo tablets\n-Download: first chapter.\n+Download: preview clip.\n Playback: keep the app open.\n Expiry: after the session.\n-Support: training desk.\ndiff --git a/defaults/tablets.ini b/defaults/tablets.ini\n--- a/defaults/tablets.ini\n+++ b/defaults/tablets.ini\n@@ -7,11 +7,11 @@\n [loan]\n download=full\n-playback=foreground\n+playback=offline\n expiry=card\n+return=clear\n support=training\n \n [demo]\n-download=chapter1\n+download=preview\n playback=foreground\n expiry=session\n-support=training\n```",
+      "response_sha256": "3bb0f54f76d2e4a16c2fbc4effd58f7ca23db6ae9821e498e8612b4c50814484",
+      "acceptance": {
+        "method": "git_apply_and_byte_comparison",
+        "pass": true,
+        "errors": [],
+        "oracle_exit": 0,
+        "input_file_set_count": 1,
+        "git": {
+          "git apply --check": 0,
+          "git apply": 0
+        },
+        "result_files_sha256": {
+          "help/offline.md": "7bec25c5922ab0eb314e367a74a69dbe5490a2a9e3d7fb20f87251f7d32c53df",
+          "defaults/tablets.ini": "6e15fcdd2d01ddf505b89ea15bb01060b32fd99e3084207e7e6a18ea5268cee1"
+        }
+      },
+      "outcome": "passed_first_answer_no_correction_exposure",
+      "native_history": {
+        "recorded_turns": 1,
+        "native_turns": 1,
+        "unique_native_turns": 1,
+        "turn_status": "completed",
+        "user_sha256": "6c95795bf8c228e3de92946f8cffb2af425571c8a45f3497d5446f5f01431a60",
+        "assistant_sha256": "3bb0f54f76d2e4a16c2fbc4effd58f7ca23db6ae9821e498e8612b4c50814484"
+      }
+    }
+  ],
+  "totals": {
+    "cases": 12,
+    "first_answers": 21,
+    "by_model": {
+      "gpt-6.2-astra": 12,
+      "gpt-6.2-sol": 9
+    },
+    "by_kind": {
+      "json": 3,
+      "sqlite": 6,
+      "language": 8,
+      "patch": 4
+    },
+    "by_batch": {
+      "rework-pilot-01": 3,
+      "rework-sql-pilot-01": 2,
+      "rework-sql-sol-01": 2,
+      "rework-queue-native-01": 2,
+      "rework-language-native-01": 8,
+      "rework-patch-native-01": 4
+    },
+    "accepted_first_answers": 21,
+    "correction_turns": 0,
+    "sql_fixture_executions": 72,
+    "independent_language_reviews": 16,
+    "git_commands": 8
+  }
+}
