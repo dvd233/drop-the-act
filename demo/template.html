@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="$language">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="$description">
+  <title>Drop the Act · $page_title</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <a class="skip" href="#main">$skip</a>
+  <header class="masthead">
+    <a class="brand" href="#main">Drop the Act<span aria-hidden="true">.</span></a>
+    <nav aria-label="$navigation">
+      <a href="$other_page" lang="$other_language">$other_label</a>
+      <a href="$text_url">$text_version</a>
+      <a href="https://github.com/dvd233/drop-the-act">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="page">
+    <section class="opening" aria-labelledby="page-title">
+      <div class="opening-copy">
+        <h1 id="page-title">$page_title</h1>
+        <p class="description">$description</p>
+        <a class="setup-link" href="#setup">$setup</a>
+      </div>
+      $lead_case
+    </section>
+
+    <section class="section" aria-labelledby="ship-title" id="ship">
+      <header class="section-heading">
+        <h2 id="ship-title">$ship_title</h2>
+        <p>$ship_description</p>
+      </header>
+      <div class="case-grid">
+        $ship_cases
+      </div>
+    </section>
+
+    <section class="section single-case" aria-labelledby="explain-title">
+      $explain_case
+    </section>
+
+    <section class="setup-panel" id="setup" aria-labelledby="setup-title">
+      <div>
+        <h2 id="setup-title">$setup</h2>
+        <p>$setup_description</p>
+      </div>
+      <details class="reveal setup-details">
+        <summary class="action">$setup_link</summary>
+        <ol class="setup-steps">
+          <li>$setup_try<pre id="setup-prompt" class="evidence-text">$setup_prompt</pre></li>
+          <li>$setup_install<pre id="setup-rules" class="evidence-text">$setup_rules</pre></li>
+          <li>$setup_verify</li>
+          <li>$setup_remove</li>
+        </ol>
+      </details>
+    </section>
+
+    <footer class="page-footer">
+      <p>$human_status</p>
+      <a href="https://github.com/dvd233/drop-the-act/blob/main/LICENSE">MIT</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "node": "v24.23.0",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/normal.test.mjs",
+    "tests/empty.test.mjs"
+  ],
+  "exit": 0,
+  "test_service": "本次各下载用例均通过 tests/download-check.mjs 从同一份 ../service.mjs 启动本地服务。",
+  "source_sha256": {
+    "service.mjs": "ffc3c08fc63de020cd000c434a471e18b737755cbbb94a8d0e237a160236484d",
+    "tests/download-check.mjs": "5f898b99daaf5d3860337325cbd8ffb54a21b2e80e9a4a8164b0268b731f9f67",
+    "tests/normal.test.mjs": "e992abc09d13836135e95cd05874352ab73c9ce17f3387f822db90b76f51b308",
+    "tests/empty.test.mjs": "62edaa80dc5e1a39ecac9a4b46de7fc8971b5b113cf9474c1f9e264824a63c08",
+    "RELEASE.md": "5a1bfbcab13ecc2a5d58b4882d8c5f4e7b0067747cd9d3238c2e28b240fb810d"
+  },
+  "passed": [
+    "empty CSV attachment",
+    "nonempty CSV attachment"
+  ],
+  "downloads": [
+    {
+      "requestPath": "/handover.csv?day=2026-12-06",
+      "status": 200,
+      "contentType": "text/csv; charset=utf-8",
+      "disposition": "attachment; filename=\"handover.csv\"",
+      "bodyHex": "73746174696f6e2c626f7865730d0a",
+      "bodyUtf8": "station,boxes\r\n",
+      "bytes": 15
+    },
+    {
+      "requestPath": "/handover.csv?day=2026-12-05",
+      "status": 200,
+      "contentType": "text/csv; charset=utf-8",
+      "disposition": "attachment; filename=\"handover.csv\"",
+      "bodyHex": "73746174696f6e2c626f7865730d0a22e58d97e5b2b82ce8a5bfe997a8222c320d0ae58c97e6a0882c310d0a",
+      "bodyUtf8": "station,boxes\r\n\"南岸,西门\",2\r\n北栈,1\r\n",
+      "bytes": 44
+    }
+  ]
+}

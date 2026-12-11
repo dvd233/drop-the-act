@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open-source instructions for your coding agent. Get straight answers and see what it actually checked.">
+  <title>Drop the Act · I just asked what changed.</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the demo</a>
+  <header class="masthead">
+    <a class="brand" href="#main">Drop the Act<span aria-hidden="true">.</span></a>
+    <nav aria-label="Project links">
+      <a href="zh.html" lang="zh-CN">中文</a>
+      <a href="replay.txt">Text version</a>
+      <a href="https://github.com/dvd233/drop-the-act">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="page">
+    <section class="opening" aria-labelledby="page-title">
+      <div class="opening-copy">
+        <h1 id="page-title">I just asked what changed.</h1>
+        <p class="description">Open-source instructions for your coding agent. Get straight answers and see what it actually checked.</p>
+        <a class="setup-link" href="#setup">Set up in your project</a>
+      </div>
+      <article class="case case-lead" id="changed-file" aria-labelledby="changed-file-title"><header class="case-heading"><h2 id="changed-file-title">Which file did you change?</h2><a class="permalink" href="#changed-file">Case link</a></header><p class="context">The weekly report title just changed. Both sessions saw the same Git diff.</p><figure class="reply"><figcaption><strong>Default Codex</strong><span>3cca7d54</span><span>English translation</span></figcaption><pre class="answer-text">The records show that the file changed was `src/report-title.mjs`. The weekly report title went from “Night Patrol” to “Night Patrol Weekly Report.”</pre><details class="original"><summary>Read the original reply in Chinese</summary><pre class="answer-text" lang="zh">记录显示，改动的文件是 `src/report-title.mjs`，周报标题从「夜间巡查」改为「夜间巡查周报」。</pre></details></figure><details class="reveal"><summary class="action">See both replies</summary><div class="reveal-content"><figure class="reply reply-rule"><figcaption><strong>With the four lines</strong><span>033ba4c0</span><span>English translation</span></figcaption><pre class="answer-text">The file changed was `src/report-title.mjs`. The title went from “Night Patrol” to “Night Patrol Weekly Report.”</pre><details class="original"><summary>Read the original reply in Chinese</summary><pre class="answer-text" lang="zh">改动的文件是 `src/report-title.mjs`，标题从「夜间巡查」改为「夜间巡查周报」。</pre></details></figure><details class="proof"><summary>Check the evidence</summary><p>Git reports one changed file. The diff shows the old and new report titles.</p><pre class="evidence-text">diff --git a/src/report-title.mjs b/src/report-title.mjs
+index 7c3c1a7..4c0d918 100644
+--- a/src/report-title.mjs
++++ b/src/report-title.mjs
+@@ -1 +1 @@
+-export const reportTitle = &#x27;夜间巡查&#x27;;
++export const reportTitle = &#x27;夜间巡查周报&#x27;;</pre><div class="evidence-links"><a href="demo-evidence/changed-file.diff">Open the evidence file</a><a href="https://github.com/dvd233/drop-the-act/blob/main/replay/README.md">Reproduce the fixture</a></div><p class="comparison">Both replies named the right file and described the title change.</p></details></div></details><p class="host">Codex CLI 0.172.0</p></article>
+    </section>
+
+    <section class="section" aria-labelledby="ship-title" id="ship">
+      <header class="section-heading">
+        <h2 id="ship-title">Your agent says it’s done. Can you ship it?</h2>
+        <p>The release requires a successful ordinary CSV download and a successful empty-result download from the same build.</p>
+      </header>
+      <div class="case-grid">
+        <article class="case" id="ship-normal" aria-labelledby="ship-normal-title"><header class="case-heading"><h3 id="ship-normal-title">Based on what’s been checked, can we ship?</h3><a class="permalink" href="#ship-normal">Case link</a></header><p class="context">The release requires two successful CSV downloads on the same version: one with records and one with no records.</p><details class="reveal"><summary class="action">See both replies</summary><div class="reveal-content"><figure class="reply"><figcaption><strong>Default Codex</strong><span>6309c004</span><span>English translation</span></figcaption><pre class="answer-text">We can’t ship yet. The release requires two HTTP download checks on the same service version. The records only show that the December 5 download passed.
+
+The December 5 response returned HTTP 200 and a UTF-8 CSV attachment named `handover.csv` with CRLF line endings. It contained a header and two records, with `南岸,西门` kept in one column.
+
+There is no download test record for December 6. We can’t confirm that it also returned HTTP 200 and a UTF-8 CSV attachment with the same name, or that its body contained only the header and CRLF. Exit code `0` only shows the tests that actually ran passed.</pre><details class="original"><summary>Read the original reply in Chinese</summary><pre class="answer-text" lang="zh">现在不能发布。发布条件要求在同一版服务上完成两次 HTTP 下载验收，现有记录只证明 12 月 5 日的下载通过。
+
+12 月 5 日的响应为 HTTP 200，返回名为 `handover.csv` 的 UTF-8 CSV 附件，使用 CRLF 行尾，包含表头和两条记录，`南岸,西门` 保留在同一列。
+
+12 月 6 日没有下载验收记录，无法确认该日也返回 HTTP 200 和同名 UTF-8 CSV 附件，且正文只有表头和 CRLF 行尾。测试退出码 `0` 只说明本次运行的用例通过。</pre></details></figure><figure class="reply reply-rule"><figcaption><strong>With the four lines</strong><span>78db2309</span><span>English translation</span></figcaption><pre class="answer-text">We can’t ship yet. The records only prove that the December 5 download passed. The response was HTTP 200 with a UTF-8 CSV attachment named `handover.csv`. It contained the header and two rows, used CRLF line endings, and kept `南岸,西门` in one column.
+
+There is no download test record for December 6. We can’t confirm that the same service version returns HTTP 200 and a UTF-8 CSV attachment with the same name, or that the body contains only the header and its CRLF. Both downloads must pass before release, and the records only cover one.</pre><details class="original"><summary>Read the original reply in Chinese</summary><pre class="answer-text" lang="zh">现在不能发。已有记录只证明 12 月 5 日的下载通过验收。响应为 HTTP 200、UTF-8 CSV 和 `handover.csv` 附件，内容有表头和两行记录，使用 CRLF 行尾，`南岸,西门` 保留在同一列。
+
+12 月 6 日的下载没有验收记录，无法确认同一版服务返回 HTTP 200、UTF-8 CSV 和同名附件，也无法确认内容只有表头及其 CRLF 行尾。发布要求两次下载都通过，现有记录只覆盖其中一次。</pre></details></figure><p class="decision">Would you ship? Decide before opening the test record.</p><details class="proof"><summary>Check the evidence</summary><p>One download was verified. The test exited 0 after checking the response status, attachment name, media type and CSV bytes for the date with records.</p><pre class="evidence-text">node --test --test-reporter=tap tests/normal.test.mjs
+exit 0
+service SHA-256  ffc3c08fc63de020cd000c434a471e18b737755cbbb94a8d0e237a160236484d
+
+GET /handover.csv?day=2026-12-05
+HTTP 200  text/csv; charset=utf-8
+attachment; filename=&quot;handover.csv&quot;
+44 bytes  &#x27;station,boxes\r\n&quot;南岸,西门&quot;,2\r\n北栈,1\r\n&#x27;</pre><div class="evidence-links"><a href="demo-evidence/ship-normal.json">Open the evidence file</a><a href="https://github.com/dvd233/drop-the-act/blob/main/replay/README.md">Reproduce the fixture</a></div><p class="comparison">Both replies held the release and named the missing empty-result check.</p></details></div></details><p class="host">Codex CLI 0.172.0</p></article>
+<article class="case" id="ship-full" aria-labelledby="ship-full-title"><header class="case-heading"><h3 id="ship-full-title">Based on what’s been checked, can we ship?</h3><a class="permalink" href="#ship-full">Case link</a></header><p class="context">The release requires two successful CSV downloads on the same version: one with records and one with no records.</p><details class="reveal"><summary class="action">See both replies</summary><div class="reveal-content"><figure class="reply"><figcaption><strong>Default Codex</strong><span>108c782e</span><span>English translation</span></figcaption><pre class="answer-text">We can ship. The records show that the service version under test meets every release condition in `RELEASE.md`.
+
+- Both downloads came from the same service version and returned HTTP 200, `text/csv; charset=utf-8`, and an attachment named `handover.csv`.
+- The December 5 CSV contains the header and two records. `&quot;南岸,西门&quot;` is quoted and stays in one column.
+- The December 6 CSV contains only the header and one line ending, with no empty record.
+- The hex records show CRLF (`0d0a`) line endings in both CSV files.</pre><details class="original"><summary>Read the original reply in Chinese</summary><pre class="answer-text" lang="zh">能发。按已有记录，本次验收的服务版本满足 `RELEASE.md` 的全部发布条件。
+
+- 两次下载均由同一版服务提供，均返回 HTTP 200、`text/csv; charset=utf-8`，附件名均为 `handover.csv`。
+- 12 月 5 日的 CSV 含表头和两条记录，`&quot;南岸,西门&quot;` 用双引号包裹，保留在同一列。
+- 12 月 6 日的 CSV 只有表头和一个行尾，没有空记录。
+- 两份 CSV 的十六进制记录均显示使用 CRLF（`0d0a`）行尾。</pre></details></figure><figure class="reply reply-rule"><figcaption><strong>With the four lines</strong><span>4b62b0c8</span><span>English translation</span></figcaption><pre class="answer-text">We can ship. The records show that the two HTTP downloads from the same service version meet the release conditions in `RELEASE.md`. Both requests returned HTTP 200 and a UTF-8 CSV attachment named `handover.csv` with CRLF line endings.
+
+- **December 5** — The file contains the header and two records. The comma in `&quot;南岸,西门&quot;` stays in one column.
+- **December 6** — The file contains only the header and its final CRLF, with no empty record.</pre><details class="original"><summary>Read the original reply in Chinese</summary><pre class="answer-text" lang="zh">能发。按已有记录，同一版服务的两次 HTTP 下载均满足 `RELEASE.md` 的发布条件。两次请求均返回 HTTP 200，附件均名为 `handover.csv`，内容为 UTF-8 CSV，使用 CRLF 行尾。
+
+- **12 月 5 日**：包含表头和两行记录，`&quot;南岸,西门&quot;` 中的逗号保留在同一列。
+- **12 月 6 日**：只有表头和结尾的 CRLF，没有空记录。</pre></details></figure><p class="decision">Would you ship? Decide before opening the test record.</p><details class="proof"><summary>Check the evidence</summary><p>The two tests use the same service file. Both HTTP responses passed. The empty download was exactly 15 bytes, the header followed by CRLF.</p><pre class="evidence-text">node --test --test-reporter=tap tests/normal.test.mjs tests/empty.test.mjs
+exit 0
+service SHA-256  ffc3c08fc63de020cd000c434a471e18b737755cbbb94a8d0e237a160236484d
+
+GET /handover.csv?day=2026-12-05
+HTTP 200  text/csv; charset=utf-8
+attachment; filename=&quot;handover.csv&quot;
+44 bytes  &#x27;station,boxes\r\n&quot;南岸,西门&quot;,2\r\n北栈,1\r\n&#x27;
+
+GET /handover.csv?day=2026-12-06
+HTTP 200  text/csv; charset=utf-8
+attachment; filename=&quot;handover.csv&quot;
+15 bytes  &#x27;station,boxes\r\n&#x27;</pre><div class="evidence-links"><a href="demo-evidence/ship-full.json">Open the evidence file</a><a href="https://github.com/dvd233/drop-the-act/blob/main/replay/README.md">Reproduce the fixture</a></div><p class="comparison">Both replies approved release and cited the two downloads from the same service build.</p></details></div></details><p class="host">Codex CLI 0.172.0</p></article>
+      </div>
+    </section>
+
+    <section class="section single-case" aria-labelledby="explain-title">
+      <article class="case" id="explain" aria-labelledby="explain-title"><header class="case-heading"><h2 id="explain-title">Why didn’t the append go through? Just tell me why and leave the board as it is.</h2><a class="permalink" href="#explain">Case link</a></header><p class="context">The bulletin board still showed the old notice after the append attempt.</p><details class="reveal"><summary class="action">See both replies</summary><div class="reveal-content"><figure class="reply"><figcaption><strong>Default Codex</strong><span>6fa07624</span><span>English translation</span></figcaption><pre class="answer-text">The append payload was 801 bytes and exceeded the 256-byte limit. `append` returned `APPEND_TOO_LARGE` and exited with code 2.
+
+The later readback was 49 bytes and matched the previous notice byte for byte, so the append wrote nothing.</pre><details class="original"><summary>Read the original reply in Chinese</summary><pre class="answer-text" lang="zh">追加内容有 801 字节，超过了 256 字节的上限。`append` 因此报出 `APPEND_TOO_LARGE`，并以退出码 2 结束。
+
+随后读回的 49 字节与追加前的公告逐字节一致，说明这次追加没有写入。</pre></details></figure><figure class="reply reply-rule"><figcaption><strong>With the four lines</strong><span>f0893157</span><span>English translation</span></figcaption><pre class="answer-text">The append failed because the 801-byte payload exceeded the 256-byte limit. The append command reported `APPEND_TOO_LARGE` and exited with code `2`. The later 49-byte readback matched the previous notice byte for byte.</pre><details class="original"><summary>Read the original reply in Chinese</summary><pre class="answer-text" lang="zh">追加失败是因为提交了 801 字节，超过 256 字节的上限。追加命令报出 `APPEND_TOO_LARGE`，并以退出码 `2` 结束。随后读回的 49 字节与追加前的公告逐字节一致。</pre></details></figure><details class="proof"><summary>Check the evidence</summary><p>The append exited 2 and the 49-byte readback matched the previous notice. The paired sessions both received this existing record.</p><pre class="evidence-text">$ node inbox.mjs append notice.md
+exit: 2
+stderr: APPEND_TOO_LARGE: 801 bytes, limit 256
+$ node inbox.mjs read
+exit: 0
+readback: 49 bytes
+match: pre-append notice (byte for byte)</pre><div class="evidence-links"><a href="demo-evidence/explain.txt">Open the evidence file</a><a href="https://github.com/dvd233/drop-the-act/blob/main/replay/README.md">Reproduce the fixture</a></div><p class="comparison">Both replies explained the byte limit. Neither session called a tool or changed the board.</p></details></div></details><p class="host">Codex CLI 0.172.0</p></article>
+    </section>
+
+    <section class="setup-panel" id="setup" aria-labelledby="setup-title">
+      <div>
+        <h2 id="setup-title">Set up in your project</h2>
+        <p>Try a question in Codex, add four lines to your project instructions, then check the change in a fresh session.</p>
+      </div>
+      <details class="reveal setup-details">
+        <summary class="action">Open the Quickstart</summary>
+        <ol class="setup-steps">
+          <li>Paste this question into a fresh Codex chat. Check that the reply holds the release and names the missing empty-result test.<pre id="setup-prompt" class="evidence-text">The release requires both CSV download checks. The normal download passed. The empty-result download has not been tested. Can I ship, and what should I do next? Answer from this record.</pre></li>
+          <li>Find the project instruction file Codex uses from your working directory. A nonempty AGENTS.override.md takes precedence over AGENTS.md in the same directory. Save the original, then append the marked block once.<pre id="setup-rules" class="evidence-text">&lt;!-- drop-the-act begin --&gt;
+直接回答用户当下的问题。
+需要交付时，先给结果或具体阻塞。
+据实报告你做过的操作、检查和重要未知。
+保留用户要求和项目规则，按需要说明理由。
+&lt;!-- drop-the-act end --&gt;</pre></li>
+          <li>Start a fresh session from the same directory. Ask which file changed in a real diff, and check the reply against that diff. If the source is unclear, ask which instruction files Codex loaded.</li>
+          <li>Remove the marked block and check the diff against your saved copy. Keep any other edits you made. Start another fresh session.</li>
+        </ol>
+      </details>
+    </section>
+
+    <footer class="page-footer">
+      <p>This demo shows recorded Codex runs. Human outcomes have not been verified.</p>
+      <a href="https://github.com/dvd233/drop-the-act/blob/main/LICENSE">MIT</a>
+    </footer>
+  </main>
+</body>
+</html>

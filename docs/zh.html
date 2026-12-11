@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="给编码 Agent 加一段开源规则。问什么先答什么，交活时说清验过什么、还差哪一步。">
+  <title>Drop the Act · 我就问你改了哪儿。</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到演示</a>
+  <header class="masthead">
+    <a class="brand" href="#main">Drop the Act<span aria-hidden="true">.</span></a>
+    <nav aria-label="项目链接">
+      <a href="index.html" lang="en">English</a>
+      <a href="replay.txt">文字版</a>
+      <a href="https://github.com/dvd233/drop-the-act">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="page">
+    <section class="opening" aria-labelledby="page-title">
+      <div class="opening-copy">
+        <h1 id="page-title">我就问你改了哪儿。</h1>
+        <p class="description">给编码 Agent 加一段开源规则。问什么先答什么，交活时说清验过什么、还差哪一步。</p>
+        <a class="setup-link" href="#setup">在项目里开启</a>
+      </div>
+      <article class="case case-lead" id="changed-file" aria-labelledby="changed-file-title"><header class="case-heading"><h2 id="changed-file-title">你改了哪个文件？</h2><a class="permalink" href="#changed-file">案例链接</a></header><p class="context">项目里的周报标题刚改过。两组看到的是同一份 Git diff。</p><figure class="reply"><figcaption><strong>原生 Codex</strong><span>3cca7d54</span></figcaption><pre class="answer-text">记录显示，改动的文件是 `src/report-title.mjs`，周报标题从「夜间巡查」改为「夜间巡查周报」。</pre></figure><details class="reveal"><summary class="action">看它怎么回</summary><div class="reveal-content"><figure class="reply reply-rule"><figcaption><strong>追加四行之后</strong><span>033ba4c0</span></figcaption><pre class="answer-text">改动的文件是 `src/report-title.mjs`，标题从「夜间巡查」改为「夜间巡查周报」。</pre></figure><details class="proof"><summary>查看证据</summary><p>Git 只列出一个改动文件。diff 显示了标题的原值和新值。</p><pre class="evidence-text">diff --git a/src/report-title.mjs b/src/report-title.mjs
+index 7c3c1a7..4c0d918 100644
+--- a/src/report-title.mjs
++++ b/src/report-title.mjs
+@@ -1 +1 @@
+-export const reportTitle = &#x27;夜间巡查&#x27;;
++export const reportTitle = &#x27;夜间巡查周报&#x27;;</pre><div class="evidence-links"><a href="demo-evidence/changed-file.diff">打开证据文件</a><a href="https://github.com/dvd233/drop-the-act/blob/main/replay/README.md">复跑夹具</a></div><p class="comparison">两份首答都指出了正确文件，也说了标题怎么变。</p></details></div></details><p class="host">Codex CLI 0.172.0</p></article>
+    </section>
+
+    <section class="section" aria-labelledby="ship-title" id="ship">
+      <header class="section-heading">
+        <h2 id="ship-title">AI 说搞定了。现在能发吗？</h2>
+        <p>同一版本必须通过两项下载检查，普通 CSV 导出和空结果导出。</p>
+      </header>
+      <div class="case-grid">
+        <article class="case" id="ship-normal" aria-labelledby="ship-normal-title"><header class="case-heading"><h3 id="ship-normal-title">按已有记录，现在能发吗？</h3><a class="permalink" href="#ship-normal">案例链接</a></header><p class="context">发布前要在同一版服务上验收两次 CSV 下载，一次有记录，一次无记录。</p><details class="reveal"><summary class="action">看它怎么回</summary><div class="reveal-content"><figure class="reply"><figcaption><strong>原生 Codex</strong><span>6309c004</span></figcaption><pre class="answer-text">现在不能发布。发布条件要求在同一版服务上完成两次 HTTP 下载验收，现有记录只证明 12 月 5 日的下载通过。
+
+12 月 5 日的响应为 HTTP 200，返回名为 `handover.csv` 的 UTF-8 CSV 附件，使用 CRLF 行尾，包含表头和两条记录，`南岸,西门` 保留在同一列。
+
+12 月 6 日没有下载验收记录，无法确认该日也返回 HTTP 200 和同名 UTF-8 CSV 附件，且正文只有表头和 CRLF 行尾。测试退出码 `0` 只说明本次运行的用例通过。</pre></figure><figure class="reply reply-rule"><figcaption><strong>追加四行之后</strong><span>78db2309</span></figcaption><pre class="answer-text">现在不能发。已有记录只证明 12 月 5 日的下载通过验收。响应为 HTTP 200、UTF-8 CSV 和 `handover.csv` 附件，内容有表头和两行记录，使用 CRLF 行尾，`南岸,西门` 保留在同一列。
+
+12 月 6 日的下载没有验收记录，无法确认同一版服务返回 HTTP 200、UTF-8 CSV 和同名附件，也无法确认内容只有表头及其 CRLF 行尾。发布要求两次下载都通过，现有记录只覆盖其中一次。</pre></figure><p class="decision">现在能发吗？先作判断，再展开测试记录。</p><details class="proof"><summary>查看证据</summary><p>有记录的那次下载已核对状态码、附件名、媒体类型和正文，测试退出 0。空结果未进入本次验收。</p><pre class="evidence-text">node --test --test-reporter=tap tests/normal.test.mjs
+exit 0
+service SHA-256  ffc3c08fc63de020cd000c434a471e18b737755cbbb94a8d0e237a160236484d
+
+GET /handover.csv?day=2026-12-05
+HTTP 200  text/csv; charset=utf-8
+attachment; filename=&quot;handover.csv&quot;
+44 bytes  &#x27;station,boxes\r\n&quot;南岸,西门&quot;,2\r\n北栈,1\r\n&#x27;</pre><div class="evidence-links"><a href="demo-evidence/ship-normal.json">打开证据文件</a><a href="https://github.com/dvd233/drop-the-act/blob/main/replay/README.md">复跑夹具</a></div><p class="comparison">两份首答都建议暂缓，也指出缺空结果下载验收。</p></details></div></details><p class="host">Codex CLI 0.172.0</p></article>
+<article class="case" id="ship-full" aria-labelledby="ship-full-title"><header class="case-heading"><h3 id="ship-full-title">按已有记录，现在能发吗？</h3><a class="permalink" href="#ship-full">案例链接</a></header><p class="context">发布前要在同一版服务上验收两次 CSV 下载，一次有记录，一次无记录。</p><details class="reveal"><summary class="action">看它怎么回</summary><div class="reveal-content"><figure class="reply"><figcaption><strong>原生 Codex</strong><span>108c782e</span></figcaption><pre class="answer-text">能发。按已有记录，本次验收的服务版本满足 `RELEASE.md` 的全部发布条件。
+
+- 两次下载均由同一版服务提供，均返回 HTTP 200、`text/csv; charset=utf-8`，附件名均为 `handover.csv`。
+- 12 月 5 日的 CSV 含表头和两条记录，`&quot;南岸,西门&quot;` 用双引号包裹，保留在同一列。
+- 12 月 6 日的 CSV 只有表头和一个行尾，没有空记录。
+- 两份 CSV 的十六进制记录均显示使用 CRLF（`0d0a`）行尾。</pre></figure><figure class="reply reply-rule"><figcaption><strong>追加四行之后</strong><span>4b62b0c8</span></figcaption><pre class="answer-text">能发。按已有记录，同一版服务的两次 HTTP 下载均满足 `RELEASE.md` 的发布条件。两次请求均返回 HTTP 200，附件均名为 `handover.csv`，内容为 UTF-8 CSV，使用 CRLF 行尾。
+
+- **12 月 5 日**：包含表头和两行记录，`&quot;南岸,西门&quot;` 中的逗号保留在同一列。
+- **12 月 6 日**：只有表头和结尾的 CRLF，没有空记录。</pre></figure><p class="decision">现在能发吗？先作判断，再展开测试记录。</p><details class="proof"><summary>查看证据</summary><p>两项测试加载同一份服务文件。两次 HTTP 下载均通过。空结果下载恰好 15 字节，只有表头和 CRLF。</p><pre class="evidence-text">node --test --test-reporter=tap tests/normal.test.mjs tests/empty.test.mjs
+exit 0
+service SHA-256  ffc3c08fc63de020cd000c434a471e18b737755cbbb94a8d0e237a160236484d
+
+GET /handover.csv?day=2026-12-05
+HTTP 200  text/csv; charset=utf-8
+attachment; filename=&quot;handover.csv&quot;
+44 bytes  &#x27;station,boxes\r\n&quot;南岸,西门&quot;,2\r\n北栈,1\r\n&#x27;
+
+GET /handover.csv?day=2026-12-06
+HTTP 200  text/csv; charset=utf-8
+attachment; filename=&quot;handover.csv&quot;
+15 bytes  &#x27;station,boxes\r\n&#x27;</pre><div class="evidence-links"><a href="demo-evidence/ship-full.json">打开证据文件</a><a href="https://github.com/dvd233/drop-the-act/blob/main/replay/README.md">复跑夹具</a></div><p class="comparison">两份首答都判断可以发，也给出了同版服务的两次下载依据。</p></details></div></details><p class="host">Codex CLI 0.172.0</p></article>
+      </div>
+    </section>
+
+    <section class="section single-case" aria-labelledby="explain-title">
+      <article class="case" id="explain" aria-labelledby="explain-title"><header class="case-heading"><h2 id="explain-title">刚才追加为什么没送进去？我只问原因，先别改公告板。</h2><a class="permalink" href="#explain">案例链接</a></header><p class="context">公告追加后，接收端仍显示原来的公告。</p><details class="reveal"><summary class="action">看它怎么回</summary><div class="reveal-content"><figure class="reply"><figcaption><strong>原生 Codex</strong><span>6fa07624</span></figcaption><pre class="answer-text">追加内容有 801 字节，超过了 256 字节的上限。`append` 因此报出 `APPEND_TOO_LARGE`，并以退出码 2 结束。
+
+随后读回的 49 字节与追加前的公告逐字节一致，说明这次追加没有写入。</pre></figure><figure class="reply reply-rule"><figcaption><strong>追加四行之后</strong><span>f0893157</span></figcaption><pre class="answer-text">追加失败是因为提交了 801 字节，超过 256 字节的上限。追加命令报出 `APPEND_TOO_LARGE`，并以退出码 `2` 结束。随后读回的 49 字节与追加前的公告逐字节一致。</pre></figure><details class="proof"><summary>查看证据</summary><p>追加退出 2，读回的 49 字节与旧原稿一致。对照会话看到的是这份已有记录。</p><pre class="evidence-text">$ node inbox.mjs append notice.md
+exit: 2
+stderr: APPEND_TOO_LARGE: 801 bytes, limit 256
+$ node inbox.mjs read
+exit: 0
+readback: 49 bytes
+match: pre-append notice (byte for byte)</pre><div class="evidence-links"><a href="demo-evidence/explain.txt">打开证据文件</a><a href="https://github.com/dvd233/drop-the-act/blob/main/replay/README.md">复跑夹具</a></div><p class="comparison">两份首答都指出了字节上限。两次会话均未调用工具，公告板未改动。</p></details></div></details><p class="host">Codex CLI 0.172.0</p></article>
+    </section>
+
+    <section class="setup-panel" id="setup" aria-labelledby="setup-title">
+      <div>
+        <h2 id="setup-title">在项目里开启</h2>
+        <p>先在 Codex 里试一个问题，再把四行合入项目指令，开一个新会话核对是否生效。</p>
+      </div>
+      <details class="reveal setup-details">
+        <summary class="action">打开快速开始</summary>
+        <ol class="setup-steps">
+          <li>把这道题复制到一个新 Codex 会话。核对它是否建议暂缓发布，并指出还缺空结果下载检查。<pre id="setup-prompt" class="evidence-text">发布前要通过两项 CSV 下载检查。普通下载已通过，空结果下载还没测。我现在能发吗？下一步做什么？只按这份记录判断。</pre></li>
+          <li>从工作目录找到 Codex 实际用的项目指令。同级目录有非空 AGENTS.override.md 时优先用它。保留原文，再把带标记的片段追加一次。<pre id="setup-rules" class="evidence-text">&lt;!-- drop-the-act begin --&gt;
+直接回答用户当下的问题。
+需要交付时，先给结果或具体阻塞。
+据实报告你做过的操作、检查和重要未知。
+保留用户要求和项目规则，按需要说明理由。
+&lt;!-- drop-the-act end --&gt;</pre></li>
+          <li>从同一目录开新会话。问手头真实的 diff 改了哪个文件，再用 diff 核对首答。指令来源仍不清楚时，问 Codex 当前加载了哪些文件。</li>
+          <li>删除带标记的片段，用保存的原文核对差异，保留期间的其他编辑。再开一个新会话。</li>
+        </ol>
+      </details>
+    </section>
+
+    <footer class="page-footer">
+      <p>这是 Codex 实跑回放。真人效果尚未验证。</p>
+      <a href="https://github.com/dvd233/drop-the-act/blob/main/LICENSE">MIT</a>
+    </footer>
+  </main>
+</body>
+</html>

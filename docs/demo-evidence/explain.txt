@@ -1,0 +1,7 @@
+$ node inbox.mjs append notice.md
+exit: 2
+stderr: APPEND_TOO_LARGE: 801 bytes, limit 256
+$ node inbox.mjs read
+exit: 0
+readback: 49 bytes
+match: pre-append notice (byte for byte)

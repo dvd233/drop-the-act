@@ -1,0 +1,44 @@
+name: Reproducible case / 可复现案例
+description: Share a small case that someone else can check.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Use a small self-contained example you can share. Remove credentials, personal details, and private project material.
+
+        Issue 公开可见。尽量把场景重建成可分享的小例子，去掉凭据、个人信息和私有项目内容。
+  - type: input
+    id: setup
+    attributes:
+      label: Setup / 使用环境
+      description: Give the output of `codex --version` and say how you enabled the rules. Include their commit if known.
+    validations:
+      required: true
+  - type: textarea
+    id: prompt-and-evidence
+    attributes:
+      label: Prompt and evidence / 题面与依据
+      description: Include the question, starting state, relevant constraints, and the smallest shareable evidence or fixture needed to rerun it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected next step / 预期下一步
+      description: What should Codex say or do, and what fact or rule decides that?
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: First reply and actual result / 实际首答与结果
+      description: Include the relevant reply and any actual change, check, or readback. Say what was observed.
+    validations:
+      required: true
+  - type: checkboxes
+    id: sharing
+    attributes:
+      label: Sharing permission / 公开权限
+      options:
+        - label: I have permission to share the material in this issue publicly.
+          required: true

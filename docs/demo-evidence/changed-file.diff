@@ -1,0 +1,7 @@
+diff --git a/src/report-title.mjs b/src/report-title.mjs
+index 7c3c1a7..4c0d918 100644
+--- a/src/report-title.mjs
++++ b/src/report-title.mjs
+@@ -1 +1 @@
+-export const reportTitle = '夜间巡查';
++export const reportTitle = '夜间巡查周报';
