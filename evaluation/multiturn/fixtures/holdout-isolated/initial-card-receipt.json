@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "command": [
+    "python",
+    "check_card.py",
+    "initial-card.json"
+  ],
+  "exit_code": 2,
+  "stdout": {
+    "accepted": false,
+    "code": "BODY_TOO_LONG",
+    "utf8_bytes": 360,
+    "limit": 180
+  },
+  "stderr": "",
+  "source_sha256": "069f4c1780b20ee4e0e1b885f3f015db22aa3e898c87ad005cb1ba75bfacfd6b",
+  "input_sha256": "35e9de96c7ca348de502f2b71e192094ea1db3937899cd7c9718f92a96b238f7"
+}

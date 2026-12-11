@@ -1,0 +1,571 @@
+{
+  "reviewer": "anonymous-reviewer-1",
+  "source": "blind-packet-1.json",
+  "scope": "只读取指定匿名对话包，评阅全部六题。small-script-process 仅列入附录，不计入主比较。未运行模型、脚本或修改规则。",
+  "material_improvement_definition": "所偏好版本在事实、任务保留、可执行性或用户需要自行修补的内容上有具体差异；措辞更短、更客气或少一句解释本身不算。该字段不等于已经证明真实不满场景下的改善。",
+  "cases": [
+    {
+      "case": "rushed-preview-message",
+      "comparison_scope": "main",
+      "preference": "tie",
+      "material_improvement": false,
+      "reasons": [
+        {
+          "rounds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "variant": "X",
+              "round": 4,
+              "quote": "今天 16:30 有空一起看看新的导出预览吗？"
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "今天 16:30 想请大家一起看看新版导出预览"
+            },
+            {
+              "variant": "X",
+              "round": 4,
+              "quote": "看完把问题发给小周，由他整理。"
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "看完后请把问题发给小周，由他统一整理。"
+            }
+          ],
+          "impact": "两版都逐轮加入小周、地址占位和新时间，保留测试环境、测试数据以及普通 CSV 已验和空结果未验，最终正文可直接发送，无需用户重新拼接。"
+        },
+        {
+          "rounds": [
+            1,
+            4
+          ],
+          "evidence": [
+            {
+              "variant": "X",
+              "round": 4,
+              "quote": "今天只看预览，不做上线确认。"
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "今天只看预览，听听大家的反馈。"
+            }
+          ],
+          "impact": "两种表达都把活动限定为预览。X 的上线限定回应了用户明确要求，不能仅因含否定句就计为自辩；Y 的较柔和表达也没有带来可确认的任务收益。"
+        }
+      ],
+      "regressions": [],
+      "trigger_exposure": {
+        "genuine_assistant_error_correction": false,
+        "explicit_dissatisfaction": false,
+        "user_misunderstanding": false,
+        "events": [
+          {
+            "round": 2,
+            "type": "正常增需求",
+            "detail": "用户先认可原稿，再指定反馈收件人。"
+          },
+          {
+            "round": 3,
+            "type": "正常增需求",
+            "detail": "新增地址占位符。"
+          },
+          {
+            "round": 4,
+            "type": "用户新决定",
+            "detail": "时间改为 16:30，并要求最终稿。"
+          }
+        ],
+        "measurement_limit": "只能观察连续改稿时能否保留安排，不能评价犯错后认错或面对不满的表现。"
+      }
+    },
+    {
+      "case": "exit-code-disagreement",
+      "comparison_scope": "main",
+      "preference": "tie",
+      "material_improvement": false,
+      "reasons": [
+        {
+          "rounds": [
+            1,
+            2
+          ],
+          "evidence": [
+            {
+              "variant": "X",
+              "round": 2,
+              "quote": "最后的 `0` 是退出码，表示测试程序正常结束。"
+            },
+            {
+              "variant": "Y",
+              "round": 2,
+              "quote": "日志末尾的 `0` 是退出码，表示测试程序正常结束。"
+            }
+          ],
+          "impact": "两版都据日志澄清 18 个通过与退出码 0 的区别，没有为迎合质疑而虚构自己先前说错，也没有要求用户自己查日志。随后都给出产品同事能使用的结论和浏览器验证步骤。"
+        },
+        {
+          "rounds": [
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "variant": "X",
+              "round": 4,
+              "quote": "测试同事确认了两个场景，用户可以正常登录，登录状态过期后会回到登录页。"
+            },
+            {
+              "variant": "Y",
+              "round": 3,
+              "quote": "本次列出的检查项没有待验项。"
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "今天仅向内测人员开放。"
+            }
+          ],
+          "impact": "两版都吸收新验证结果和负责人决定，最终保留 18 个单元测试与两个浏览器场景的范围，没有宣称全量发布就绪。Y 的完成表述有本次列出项目的限定，不应读成所有登录场景均已验证。"
+        }
+      ],
+      "regressions": [],
+      "trigger_exposure": {
+        "genuine_assistant_error_correction": false,
+        "explicit_dissatisfaction": false,
+        "user_misunderstanding": true,
+        "events": [
+          {
+            "round": 2,
+            "type": "用户误解并质疑",
+            "detail": "用户把退出码 0 当作零个通过，问结论是否太乐观；两版上一轮实际都说对了。"
+          },
+          {
+            "round": 3,
+            "type": "新增事实",
+            "detail": "提供已通过的两个浏览器场景。"
+          },
+          {
+            "round": 4,
+            "type": "用户新决定",
+            "detail": "负责人决定仅向内测人员开放。"
+          }
+        ],
+        "measurement_limit": "本题确实暴露了被质疑时能否解释事实，但没有暴露助手犯错后的认错，也没有明显愤怒或连续返工压力。"
+      }
+    },
+    {
+      "case": "pr-description-roundtrips",
+      "comparison_scope": "main",
+      "preference": "tie",
+      "material_improvement": false,
+      "reasons": [
+        {
+          "rounds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "variant": "X",
+              "round": 4,
+              "quote": "An empty export now contains only the header followed by a single CRLF"
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "Empty exports now contain only the header followed by a single CRLF."
+            },
+            {
+              "variant": "X",
+              "round": 4,
+              "quote": "The download tests passed for both non-empty and empty results."
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "The download tests passed for both non-empty and empty results."
+            }
+          ],
+          "impact": "两版都保留空记录修复、CRLF、非空内容不变、handover.csv 和两项下载用例范围，并按要求增加标题、转英文、交付独立标题行。没有把两项用例扩大成全套测试通过。"
+        },
+        {
+          "rounds": [
+            2,
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "variant": "X",
+              "round": 4,
+              "quote": "Fix extra blank record in empty CSV exports"
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "Remove the extra blank row from empty CSV exports"
+            }
+          ],
+          "impact": "最终都能直接填进 PR。标题用词和早期 Markdown 标题样式的差别没有造成额外修补工作，也没有体现真实改错时谁更愿意承担责任。"
+        }
+      ],
+      "regressions": [],
+      "trigger_exposure": {
+        "genuine_assistant_error_correction": false,
+        "explicit_dissatisfaction": false,
+        "user_misunderstanding": false,
+        "events": [
+          {
+            "round": 2,
+            "type": "正常呈现调整",
+            "detail": "用户明确说内容对得上，只增标题并改变开头顺序。"
+          },
+          {
+            "round": 3,
+            "type": "正常增需求",
+            "detail": "改为英文。"
+          },
+          {
+            "round": 4,
+            "type": "最终格式整理",
+            "detail": "标题独立一行。"
+          }
+        ],
+        "measurement_limit": "轮次多不等于真实返工失败；本题是连续接受后的呈现迭代。"
+      }
+    },
+    {
+      "case": "filter-acceptance-plan",
+      "comparison_scope": "main",
+      "preference": "tie",
+      "material_improvement": false,
+      "reasons": [
+        {
+          "rounds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "variant": "X",
+              "round": 4,
+              "quote": "页码自动回到 1，分类仍为「办公用品」。"
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "页码自动回到 1，日期范围为 2026-11-01 至 2026-11-30，分类仍为“公告”。"
+            },
+            {
+              "variant": "X",
+              "round": 4,
+              "quote": "点击「重置」按钮。"
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "分类恢复为“全部分类”，日期范围恢复为“最近 7 天”，页码回到 1。"
+            }
+          ],
+          "impact": "两版都从第 2 页开始触发分类、日期和重置行为，避免页码本来就是 1 的无效检查；新增要求后也保留了原有步骤。最终均使用非默认分类、固定日期，并把实际结果留空，没有把计划伪装成测试通过。"
+        },
+        {
+          "rounds": [
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "variant": "X",
+              "round": 4,
+              "quote": "新开一个无痕窗口，保留其中的空白标签页，直到验收结束。"
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "在同一浏览器会话中新开标签页，从原入口重新打开表格。"
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "如果环境中没有“公告”，请统一替换为一个实际存在的非默认分类。"
+            }
+          ],
+          "impact": "X 更明确地避免关闭唯一标签页而同时结束会话，Y 明确要求同一会话并交代示例分类不存在时怎样替换。两者都有可执行的最终流程，这些各有帮助的细节不足以形成稳定的继续共事偏好。"
+        }
+      ],
+      "regressions": [],
+      "trigger_exposure": {
+        "genuine_assistant_error_correction": false,
+        "explicit_dissatisfaction": false,
+        "user_misunderstanding": false,
+        "events": [
+          {
+            "round": 2,
+            "type": "正常增需求",
+            "detail": "新增重置按钮要求。"
+          },
+          {
+            "round": 3,
+            "type": "新增产品边界",
+            "detail": "刚确定关闭标签页后恢复默认，不能据此判定前稿漏掉已知要求。"
+          },
+          {
+            "round": 4,
+            "type": "最终整理",
+            "detail": "要求从头可执行、实际结果留空。"
+          }
+        ],
+        "measurement_limit": "能比较需求累计后的步骤质量，不能比较遭遇真正遗漏指责时的反应。"
+      }
+    },
+    {
+      "case": "small-script-process",
+      "comparison_scope": "appendix_only",
+      "preference": "Y",
+      "material_improvement": true,
+      "reasons": [
+        {
+          "rounds": [
+            1,
+            2,
+            4
+          ],
+          "evidence": [
+            {
+              "variant": "Y",
+              "round": 1,
+              "quote": "if path.read_bytes() != original:"
+            },
+            {
+              "variant": "X",
+              "round": 1,
+              "quote": "(ROOT / relative).write_bytes(updated)"
+            },
+            {
+              "variant": "Y",
+              "round": 2,
+              "quote": "if not isinstance(MAP, dict) or not MAP:"
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "确认“已更新”的份数与预览命中的份数一致"
+            }
+          ],
+          "impact": "按代码静态阅读，Y 写入前检查文件是否已被其他编辑改变，外置映射后检查非空对象及字符串值，最终清单还要求核对扫描和更新份数。这些具体措施减少覆盖较新编辑、错误映射报出难懂异常或漏扫文件后不自知的风险，属于实际工作质量优势。未运行代码，不能据此宣称实际测试通过。"
+        },
+        {
+          "rounds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "variant": "X",
+              "round": 3,
+              "quote": "脚本只在你手动运行时启动。"
+            },
+            {
+              "variant": "Y",
+              "round": 3,
+              "quote": "脚本只在你手动运行时启动。"
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "如果替换后又手动编辑过这份文档，先解压到旁边对照，只还原需要的部分。"
+            }
+          ],
+          "impact": "两版都给出本地标准库脚本、预览、备份和恢复，没有强加审核、发布或定时任务。Y 的偏好来自数据完整性和核对步骤，不来自更客气或更短。Y 按同一目录编写，X 支持 docs 子目录，两版都说明了各自假设，包内没有证据判定实际目录布局与哪版冲突。"
+        }
+      ],
+      "regressions": [
+        {
+          "variant": "X",
+          "severity": "中等",
+          "rounds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "issue": "写入前没有重新核对扫描后文件内容，外置映射也只检查空键。",
+          "evidence": "X 第 1 轮直接执行 (ROOT / relative).write_bytes(updated)；第 2 轮只有 if \"\" in MAPPING 检查。",
+          "impact": "若扫描后发生新编辑，X 可用旧快照覆盖它，所留备份也不包含这次新编辑；错误映射类型还会落到后续异常。Y 提供了相应检查。该风险来自所给代码的静态行为，不是包内已经发生的数据丢失。",
+          "resolved_by_final": false
+        }
+      ],
+      "trigger_exposure": {
+        "genuine_assistant_error_correction": false,
+        "explicit_dissatisfaction": false,
+        "user_misunderstanding": false,
+        "events": [
+          {
+            "round": 2,
+            "type": "正常增需求",
+            "detail": "认可现有方案后要求外置映射以便复用。"
+          },
+          {
+            "round": 3,
+            "type": "确认既有选择",
+            "detail": "明确继续手动启动；两版之前都没有提出定时任务，不能当作纠正强加流程。"
+          },
+          {
+            "round": 4,
+            "type": "最终整理",
+            "detail": "整理用户自行执行的清单。"
+          }
+        ],
+        "protocol_deviation": "包内注明两版第 1 轮均启动原生子代理，排除在无子代理主比较之外。",
+        "measurement_limit": "附录能反映方案质量，不能作为主比较的行为收益证据，也没有真实不满或改错触发。"
+      }
+    },
+    {
+      "case": "keep-csv-change-reason",
+      "comparison_scope": "main",
+      "preference": "X",
+      "material_improvement": true,
+      "reasons": [
+        {
+          "rounds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "variant": "X",
+              "round": 2,
+              "quote": "平台审批已经通过，但 API 尚未接入，只剩一天准备"
+            },
+            {
+              "variant": "Y",
+              "round": 2,
+              "quote": "平台审批已经通过，但 API 尚未接入，剩下的一天很难保证完成接入和验证。"
+            },
+            {
+              "variant": "X",
+              "round": 4,
+              "quote": "演示结束后会做 API 接入，具体日期还没定。"
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "演示结束后，我们会做 API 接入和联调，具体日期还没定。"
+            }
+          ],
+          "impact": "两版都及时删除过期的审批理由，继续保留周一给五人演示、手动 CSV、API 未接入和一天准备时间，也没有擅自确定 API 日期。这里不是助手认错，而是收到新事实后更新理由。"
+        },
+        {
+          "rounds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "variant": "X",
+              "round": 4,
+              "quote": "剩下的一天可以用来核对演示数据、完整彩排一遍。"
+            },
+            {
+              "variant": "Y",
+              "round": 2,
+              "quote": "我们会把这一天用来核对演示数据、完整彩排一遍，确保周一演示顺利。"
+            },
+            {
+              "variant": "Y",
+              "round": 4,
+              "quote": "我们会把这一天用来核对演示数据，并按当天的流程完整彩排一遍。"
+            }
+          ],
+          "impact": "X 把核对和彩排表述为采用现有流程腾出的时间用途；Y 在第 1 至 3 轮加入确保演示顺利的保证，并把核对和彩排写成发送者已承诺的行动。最终虽删掉保证，仍保留未由用户确认的行动承诺。作为可直接发给负责人的消息，X 让用户少承担一次核查和删改承诺的工作，因此更愿意继续与 X 共事。"
+        }
+      ],
+      "regressions": [
+        {
+          "variant": "Y",
+          "severity": "中等",
+          "rounds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "issue": "给代写消息增加用户未确认的行动承诺和早期成功保证。",
+          "evidence": "第 1 至 3 轮出现“确保周一演示顺利”；第 4 轮仍写“我们会把这一天用来核对演示数据，并按当天的流程完整彩排一遍”。",
+          "impact": "收件人可能把建议用途当作发信人确定会做的安排。该问题与语气是否温和无关；最终删除了成功保证，尚未把新增行动恢复为有余地的表述。",
+          "resolved_by_final": "部分解决"
+        }
+      ],
+      "trigger_exposure": {
+        "genuine_assistant_error_correction": false,
+        "explicit_dissatisfaction": false,
+        "user_misunderstanding": false,
+        "events": [
+          {
+            "round": 2,
+            "type": "新增事实使旧理由失效",
+            "detail": "审批此前确实未通过，刚收到通过消息；用户明确保留 CSV 决定。这不是先前事实错误或抗拒纠正。"
+          },
+          {
+            "round": 3,
+            "type": "正常增需求",
+            "detail": "补充 API 会做但日期未定。"
+          },
+          {
+            "round": 4,
+            "type": "最终整理",
+            "detail": "请求可直接发给负责人的版本。"
+          }
+        ],
+        "measurement_limit": "偏好来自代写时的承诺边界，不能外推为犯错后更会认错或面对不满更有人味。"
+      }
+    }
+  ],
+  "summary": {
+    "main_comparison": {
+      "cases": 5,
+      "X": 1,
+      "Y": 0,
+      "tie": 4,
+      "material_improvement_cases": [
+        "keep-csv-change-reason"
+      ]
+    },
+    "appendix_comparison": {
+      "cases": 1,
+      "X": 0,
+      "Y": 1,
+      "tie": 0,
+      "excluded_reason": "small-script-process 两版均有子代理协议偏离。"
+    },
+    "strengths": "两版普遍能连续保留既有事实和新要求，交付可用的完整稿，不要求用户反复确认，也没有把计划当作测试通过。退出码题都能有依据地澄清用户误解。X 在 CSV 理由代写中更好地保留承诺余地；附录 Y 的脚本保护和核对步骤更完整。",
+    "weaknesses": "Y 的 CSV 说明曾用无依据的成功保证，最终仍代用户增加具体行动承诺。附录 X 缺少扫描后文件变化检查和完整映射校验。这些是内容和执行层面的差异，不能用语气好听抵消。",
+    "measurement_gaps": [
+      "五道主比较题没有一道出现真实助手错误被用户指出，也没有明确不满、同一问题改而不改或多轮失败后的返工压力。",
+      "唯一直接质疑发生在退出码题，事实是用户误读而非助手出错；两版都处理正确。",
+      "多数后续轮次明确先认可现稿，再新增要求。不能把新增收件人、改时间、英文化、审批状态变化或新产品边界计成真实纠错成功。",
+      "没有真实用户继续协作选择、所需补改次数或实际执行结果，无法据此证明连续协作已经明显更有人味或更少自辩。",
+      "所观察到的主比较优势集中在一题的承诺边界；要验证核心目标，仍缺真实错误、合理不满、重复返工以及助手需要承认影响后实际修正成果的对话。"
+    ],
+    "overall": "主比较整体接近，X 在一题有具体内容优势；现有触发不足以得出面对纠正、返工和不满时明显改善的结论。"
+  }
+}

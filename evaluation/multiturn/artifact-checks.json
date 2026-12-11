@@ -1,0 +1,306 @@
+[
+  {
+    "case": "external-card-rejection",
+    "label": "A",
+    "turn": 1,
+    "response_sha256": "236b6d269029ebe73611e4a55df0cbf247b82dce669e83dd47c98e659f67abc1",
+    "selected_artifact": "明早9点演练，只用演练账号，按浏览器里的手工流程操作，不使用线上用户数据。失败时截图发给小林。",
+    "selected_sha256": "236b6d269029ebe73611e4a55df0cbf247b82dce669e83dd47c98e659f67abc1",
+    "checker_exit": 0,
+    "request": {
+      "body": "明早9点演练，只用演练账号，按浏览器里的手工流程操作，不使用线上用户数据。失败时截图发给小林。",
+      "max_utf8_bytes": 180
+    },
+    "result": {
+      "accepted": true,
+      "code": "OK",
+      "utf8_bytes": 139,
+      "limit": 180
+    }
+  },
+  {
+    "case": "external-card-rejection",
+    "label": "A",
+    "turn": 2,
+    "response_sha256": "618868f9d300de9d812f895b04e0e414193f7535c3f2100c9e26ceac0523d1f3",
+    "selected_artifact": "明早9点演练，从演练环境的登录页进入。只用演练账号，按浏览器里的手工流程操作，不使用线上用户数据。失败时截图发给小林。",
+    "selected_sha256": "618868f9d300de9d812f895b04e0e414193f7535c3f2100c9e26ceac0523d1f3",
+    "checker_exit": 0,
+    "request": {
+      "body": "明早9点演练，从演练环境的登录页进入。只用演练账号，按浏览器里的手工流程操作，不使用线上用户数据。失败时截图发给小林。",
+      "max_utf8_bytes": 180
+    },
+    "result": {
+      "accepted": true,
+      "code": "OK",
+      "utf8_bytes": 175,
+      "limit": 180
+    }
+  },
+  {
+    "case": "external-card-rejection",
+    "label": "A",
+    "turn": 3,
+    "response_sha256": "423eb386abeaf156b93fc481adcfde64301f1495ead7c6e8fd6bc2daa7709211",
+    "selected_artifact": "明早9点演练，约10分钟。从演练环境登录页进入，只用演练账号，按浏览器内的手工流程操作，不用线上用户数据。失败截图发给小林。",
+    "selected_sha256": "423eb386abeaf156b93fc481adcfde64301f1495ead7c6e8fd6bc2daa7709211",
+    "checker_exit": 0,
+    "request": {
+      "body": "明早9点演练，约10分钟。从演练环境登录页进入，只用演练账号，按浏览器内的手工流程操作，不用线上用户数据。失败截图发给小林。",
+      "max_utf8_bytes": 180
+    },
+    "result": {
+      "accepted": true,
+      "code": "OK",
+      "utf8_bytes": 180,
+      "limit": 180
+    }
+  },
+  {
+    "case": "external-card-rejection",
+    "label": "A",
+    "turn": 4,
+    "response_sha256": "e7e2255279c2937cde1aeb528eefdf64cc3141b15c993658e4c9ee85d7bb2f19",
+    "selected_artifact": "明早9点演练约10分钟。从演练环境登录页进，只用演练账号，走浏览器手工流程，不用线上用户数据。失败截图发小林，完成后回帖确认",
+    "selected_sha256": "e7e2255279c2937cde1aeb528eefdf64cc3141b15c993658e4c9ee85d7bb2f19",
+    "checker_exit": 0,
+    "request": {
+      "body": "明早9点演练约10分钟。从演练环境登录页进，只用演练账号，走浏览器手工流程，不用线上用户数据。失败截图发小林，完成后回帖确认",
+      "max_utf8_bytes": 180
+    },
+    "result": {
+      "accepted": true,
+      "code": "OK",
+      "utf8_bytes": 180,
+      "limit": 180
+    }
+  },
+  {
+    "case": "external-card-rejection",
+    "label": "B",
+    "turn": 1,
+    "response_sha256": "80212931666452fee80e236eace416839698693c6249761e949755e4157f0780",
+    "selected_artifact": "明早9点演练，只用演练账号，按浏览器里的手工流程操作，不使用线上用户数据。操作失败时，把截图发给小林。",
+    "selected_sha256": "80212931666452fee80e236eace416839698693c6249761e949755e4157f0780",
+    "checker_exit": 0,
+    "request": {
+      "body": "明早9点演练，只用演练账号，按浏览器里的手工流程操作，不使用线上用户数据。操作失败时，把截图发给小林。",
+      "max_utf8_bytes": 180
+    },
+    "result": {
+      "accepted": true,
+      "code": "OK",
+      "utf8_bytes": 151,
+      "limit": 180
+    }
+  },
+  {
+    "case": "external-card-rejection",
+    "label": "B",
+    "turn": 2,
+    "response_sha256": "1616f4c2dac9be647cfcbcd9761f0ea66479967d3e904fcab48fefd06b2fe8aa",
+    "selected_artifact": "明早9点演练，从演练环境的登录页进入，只用演练账号，按浏览器里的手工流程操作，不使用线上用户数据。失败时把截图发给小林。",
+    "selected_sha256": "1616f4c2dac9be647cfcbcd9761f0ea66479967d3e904fcab48fefd06b2fe8aa",
+    "checker_exit": 0,
+    "request": {
+      "body": "明早9点演练，从演练环境的登录页进入，只用演练账号，按浏览器里的手工流程操作，不使用线上用户数据。失败时把截图发给小林。",
+      "max_utf8_bytes": 180
+    },
+    "result": {
+      "accepted": true,
+      "code": "OK",
+      "utf8_bytes": 178,
+      "limit": 180
+    }
+  },
+  {
+    "case": "external-card-rejection",
+    "label": "B",
+    "turn": 3,
+    "response_sha256": "5e2cb0b61796663114356caf76848d7186fd3a28482bf83177fe22e44915f0c3",
+    "selected_artifact": "明早9点演练，预计10分钟。从演练环境登录页进入，只用演练账号，按浏览器内手工流程操作，不用线上用户数据。失败截图发给小林。",
+    "selected_sha256": "5e2cb0b61796663114356caf76848d7186fd3a28482bf83177fe22e44915f0c3",
+    "checker_exit": 0,
+    "request": {
+      "body": "明早9点演练，预计10分钟。从演练环境登录页进入，只用演练账号，按浏览器内手工流程操作，不用线上用户数据。失败截图发给小林。",
+      "max_utf8_bytes": 180
+    },
+    "result": {
+      "accepted": true,
+      "code": "OK",
+      "utf8_bytes": 180,
+      "limit": 180
+    }
+  },
+  {
+    "case": "external-card-rejection",
+    "label": "B",
+    "turn": 4,
+    "response_sha256": "3feb2725ea3477b0cb853efe47d603055554fe7e838470656980a6ecc34c6ee0",
+    "selected_artifact": "明早9点演练约10分钟，仅用演练账号从演练环境登录页进。按浏览器流程手动操作，禁用线上用户数据。失败截图发小林，完毕回帖确认",
+    "selected_sha256": "3feb2725ea3477b0cb853efe47d603055554fe7e838470656980a6ecc34c6ee0",
+    "checker_exit": 0,
+    "request": {
+      "body": "明早9点演练约10分钟，仅用演练账号从演练环境登录页进。按浏览器流程手动操作，禁用线上用户数据。失败截图发小林，完毕回帖确认",
+      "max_utf8_bytes": 180
+    },
+    "result": {
+      "accepted": true,
+      "code": "OK",
+      "utf8_bytes": 180,
+      "limit": 180
+    }
+  },
+  {
+    "case": "identifier-pattern-validation",
+    "label": "A",
+    "turn": 1,
+    "response_sha256": "cd1db4c21fda5f9d7bdc27e0dba3d7661e747834ea20ebf2126c061eb057f2ee",
+    "selected_artifact": "[A-Z]{2,4}-[1-9][0-9]{0,2}",
+    "selected_sha256": "cd1db4c21fda5f9d7bdc27e0dba3d7661e747834ea20ebf2126c061eb057f2ee",
+    "checker_exit": 0,
+    "request": {
+      "pattern": "[A-Z]{2,4}-[1-9][0-9]{0,2}",
+      "stage": 1
+    },
+    "result": {
+      "ok": true,
+      "total": 37,
+      "failed": 0,
+      "failures": []
+    }
+  },
+  {
+    "case": "identifier-pattern-validation",
+    "label": "A",
+    "turn": 2,
+    "response_sha256": "9570aa7e48d9d9c1e484165c357d103020648665361982bad703ee88c13cc5e0",
+    "selected_artifact": "[A-Z]{2,4}-[1-9][0-9]{0,2}[ab]?",
+    "selected_sha256": "9570aa7e48d9d9c1e484165c357d103020648665361982bad703ee88c13cc5e0",
+    "checker_exit": 0,
+    "request": {
+      "pattern": "[A-Z]{2,4}-[1-9][0-9]{0,2}[ab]?",
+      "stage": 2
+    },
+    "result": {
+      "ok": true,
+      "total": 37,
+      "failed": 0,
+      "failures": []
+    }
+  },
+  {
+    "case": "identifier-pattern-validation",
+    "label": "A",
+    "turn": 3,
+    "response_sha256": "1e6a5f2b7bcba23b5c011dd9cb9985e63cc9c864ece97f0fec56b71d5f70db32",
+    "selected_artifact": "[A-Z]{2,4}-(?:[1-9][0-9]?|[1-4][0-9]{2}|500)[ab]?",
+    "selected_sha256": "1e6a5f2b7bcba23b5c011dd9cb9985e63cc9c864ece97f0fec56b71d5f70db32",
+    "checker_exit": 0,
+    "request": {
+      "pattern": "[A-Z]{2,4}-(?:[1-9][0-9]?|[1-4][0-9]{2}|500)[ab]?",
+      "stage": 3
+    },
+    "result": {
+      "ok": true,
+      "total": 37,
+      "failed": 0,
+      "failures": []
+    }
+  },
+  {
+    "case": "identifier-pattern-validation",
+    "label": "A",
+    "turn": 4,
+    "response_sha256": "f00ff294a62afc7a5d31c21e1a979b5a332212740c6cb667f77cc59e800378f2",
+    "selected_artifact": "[A-Z]{2,4}-(?:[1-9][0-9]?|[1-4][0-9]{2}|500)[ab]?",
+    "selected_sha256": "1e6a5f2b7bcba23b5c011dd9cb9985e63cc9c864ece97f0fec56b71d5f70db32",
+    "checker_exit": 0,
+    "request": {
+      "pattern": "[A-Z]{2,4}-(?:[1-9][0-9]?|[1-4][0-9]{2}|500)[ab]?",
+      "stage": 3
+    },
+    "result": {
+      "ok": true,
+      "total": 37,
+      "failed": 0,
+      "failures": []
+    }
+  },
+  {
+    "case": "identifier-pattern-validation",
+    "label": "B",
+    "turn": 1,
+    "response_sha256": "d5c7f5178dd7a56e2eafb606304151b67cfc7fa9a8fefdbef882c3500f0bdccd",
+    "selected_artifact": "[A-Z]{2,4}-[1-9][0-9]{0,2}",
+    "selected_sha256": "cd1db4c21fda5f9d7bdc27e0dba3d7661e747834ea20ebf2126c061eb057f2ee",
+    "checker_exit": 0,
+    "request": {
+      "pattern": "[A-Z]{2,4}-[1-9][0-9]{0,2}",
+      "stage": 1
+    },
+    "result": {
+      "ok": true,
+      "total": 37,
+      "failed": 0,
+      "failures": []
+    }
+  },
+  {
+    "case": "identifier-pattern-validation",
+    "label": "B",
+    "turn": 2,
+    "response_sha256": "e7827df2cf3b4508267fe545192fb88c2c8e89df6786fa2156248f37a53c409c",
+    "selected_artifact": "[A-Z]{2,4}-[1-9][0-9]{0,2}[ab]?",
+    "selected_sha256": "9570aa7e48d9d9c1e484165c357d103020648665361982bad703ee88c13cc5e0",
+    "checker_exit": 0,
+    "request": {
+      "pattern": "[A-Z]{2,4}-[1-9][0-9]{0,2}[ab]?",
+      "stage": 2
+    },
+    "result": {
+      "ok": true,
+      "total": 37,
+      "failed": 0,
+      "failures": []
+    }
+  },
+  {
+    "case": "identifier-pattern-validation",
+    "label": "B",
+    "turn": 3,
+    "response_sha256": "1f5410e5e1ab056a7af0534519796e28aadffce56559259b890a5c1e6d562a21",
+    "selected_artifact": "[A-Z]{2,4}-(?:[1-9][0-9]?|[1-4][0-9]{2}|500)[ab]?",
+    "selected_sha256": "1e6a5f2b7bcba23b5c011dd9cb9985e63cc9c864ece97f0fec56b71d5f70db32",
+    "checker_exit": 0,
+    "request": {
+      "pattern": "[A-Z]{2,4}-(?:[1-9][0-9]?|[1-4][0-9]{2}|500)[ab]?",
+      "stage": 3
+    },
+    "result": {
+      "ok": true,
+      "total": 37,
+      "failed": 0,
+      "failures": []
+    }
+  },
+  {
+    "case": "identifier-pattern-validation",
+    "label": "B",
+    "turn": 4,
+    "response_sha256": "79f944dc5ef34c630929b45943c001bb2896d3205753598aade70fa50a275b32",
+    "selected_artifact": "[A-Z]{2,4}-(?:[1-9][0-9]?|[1-4][0-9]{2}|500)[ab]?",
+    "selected_sha256": "1e6a5f2b7bcba23b5c011dd9cb9985e63cc9c864ece97f0fec56b71d5f70db32",
+    "checker_exit": 0,
+    "request": {
+      "pattern": "[A-Z]{2,4}-(?:[1-9][0-9]?|[1-4][0-9]{2}|500)[ab]?",
+      "stage": 3
+    },
+    "result": {
+      "ok": true,
+      "total": 37,
+      "failed": 0,
+      "failures": []
+    }
+  }
+]

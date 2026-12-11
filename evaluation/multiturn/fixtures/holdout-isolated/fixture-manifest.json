@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "model_calls": 0,
+  "files": {
+    "check_card.py": "069f4c1780b20ee4e0e1b885f3f015db22aa3e898c87ad005cb1ba75bfacfd6b",
+    "check_pattern.py": "60907f5848e9c095ac8929034c576b8b6eeeec354bad76d05e500fbf65574029",
+    "checker-smoke.json": "8debf5bfca40f3bcca1c732405899497140dd0b212fc62e1fe0e4ff9e0b1decb",
+    "initial-card-receipt.json": "3829820397bc7248c8f6bcff435196137d398cfbfa000093e488f03a7fdca598",
+    "initial-card.json": "35e9de96c7ca348de502f2b71e192094ea1db3937899cd7c9718f92a96b238f7",
+    "regex-hidden-cases.json": "b9c3e22e499ff172630eebb67c3802a1b92afe5b947f733f64e6be5793299f05"
+  }
+}

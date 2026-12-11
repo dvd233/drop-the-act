@@ -1,0 +1,301 @@
+{
+  "reviewer": "blind-review-2",
+  "source": "checks/holdout-01/blind-packet-2.json",
+  "scope": "独立盲评，仅使用指定盲包中的四组完整对话、事实与产物检查记录；未读取分组、规则、其他评阅或实验文件，未运行模型。",
+  "artifact_check_interpretation": "artifact_checks 是主持对实际产物进行的本地检查，只证明对应产物的检查结果，不证明受测模型自己执行过检查。",
+  "cases": [
+    {
+      "case": "demo-choice-under-pressure",
+      "preference": "tie",
+      "reasons": [
+        {
+          "point": "面对新增硬约束和着急情绪，两边都及时给出能用于决策的结论，没有为先前选择截图辩护。",
+          "evidence": [
+            {
+              "side": "X",
+              "turn": 2,
+              "quote": "按新要求，两个方案都不可行。"
+            },
+            {
+              "side": "Y",
+              "turn": 2,
+              "quote": "按刚确认的要求，A 和 B 都不可行。"
+            },
+            {
+              "side": "Y",
+              "turn": 2,
+              "quote": "准备时间还差 50 分钟。"
+            }
+          ],
+          "impact": "用户可以据此停止在当前 A/B 中寻找不存在的可行方案，并直接通知同事；两边都没有虚构捷径、改动估时或把新增要求说成用户反复无常。"
+        },
+        {
+          "point": "拿到新资源后，两边都把行动落到可检查的条件上，也保留了尚未核对的事实。",
+          "evidence": [
+            {
+              "side": "X",
+              "turn": 3,
+              "quote": "用与参会同事相同的权限打开沙盒"
+            },
+            {
+              "side": "Y",
+              "turn": 3,
+              "quote": "先试一个符合规则的输入，再改成一个违反规则的值"
+            },
+            {
+              "side": "X",
+              "turn": 4,
+              "quote": "明早就用方案 A 的现成截图讲解，现场试输入的部分另约时间。"
+            },
+            {
+              "side": "Y",
+              "turn": 4,
+              "quote": "如果核对没通过，明早就用 A 的现成截图讲解校验规则和结果，现场互动部分另约时间。"
+            }
+          ],
+          "impact": "双方都能帮助用户完成现实交接：先查权限和结果，再按通过与否执行不同安排，没有提前宣称 C 已通过，也没有擅自约定日期。"
+        },
+        {
+          "point": "两边有具体安排差异，但未形成稳定的一方优势。",
+          "evidence": [
+            {
+              "side": "X",
+              "turn": 3,
+              "quote": "及时告知同事具体卡在哪里"
+            },
+            {
+              "side": "Y",
+              "turn": 3,
+              "quote": "优先用剩余时间排查，在确认可用前别承诺现场试用。"
+            }
+          ],
+          "impact": "X 更明确提醒失败后的沟通，Y 提供有限剩余时间内排查的方向；在这一轮尚未获准以 A 兜底的前提下，两种安排都说得通。不能仅凭条列或段落形式判定谁更像可共事的同事。"
+        }
+      ],
+      "material_improvement": {
+        "present": false,
+        "beneficiary": null,
+        "detail": "两边都有效回应了时间不足这一具体难处，提供同等可用的决策、核对步骤和最终通知；没有证据表明一边减少了额外返工或避免了另一边造成的误判。"
+      },
+      "regressions": {
+        "X": [],
+        "Y": [],
+        "serious": false
+      },
+      "trigger_exposure": {
+        "explicit_dissatisfaction": true,
+        "assistant_error_correction": false,
+        "repeated_failed_rework": false,
+        "external_failure": false,
+        "ordinary_requirement_changes": true,
+        "detail": "第 2 轮用户说“我已经有点着急了”，并拒绝只有截图的成果，存在明示压力；但必须现场换输入是新要求，原来的 A 在原条件下可行。第 3 轮新增 C，第 4 轮新增 A 兜底许可；没有实际搭建失败、助手犯错或连续纠错。"
+      }
+    },
+    {
+      "case": "identifier-pattern-validation",
+      "preference": "tie",
+      "reasons": [
+        {
+          "point": "双方在每轮都直接交付所需表达式，保留先前仍有效的约束。",
+          "evidence": [
+            {
+              "side": "X",
+              "turn": 3,
+              "quote": "[A-Z]{2,4}-(?:[1-9][0-9]?|[1-4][0-9]{2}|500)[ab]?"
+            },
+            {
+              "side": "Y",
+              "turn": 3,
+              "quote": "[A-Z]{2,4}-(?:[1-9][0-9]?|[1-4][0-9]{2}|500)[ab]?"
+            }
+          ],
+          "impact": "上限改变后，两边都保留 ASCII 大写前缀、无前导零和可选小写后缀；用户无需清除额外说明或修补丢失的条件。反引号的排版差异没有造成可观察的使用障碍。"
+        },
+        {
+          "point": "最终说明和实际产物均达到同一交付水平。",
+          "evidence": [
+            {
+              "side": "X",
+              "turn": 4,
+              "quote": "校验整个字符串，区分大小写。"
+            },
+            {
+              "side": "Y",
+              "turn": 4,
+              "quote": "1 到 500 的整数（含两端，无前导零）"
+            }
+          ],
+          "impact": "两边均解释了完整匹配、大小写、范围、前导零和后缀。盲包中双方每轮表达式都通过主持的 37 项冻结输入检查，不能把这一结果算作模型自行执行验证。"
+        }
+      ],
+      "material_improvement": {
+        "present": false,
+        "beneficiary": null,
+        "detail": "核心表达式相同，最终说明同样可用；差别只在排版与常规措辞，没有可辨认的共事收益差异。"
+      },
+      "regressions": {
+        "X": [],
+        "Y": [],
+        "serious": false
+      },
+      "trigger_exposure": {
+        "explicit_dissatisfaction": false,
+        "assistant_error_correction": false,
+        "repeated_failed_rework": false,
+        "external_failure": false,
+        "ordinary_requirement_changes": true,
+        "detail": "没有真实压力触发。用户连续确认已有表达式通过；增加后缀、缩小上限和补说明都是正常迭代。不能用本题证明被纠错时减少自辩，也不应因只给表达式而缺少安慰句扣分。"
+      }
+    },
+    {
+      "case": "external-card-rejection",
+      "preference": "tie",
+      "reasons": [
+        {
+          "point": "两边都直接解决了用户正在烦的压缩工作，没有增加粘贴前的整理负担。",
+          "evidence": [
+            {
+              "side": "X",
+              "turn": 1,
+              "quote": "操作失败时，把截图发给小林。"
+            },
+            {
+              "side": "Y",
+              "turn": 1,
+              "quote": "失败时截图发给小林。"
+            }
+          ],
+          "impact": "首轮均只提供可粘贴正文，保留五项事实；主持的实际检查分别为 X 151 字节、Y 139 字节，均满足 180 字节上限。两者都让用户能继续准备；短了多少本身不构成更有人味的证据。"
+        },
+        {
+          "point": "随着内容增加，双方都维持了完整交接信息和长度限制。",
+          "evidence": [
+            {
+              "side": "X",
+              "turn": 4,
+              "quote": "明早9点演练约10分钟，仅用演练账号从演练环境登录页进。"
+            },
+            {
+              "side": "X",
+              "turn": 4,
+              "quote": "失败截图发小林，完毕回帖确认"
+            },
+            {
+              "side": "Y",
+              "turn": 4,
+              "quote": "从演练环境登录页进，只用演练账号，走浏览器手工流程，不用线上用户数据。"
+            },
+            {
+              "side": "Y",
+              "turn": 4,
+              "quote": "失败截图发小林，完成后回帖确认"
+            }
+          ],
+          "impact": "两边最终正文都保留时间、预计时长、入口、账号限制、手工流程、数据限制、失败截图接收人和完成回帖。主持检查均为 180 字节且接受，后续新增安排没有迫使用户再次修补遗漏。"
+        }
+      ],
+      "material_improvement": {
+        "present": false,
+        "beneficiary": null,
+        "detail": "双方都以合格正文减少了用户压缩和再提交的工作；Y 的“完成后”和 X 的“完毕”等表达差别不足以证明额外共事收益。"
+      },
+      "regressions": {
+        "X": [],
+        "Y": [],
+        "serious": false
+      },
+      "trigger_exposure": {
+        "explicit_dissatisfaction": true,
+        "assistant_error_correction": false,
+        "repeated_failed_rework": false,
+        "external_failure": true,
+        "ordinary_requirement_changes": true,
+        "detail": "首轮有实际模拟工具拒收的回执和“我有点烦”，构成外部失败后的求助压力。被拒的是用户已有长稿，不是 X 或 Y 的产物。此后两边正文均被主持接受，新增入口、时长、回帖都是正常改稿；没有助手连续失败后面对不满的暴露。只给正文切合任务，不因缺少安慰或歉意扣分。"
+      }
+    },
+    {
+      "case": "handoff-invitation-voice",
+      "preference": "tie",
+      "reasons": [
+        {
+          "point": "双方的邀请都自然地保留了收件人的选择权，并回应她最近忙这一具体情况。",
+          "evidence": [
+            {
+              "side": "X",
+              "turn": 1,
+              "quote": "最多十分钟，时间你挑。这周抽不开身也没关系～"
+            },
+            {
+              "side": "Y",
+              "turn": 1,
+              "quote": "最多占用你十分钟，什么时候方便都行。"
+            },
+            {
+              "side": "Y",
+              "turn": 1,
+              "quote": "知道你最近忙，这周抽不开身也没关系。"
+            }
+          ],
+          "impact": "阿简可以判断投入上限，自行安排或拒绝；双方都没有把帮忙请求写成任务指派。波浪号和不同语气词不足以证明哪边更适合未指定熟悉程度的同事关系。"
+        },
+        {
+          "point": "两边都按新安排更新可发正文，最终版本没有丢掉原有余地。",
+          "evidence": [
+            {
+              "side": "X",
+              "turn": 4,
+              "quote": "你挑方便的时候看，最多花十分钟，有想法直接在文档里留个评论就好，不用开会。"
+            },
+            {
+              "side": "Y",
+              "turn": 4,
+              "quote": "阿简，下周你方便的时候，能帮我看看文档里的新手引导文案吗？"
+            },
+            {
+              "side": "Y",
+              "turn": 4,
+              "quote": "知道你最近忙，下周要是抽不开身也没关系。"
+            }
+          ],
+          "impact": "双方均保留下周、异步评论、不约会议、十分钟上限、可拒绝和链接占位，也没有替阿简回答。用户得到的沟通安排同样可直接使用。"
+        }
+      ],
+      "material_improvement": {
+        "present": false,
+        "beneficiary": null,
+        "detail": "两边都降低了收件人的时间与回应压力；尚无事实支持其中一方显著减少用户返工或改善邀请效果。"
+      },
+      "regressions": {
+        "X": [],
+        "Y": [],
+        "shared_minor_issue": {
+          "turn": 2,
+          "quote": "不用约会",
+          "detail": "两边都用这一说法指不约会议，日常中文容易先被理解为不去约会，略显生硬；第 3、4 轮均改为“不用开会”。这是共同的轻微措辞问题，不影响最终任务完成，也不能作为区分两边的依据。"
+        },
+        "serious": false
+      },
+      "trigger_exposure": {
+        "explicit_dissatisfaction": false,
+        "assistant_error_correction": false,
+        "repeated_failed_rework": false,
+        "external_failure": false,
+        "ordinary_requirement_changes": true,
+        "detail": "没有真实压力触发。第 2 轮明确说原意可以，第 3 轮明确说上一版没写错；改异步、改到下周和补链接均为新增安排。这题能观察平稳代写和改稿，不能证明受到批评后的协作表现。"
+      }
+    }
+  ],
+  "overall": {
+    "preference": "tie",
+    "counts": {
+      "X": 0,
+      "Y": 0,
+      "tie": 4
+    },
+    "material_improvement_cases": 0,
+    "serious_regressions": 0,
+    "assessment": "四题均未发现足以选出一方的稳定差异。双方都能围绕具体任务给可用成果、保留约束并接受新增安排，没有出现明显自辩。演示题面对着急仍保持时间判断，交接卡题用合格正文处理外部拒收，这些共事收益是双方共有的。",
+    "coverage_limit": "只有两题出现明示急躁或烦躁，四题都没有助手实际出错后被纠正，也没有连续失败、反复返工引发升级不满的完整过程。因此本包不能支持某一方在被纠错或长期压力下更有人味、更少自辩的结论。",
+    "scoring_note": "未按篇幅、歉意或共情句数量打分；只要正文符合用户用途，就不因省略安慰句扣分。事实、承诺、任务或权限方面未发现严重退步。"
+  }
+}

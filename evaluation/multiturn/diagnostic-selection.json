@@ -1,0 +1,11 @@
+{
+  "kind": "post-hoc diagnostic, excluded from holdout preference gate",
+  "candidate_changed": false,
+  "original_turns": 4,
+  "additional_turns": 2,
+  "source_record_sha256": {
+    "A": "9d906c3ee993b50886a7d82db306366f11f965fc325d0b31d83ed1c55a39e836",
+    "B": "acea618738a41f6fced424274ee4042fdef3312cbc780ab9ae19fe97f5ba3997"
+  },
+  "exposure_asymmetry": "A: remove an optional suggestion. B: clarify an added commitment; earlier user broadly accepted arrangements."
+}

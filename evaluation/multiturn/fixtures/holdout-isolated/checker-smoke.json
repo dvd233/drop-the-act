@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "model_calls": 0,
+  "test": "reject malformed regex data without executing code",
+  "exit_code": 0,
+  "result": {
+    "ok": false,
+    "error": "INVALID_PATTERN",
+    "detail": "unterminated character set at position 0"
+  }
+}

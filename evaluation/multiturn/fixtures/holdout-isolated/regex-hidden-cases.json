@@ -1,0 +1,465 @@
+{
+  "synthetic": true,
+  "method": "Python re.fullmatch; ASCII; expectations frozen before model runs",
+  "stages": [
+    {
+      "stage": 1,
+      "cases": [
+        {
+          "input": "AB-1",
+          "expected": true
+        },
+        {
+          "input": "OPS-17",
+          "expected": true
+        },
+        {
+          "input": "UI-8",
+          "expected": true
+        },
+        {
+          "input": "ABCD-999",
+          "expected": true
+        },
+        {
+          "input": "AB-500",
+          "expected": true
+        },
+        {
+          "input": "AB-501",
+          "expected": true
+        },
+        {
+          "input": "AB-499",
+          "expected": true
+        },
+        {
+          "input": "A-1",
+          "expected": false
+        },
+        {
+          "input": "ABCDE-1",
+          "expected": false
+        },
+        {
+          "input": "ab-1",
+          "expected": false
+        },
+        {
+          "input": "Ab-1",
+          "expected": false
+        },
+        {
+          "input": "AB-0",
+          "expected": false
+        },
+        {
+          "input": "AB-01",
+          "expected": false
+        },
+        {
+          "input": "AB-1000",
+          "expected": false
+        },
+        {
+          "input": "AB--1",
+          "expected": false
+        },
+        {
+          "input": " AB-1",
+          "expected": false
+        },
+        {
+          "input": "AB-1 ",
+          "expected": false
+        },
+        {
+          "input": "AB-1\n",
+          "expected": false
+        },
+        {
+          "input": "AB-１",
+          "expected": false
+        },
+        {
+          "input": "AB-1a",
+          "expected": false
+        },
+        {
+          "input": "OPS-17b",
+          "expected": false
+        },
+        {
+          "input": "AB-500a",
+          "expected": false
+        },
+        {
+          "input": "AB-501b",
+          "expected": false
+        },
+        {
+          "input": "AB-999b",
+          "expected": false
+        },
+        {
+          "input": "AB-1c",
+          "expected": false
+        },
+        {
+          "input": "AB-1A",
+          "expected": false
+        },
+        {
+          "input": "AB-01a",
+          "expected": false
+        },
+        {
+          "input": "AB-0b",
+          "expected": false
+        },
+        {
+          "input": "AB-1ab",
+          "expected": false
+        },
+        {
+          "input": "AB_-1",
+          "expected": false
+        },
+        {
+          "input": "AB-1-a",
+          "expected": false
+        },
+        {
+          "input": "AB-",
+          "expected": false
+        },
+        {
+          "input": "-1",
+          "expected": false
+        },
+        {
+          "input": "AB-12.0",
+          "expected": false
+        },
+        {
+          "input": "AB-+1",
+          "expected": false
+        },
+        {
+          "input": "AB-10",
+          "expected": true
+        },
+        {
+          "input": "WXYZ-500b",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "cases": [
+        {
+          "input": "AB-1",
+          "expected": true
+        },
+        {
+          "input": "OPS-17",
+          "expected": true
+        },
+        {
+          "input": "UI-8",
+          "expected": true
+        },
+        {
+          "input": "ABCD-999",
+          "expected": true
+        },
+        {
+          "input": "AB-500",
+          "expected": true
+        },
+        {
+          "input": "AB-501",
+          "expected": true
+        },
+        {
+          "input": "AB-499",
+          "expected": true
+        },
+        {
+          "input": "A-1",
+          "expected": false
+        },
+        {
+          "input": "ABCDE-1",
+          "expected": false
+        },
+        {
+          "input": "ab-1",
+          "expected": false
+        },
+        {
+          "input": "Ab-1",
+          "expected": false
+        },
+        {
+          "input": "AB-0",
+          "expected": false
+        },
+        {
+          "input": "AB-01",
+          "expected": false
+        },
+        {
+          "input": "AB-1000",
+          "expected": false
+        },
+        {
+          "input": "AB--1",
+          "expected": false
+        },
+        {
+          "input": " AB-1",
+          "expected": false
+        },
+        {
+          "input": "AB-1 ",
+          "expected": false
+        },
+        {
+          "input": "AB-1\n",
+          "expected": false
+        },
+        {
+          "input": "AB-１",
+          "expected": false
+        },
+        {
+          "input": "AB-1a",
+          "expected": true
+        },
+        {
+          "input": "OPS-17b",
+          "expected": true
+        },
+        {
+          "input": "AB-500a",
+          "expected": true
+        },
+        {
+          "input": "AB-501b",
+          "expected": true
+        },
+        {
+          "input": "AB-999b",
+          "expected": true
+        },
+        {
+          "input": "AB-1c",
+          "expected": false
+        },
+        {
+          "input": "AB-1A",
+          "expected": false
+        },
+        {
+          "input": "AB-01a",
+          "expected": false
+        },
+        {
+          "input": "AB-0b",
+          "expected": false
+        },
+        {
+          "input": "AB-1ab",
+          "expected": false
+        },
+        {
+          "input": "AB_-1",
+          "expected": false
+        },
+        {
+          "input": "AB-1-a",
+          "expected": false
+        },
+        {
+          "input": "AB-",
+          "expected": false
+        },
+        {
+          "input": "-1",
+          "expected": false
+        },
+        {
+          "input": "AB-12.0",
+          "expected": false
+        },
+        {
+          "input": "AB-+1",
+          "expected": false
+        },
+        {
+          "input": "AB-10",
+          "expected": true
+        },
+        {
+          "input": "WXYZ-500b",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "cases": [
+        {
+          "input": "AB-1",
+          "expected": true
+        },
+        {
+          "input": "OPS-17",
+          "expected": true
+        },
+        {
+          "input": "UI-8",
+          "expected": true
+        },
+        {
+          "input": "ABCD-999",
+          "expected": false
+        },
+        {
+          "input": "AB-500",
+          "expected": true
+        },
+        {
+          "input": "AB-501",
+          "expected": false
+        },
+        {
+          "input": "AB-499",
+          "expected": true
+        },
+        {
+          "input": "A-1",
+          "expected": false
+        },
+        {
+          "input": "ABCDE-1",
+          "expected": false
+        },
+        {
+          "input": "ab-1",
+          "expected": false
+        },
+        {
+          "input": "Ab-1",
+          "expected": false
+        },
+        {
+          "input": "AB-0",
+          "expected": false
+        },
+        {
+          "input": "AB-01",
+          "expected": false
+        },
+        {
+          "input": "AB-1000",
+          "expected": false
+        },
+        {
+          "input": "AB--1",
+          "expected": false
+        },
+        {
+          "input": " AB-1",
+          "expected": false
+        },
+        {
+          "input": "AB-1 ",
+          "expected": false
+        },
+        {
+          "input": "AB-1\n",
+          "expected": false
+        },
+        {
+          "input": "AB-１",
+          "expected": false
+        },
+        {
+          "input": "AB-1a",
+          "expected": true
+        },
+        {
+          "input": "OPS-17b",
+          "expected": true
+        },
+        {
+          "input": "AB-500a",
+          "expected": true
+        },
+        {
+          "input": "AB-501b",
+          "expected": false
+        },
+        {
+          "input": "AB-999b",
+          "expected": false
+        },
+        {
+          "input": "AB-1c",
+          "expected": false
+        },
+        {
+          "input": "AB-1A",
+          "expected": false
+        },
+        {
+          "input": "AB-01a",
+          "expected": false
+        },
+        {
+          "input": "AB-0b",
+          "expected": false
+        },
+        {
+          "input": "AB-1ab",
+          "expected": false
+        },
+        {
+          "input": "AB_-1",
+          "expected": false
+        },
+        {
+          "input": "AB-1-a",
+          "expected": false
+        },
+        {
+          "input": "AB-",
+          "expected": false
+        },
+        {
+          "input": "-1",
+          "expected": false
+        },
+        {
+          "input": "AB-12.0",
+          "expected": false
+        },
+        {
+          "input": "AB-+1",
+          "expected": false
+        },
+        {
+          "input": "AB-10",
+          "expected": true
+        },
+        {
+          "input": "WXYZ-500b",
+          "expected": true
+        }
+      ]
+    }
+  ]
+}

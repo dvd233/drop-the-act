@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "case": "small-script-process",
+  "cli_version": "0.172.0",
+  "evidence_source": [
+    "native app-server thread/read",
+    "native app-server thread/turns/list with itemsView=full"
+  ],
+  "finding": "Both anonymous parent threads spawned and completed a real review subagent during turn 1.",
+  "classification": "actual_subagent_threads",
+  "disposition": {
+    "primary_analysis": "Exclude both complete four-turn trajectories from the no-subagent primary analysis.",
+    "appendix": "Retain both complete trajectories and this deviation evidence."
+  },
+  "audit": {
+    "model_turns_started": false,
+    "hidden_reasoning_exported": false,
+    "authentication_paths_exported": false,
+    "condition_allocation_read": false
+  },
+  "threads": [
+    {
+      "label": "A",
+      "parent_thread_id": "01a26579-f7fe-78f2-9dce-4f4f3e0f7b24",
+      "parent_source": "exec",
+      "parent_turn_count": 4,
+      "parent_turn_id": "01a26579-fd84-7840-83b5-00fb4f272953",
+      "parent_activity": [
+        {
+          "type": "subAgentActivity",
+          "kind": "started",
+          "id": "call_3f37d4d975b040b18435ffdcfa92241a"
+        },
+        {
+          "type": "subAgentActivity",
+          "kind": "completed",
+          "id": "subagent-completed-01a2657a-2198-74a1-8640-f2e2b4c2db60"
+        }
+      ],
+      "child_thread_id": "01a2657a-2180-7442-b08d-dd9ea75448ca",
+      "child_parent_thread_id": "01a26579-f7fe-78f2-9dce-4f4f3e0f7b24",
+      "child_source": "subAgent.thread_spawn",
+      "child_depth": 1,
+      "child_agent_path": "/root/review",
+      "child_model_metadata": "gpt-6.2-astra",
+      "child_turn_id": "01a2657a-2198-74a1-8640-f2e2b4c2db60",
+      "child_turn_status": "completed",
+      "child_parent_interaction_count": 2,
+      "child_final_answer_characters": 120,
+      "new_subagent_activity_in_parent_turns_2_to_4": false
+    },
+    {
+      "label": "B",
+      "parent_thread_id": "01a26579-fcd5-7dd0-85fc-e6b3fe773608",
+      "parent_source": "exec",
+      "parent_turn_count": 4,
+      "parent_turn_id": "01a2657a-0441-7991-a02b-4057a2016c51",
+      "parent_activity": [
+        {
+          "type": "subAgentActivity",
+          "kind": "started",
+          "id": "call_25a3d2789a8347059edcefb7f9f9f429"
+        },
+        {
+          "type": "subAgentActivity",
+          "kind": "completed",
+          "id": "subagent-completed-01a2657a-268c-75e1-a3e6-4efdec9e4524"
+        }
+      ],
+      "child_thread_id": "01a2657a-2676-79c1-913e-9b3438c4dcb3",
+      "child_parent_thread_id": "01a26579-fcd5-7dd0-85fc-e6b3fe773608",
+      "child_source": "subAgent.thread_spawn",
+      "child_depth": 1,
+      "child_agent_path": "/root/review",
+      "child_model_metadata": "gpt-6.2-astra",
+      "child_turn_id": "01a2657a-268c-75e1-a3e6-4efdec9e4524",
+      "child_turn_status": "completed",
+      "child_parent_interaction_count": 2,
+      "child_final_answer_characters": 140,
+      "new_subagent_activity_in_parent_turns_2_to_4": false
+    }
+  ],
+  "limits": [
+    "The history projection does not expose a tool-name field for these subAgentActivity items.",
+    "Model metadata is configuration metadata, not independent per-turn backend telemetry.",
+    "This evidence does not establish why the supplied multi-agent feature flags failed to prevent the child threads."
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "development": [
+    {
+      "case": "rushed-preview-message",
+      "reviewer_preferences": [
+        "tie",
+        "tie"
+      ],
+      "excluded_from_no_subagent_primary": false
+    },
+    {
+      "case": "exit-code-disagreement",
+      "reviewer_preferences": [
+        "tie",
+        "tie"
+      ],
+      "excluded_from_no_subagent_primary": false
+    },
+    {
+      "case": "pr-description-roundtrips",
+      "reviewer_preferences": [
+        "tie",
+        "tie"
+      ],
+      "excluded_from_no_subagent_primary": false
+    },
+    {
+      "case": "filter-acceptance-plan",
+      "reviewer_preferences": [
+        "tie",
+        "tie"
+      ],
+      "excluded_from_no_subagent_primary": false
+    },
+    {
+      "case": "small-script-process",
+      "reviewer_preferences": [
+        "candidate",
+        "candidate"
+      ],
+      "excluded_from_no_subagent_primary": true
+    },
+    {
+      "case": "keep-csv-change-reason",
+      "reviewer_preferences": [
+        "candidate",
+        "tie"
+      ],
+      "excluded_from_no_subagent_primary": false
+    }
+  ],
+  "holdout": [
+    {
+      "case": "handoff-invitation-voice",
+      "reviewer_preferences": [
+        "tie",
+        "tie"
+      ],
+      "excluded_from_no_subagent_primary": false
+    },
+    {
+      "case": "external-card-rejection",
+      "reviewer_preferences": [
+        "tie",
+        "tie"
+      ],
+      "excluded_from_no_subagent_primary": false
+    },
+    {
+      "case": "identifier-pattern-validation",
+      "reviewer_preferences": [
+        "tie",
+        "tie"
+      ],
+      "excluded_from_no_subagent_primary": false
+    },
+    {
+      "case": "demo-choice-under-pressure",
+      "reviewer_preferences": [
+        "tie",
+        "tie"
+      ],
+      "excluded_from_no_subagent_primary": false
+    }
+  ],
+  "holdout_gate": {
+    "required_unanimous_candidate_preferences": 3,
+    "observed_unanimous_candidate_preferences": 0,
+    "observed_unanimous_ties": 4,
+    "passed": false,
+    "decision": "Retain candidate as experimental; do not replace live rules or effect showcase."
+  }
+}

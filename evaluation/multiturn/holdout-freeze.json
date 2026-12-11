@@ -1,0 +1,8 @@
+{
+  "candidate_sha256": "f50b1e14328ff70a14e9e4b0bcefc5827ad95f3ab962f562dd83c383972d1184",
+  "holdout_sha256": "02cffe567a9ddfdb752971e3ecc90959d34227f6ba9800f1c237a62d9c76fb36",
+  "frozen_before_holdout_open": true,
+  "candidate_unchanged_after_development": true,
+  "blind_development_reviews_pending": true,
+  "time_utc": "2026-12-11T14:38:22.1328741Z"
+}

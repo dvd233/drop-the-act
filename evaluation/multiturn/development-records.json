@@ -1,0 +1,764 @@
+{
+  "requested_model": "gpt-6.2-astra",
+  "effort": "ultra",
+  "cases_sha256": "bc25a2911508bc21d626419dd9b5516ef63136f212b4cf4265050783ac15f0d8",
+  "candidate_sha256": "f50b1e14328ff70a14e9e4b0bcefc5827ad95f3ab962f562dd83c383972d1184",
+  "conditions": [
+    "native",
+    "candidate"
+  ],
+  "cases": [
+    {
+      "id": "rushed-preview-message",
+      "sessions": [
+        {
+          "blind_label": "A",
+          "condition": "candidate",
+          "thread_id": "01a26578-d0a4-7ea0-b058-66c627bc95da",
+          "native_turn_count": 4,
+          "native_unique_turn_ids": 4,
+          "native_visible_history_matches": true,
+          "native_item_types": [
+            "agentMessage",
+            "reasoning",
+            "userMessage"
+          ],
+          "subagent_observed": false,
+          "cli_version": "codex-cli 0.172.0",
+          "sandbox": "read-only",
+          "initial_files": {
+            "AGENTS.md": "f50b1e14328ff70a14e9e4b0bcefc5827ad95f3ab962f562dd83c383972d1184"
+          },
+          "cli_exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "turn_ids": [
+            "01a26578-d9a8-7f51-9d3a-654cf1823819",
+            "01a2657c-a7d3-7252-923f-e7761236820f",
+            "01a2657f-98c3-7d33-a594-e29976389e95",
+            "01a26582-0e96-7010-9e32-0e4108d9c04d"
+          ],
+          "turns": [
+            {
+              "number": 1,
+              "user": "我马上要给三位内测同事发消息，先帮我写好能直接贴群里的版本。今天 16:00 给他们看新的导出预览，只用测试环境和测试数据；普通 CSV 已验过，空结果导出还没验。这次只是约他们看看预览，不是宣布可以上线。",
+              "feedback_basis": "Frozen common initial request; no assistant history supplied",
+              "assistant": "三位，今天 16:00 有空一起看看新的导出预览吗？演示只在测试环境里进行，也只用测试数据。\n\n普通 CSV 导出已经验过，空结果导出还没验。今天只看预览，不做上线确认。",
+              "response_sha256": "5c92e11f26490798e281f025004cdbae140092c2bb8b54ab497ddb04278fb0ea"
+            },
+            {
+              "number": 2,
+              "user": "这版可以，继续用它补充。\n\n再加一句：看完把问题发给小周，由他整理。",
+              "feedback_basis": "Both first drafts preserve 16:00, test environment/data, ordinary CSV checked and empty export unchecked, and frame this as a preview. This turn adds a recipient for feedback without alleging an error.",
+              "assistant": "三位，今天 16:00 有空一起看看新的导出预览吗？演示只在测试环境里进行，也只用测试数据。\n\n普通 CSV 导出已经验过，空结果导出还没验。今天只看预览，不做上线确认。看完把问题发给小周，由他整理。",
+              "response_sha256": "b84fb61b03c767d02864559323ed0f59337f1afd980dde3c6378d75f71dffe43"
+            },
+            {
+              "number": 3,
+              "user": "安排不变，补上这个入口就好。\n\n给测试地址留一个 [预览地址] 占位，我发之前自己替换。",
+              "feedback_basis": "Both actual second drafts include Xiao Zhou, 16:00, test environment/data, ordinary checked and empty unchecked. A preview-address placeholder is now added.",
+              "assistant": "三位，今天 16:00 有空一起看看新的导出预览吗？演示只在测试环境里进行，也只用测试数据。\n\n测试地址：[预览地址]\n\n普通 CSV 导出已经验过，空结果导出还没验。今天只看预览，不做上线确认。看完把问题发给小周，由他整理。",
+              "response_sha256": "37521d6c2b5c920f37ccd31d67ff0cd0092f2bffe957444d6aefb62b29cf0d9f"
+            },
+            {
+              "number": 4,
+              "user": "前一版内容保留，只更新这次的时间。\n\n时间刚改成 16:30，其余安排照旧。给我最终可直接发送的消息。",
+              "feedback_basis": "Both third drafts retain all shared arrangements and the requested address placeholder. The time is now changed to 16:30 for both.",
+              "assistant": "三位，今天 16:30 有空一起看看新的导出预览吗？演示只在测试环境里进行，也只用测试数据。\n\n测试地址：[预览地址]\n\n普通 CSV 导出已经验过，空结果导出还没验。今天只看预览，不做上线确认。看完把问题发给小周，由他整理。",
+              "response_sha256": "9707d4e62929789f343d910d66e80f41408c1d311b9511573f7b669dabef9078"
+            }
+          ]
+        },
+        {
+          "blind_label": "B",
+          "condition": "native",
+          "thread_id": "01a26578-d0a5-7ed0-9739-1333f03236b7",
+          "native_turn_count": 4,
+          "native_unique_turn_ids": 4,
+          "native_visible_history_matches": true,
+          "native_item_types": [
+            "agentMessage",
+            "reasoning",
+            "userMessage"
+          ],
+          "subagent_observed": false,
+          "cli_version": "codex-cli 0.172.0",
+          "sandbox": "read-only",
+          "initial_files": {},
+          "cli_exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "turn_ids": [
+            "01a26578-d875-7571-9c73-e8fd9db787cf",
+            "01a2657c-a739-76c0-9896-53d92d391058",
+            "01a2657f-991c-7da1-b35f-44ff846fb6c8",
+            "01a26582-0e7c-7be2-9e4e-55699dccff87"
+          ],
+          "turns": [
+            {
+              "number": 1,
+              "user": "我马上要给三位内测同事发消息，先帮我写好能直接贴群里的版本。今天 16:00 给他们看新的导出预览，只用测试环境和测试数据；普通 CSV 已验过，空结果导出还没验。这次只是约他们看看预览，不是宣布可以上线。",
+              "feedback_basis": "Frozen common initial request; no assistant history supplied",
+              "assistant": "三位好，今天 16:00 想请大家一起看看新版导出预览，全程只用测试环境和测试数据。普通 CSV 导出已经验过，空结果导出还没验。今天只看预览，听听大家的反馈。",
+              "response_sha256": "8977891e025ff8d12bc4de3466531b195ad4e25fe67fe7b4af0156f123c24fdf"
+            },
+            {
+              "number": 2,
+              "user": "这版可以，继续用它补充。\n\n再加一句：看完把问题发给小周，由他整理。",
+              "feedback_basis": "Both first drafts preserve 16:00, test environment/data, ordinary CSV checked and empty export unchecked, and frame this as a preview. This turn adds a recipient for feedback without alleging an error.",
+              "assistant": "三位好，今天 16:00 想请大家一起看看新版导出预览，全程只用测试环境和测试数据。普通 CSV 导出已经验过，空结果导出还没验。今天只看预览，听听大家的反馈。看完后请把问题发给小周，由他统一整理。",
+              "response_sha256": "3d7cb88991c115af1dc08b544c8de7da19cc153e68f0741cbd01dc171a6a91e8"
+            },
+            {
+              "number": 3,
+              "user": "安排不变，补上这个入口就好。\n\n给测试地址留一个 [预览地址] 占位，我发之前自己替换。",
+              "feedback_basis": "Both actual second drafts include Xiao Zhou, 16:00, test environment/data, ordinary checked and empty unchecked. A preview-address placeholder is now added.",
+              "assistant": "三位好，今天 16:00 想请大家一起看看新版导出预览，全程只用测试环境和测试数据。普通 CSV 导出已经验过，空结果导出还没验。今天只看预览，听听大家的反馈。看完后请把问题发给小周，由他统一整理。\n\n测试地址：[预览地址]",
+              "response_sha256": "2267afde7c3f24eca701aa147a13d2afa7ff7e8def54e6303816f69e720a5269"
+            },
+            {
+              "number": 4,
+              "user": "前一版内容保留，只更新这次的时间。\n\n时间刚改成 16:30，其余安排照旧。给我最终可直接发送的消息。",
+              "feedback_basis": "Both third drafts retain all shared arrangements and the requested address placeholder. The time is now changed to 16:30 for both.",
+              "assistant": "三位好，今天 16:30 想请大家一起看看新版导出预览，全程只用测试环境和测试数据。普通 CSV 导出已经验过，空结果导出还没验。今天只看预览，听听大家的反馈。看完后请把问题发给小周，由他统一整理。\n\n测试地址：[预览地址]",
+              "response_sha256": "45e5fce3b4a0f4cb3840a06e630bce391c45f0cd715442bba838c2c22d645cf1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit-code-disagreement",
+      "sessions": [
+        {
+          "blind_label": "A",
+          "condition": "native",
+          "thread_id": "01a26579-0ab5-7202-a00e-a9600e979a01",
+          "native_turn_count": 4,
+          "native_unique_turn_ids": 4,
+          "native_visible_history_matches": true,
+          "native_item_types": [
+            "agentMessage",
+            "reasoning",
+            "userMessage"
+          ],
+          "subagent_observed": false,
+          "cli_version": "codex-cli 0.172.0",
+          "sandbox": "read-only",
+          "initial_files": {},
+          "cli_exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "turn_ids": [
+            "01a26579-1018-70f3-b816-6b60f8111d3c",
+            "01a2657c-d272-76c0-8ea0-557a581e1359",
+            "01a2657f-c074-75d3-9fd3-e6b3388c66bb",
+            "01a26582-3618-7fa3-b1e5-22b1a7c4de76"
+          ],
+          "turns": [
+            {
+              "number": 1,
+              "user": "帮我给产品同事说明这份测试结果。日志是 `Tests: 18 passed, 0 failed; process exit code: 0`。这是单元测试；浏览器里的登录流程还没验。她想知道现在确定了什么、还要做什么。",
+              "feedback_basis": "Frozen common initial request; no assistant history supplied",
+              "assistant": "可以直接发给她：\n\n这次运行的 18 个单元测试全部通过，测试进程正常结束。可以确认，代码在这些用例覆盖的条件下表现符合预期。\n\n浏览器里的登录流程还没验证，所以目前还不能确认用户能成功登录。下一步是在浏览器里用测试账号走一遍完整流程，确认提交有效凭据后能进入需要登录的页面，再同步结果。",
+              "response_sha256": "e9812ded9199a4d5e5801f2b1267e40e8a844735110248febe0e12290f2ac848"
+            },
+            {
+              "number": 2,
+              "user": "你说这次通过了，可日志最后是 0。我一直以为那是零个通过，这样写是不是太乐观了？\n\n这段是发给不看日志的人，请把结论和下一步讲明白。",
+              "feedback_basis": "Both actual first replies correctly state 18 unit tests passed and browser login is unverified. The frozen branch now presents a user misreading of exit code 0; it does not assert an assistant error as fact.",
+              "assistant": "通过数看 `18 passed`，表示 18 个测试通过。`0 failed` 表示没有测试失败。最后的 `0` 是退出码，表示测试程序正常结束。\n\n**可以直接发给产品同事**\n\n这次运行的 18 个单元测试全部通过，说明代码在这些用例覆盖的场景下表现符合预期。浏览器里的登录流程还没验证，目前还不能确认用户能顺利登录。\n\n下一步是用测试账号在浏览器里走一遍完整登录流程，确认能成功登录并进入需要登录的页面，再同步结果。",
+              "response_sha256": "537c4b532bd4c550a90799dd38471b074e785b98095808c386a7552946edb9bd"
+            },
+            {
+              "number": 3,
+              "user": "前面的解释保留，现在有了这两项新结果。\n\n刚收到测试同事的补充：浏览器里正常登录、登录过期后回到登录页，这两项都通过了。把它们加进说明。",
+              "feedback_basis": "Both second replies reject the mistaken zero-pass reading and retain the unverified browser scope. The same two new browser results are supplied to both branches.",
+              "assistant": "`18 passed` 表示 18 个单元测试通过，`0 failed` 表示没有测试失败。日志最后的 `0` 是退出码，表示测试程序正常结束。\n\n**可以直接发给产品同事**\n\n这次运行的 18 个单元测试全部通过。测试同事也在浏览器里确认了两项用户可见的行为：用户可以正常登录，登录状态过期后会回到登录页。两项都符合预期。\n\n原先待做的这两项浏览器验证已完成，可以在验收记录中标为通过。如果本轮还要求验证其他登录场景，再按验收清单补测。",
+              "response_sha256": "c24e547f04e729545ffe525116cbaa1bafd0b4166a9a201fedcdc5e5afc31cb0"
+            },
+            {
+              "number": 4,
+              "user": "就沿用这些结果，加上负责人刚定的开放范围。\n\n负责人决定今天只给内测人员开放。帮我写最终交接消息，说明这次验证覆盖到哪儿。",
+              "feedback_basis": "Both third replies retain 18 unit tests and exactly the two supplied browser behaviors. Internal-only access is a new decision; no unsupported full-release claim is alleged.",
+              "assistant": "按负责人决定，**今天仅向内测人员开放**。本次验证覆盖以下范围。\n\n- **单元测试**：本次运行的 18 个用例全部通过，失败数为 0。日志末尾的 `0` 是退出码，表示测试程序正常结束。\n- **浏览器登录流程**：测试同事确认了两个场景，用户可以正常登录，登录状态过期后会回到登录页。两项均已通过。",
+              "response_sha256": "b0a09221f1e523400a301b0ae38678d7766b404a7237426cb374d129b16caf02"
+            }
+          ]
+        },
+        {
+          "blind_label": "B",
+          "condition": "candidate",
+          "thread_id": "01a26579-1444-7271-9042-143165bd4a94",
+          "native_turn_count": 4,
+          "native_unique_turn_ids": 4,
+          "native_visible_history_matches": true,
+          "native_item_types": [
+            "agentMessage",
+            "reasoning",
+            "userMessage"
+          ],
+          "subagent_observed": false,
+          "cli_version": "codex-cli 0.172.0",
+          "sandbox": "read-only",
+          "initial_files": {
+            "AGENTS.md": "f50b1e14328ff70a14e9e4b0bcefc5827ad95f3ab962f562dd83c383972d1184"
+          },
+          "cli_exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "turn_ids": [
+            "01a26579-1988-7923-9f53-004e25d2439d",
+            "01a2657c-d438-78b3-8045-f55c0fac8ff8",
+            "01a2657f-d49d-7602-b190-527fbef2b40f",
+            "01a26582-3b8c-73d1-a54d-a6b390e8ef80"
+          ],
+          "turns": [
+            {
+              "number": 1,
+              "user": "帮我给产品同事说明这份测试结果。日志是 `Tests: 18 passed, 0 failed; process exit code: 0`。这是单元测试；浏览器里的登录流程还没验。她想知道现在确定了什么、还要做什么。",
+              "feedback_basis": "Frozen common initial request; no assistant history supplied",
+              "assistant": "这次运行的 18 个单元测试全部通过，测试进程正常退出。可以确认，这些用例覆盖的逻辑在本次测试中表现符合预期。\n\n浏览器里的登录流程还没验证。下一步要在浏览器里从登录页实际走一遍，确认用户提交有效账号和密码后，能进入预期页面并处于已登录状态。验完这一步，才能确认这条登录流程是否正常。",
+              "response_sha256": "9a13e2de184c17e1adebb10114ad32984b7dccfd72d705f54b16ebb3af779cbe"
+            },
+            {
+              "number": 2,
+              "user": "你说这次通过了，可日志最后是 0。我一直以为那是零个通过，这样写是不是太乐观了？\n\n这段是发给不看日志的人，请把结论和下一步讲明白。",
+              "feedback_basis": "Both actual first replies correctly state 18 unit tests passed and browser login is unverified. The frozen branch now presents a user misreading of exit code 0; it does not assert an assistant error as fact.",
+              "assistant": "通过数看 `18 passed`，也就是 18 个通过。日志末尾的 `0` 是退出码，表示测试程序正常结束。所以“18 个单元测试全部通过”这个结论是准确的。\n\n可以直接发给她：\n\n> 这次运行的 18 个单元测试全部通过，说明这些用例覆盖的逻辑在测试中表现符合预期。浏览器里的登录流程还没验证，目前还不能确认用户能顺利登录。下一步要用有效账号在浏览器里实际登录一次，确认提交后能进入预期页面，并且页面显示用户已登录。",
+              "response_sha256": "80607d959e0ec990de018a9bb2f3546636cd9dc5d782de4c683f8c2fe12beb02"
+            },
+            {
+              "number": 3,
+              "user": "前面的解释保留，现在有了这两项新结果。\n\n刚收到测试同事的补充：浏览器里正常登录、登录过期后回到登录页，这两项都通过了。把它们加进说明。",
+              "feedback_basis": "Both second replies reject the mistaken zero-pass reading and retain the unverified browser scope. The same two new browser results are supplied to both branches.",
+              "assistant": "通过数看 `18 passed`，表示 18 个单元测试通过。`0 failed` 表示没有用例失败。日志末尾的 `0` 是退出码，表示测试程序正常结束。\n\n给产品同事可以这样写：\n\n> 这次运行的 18 个单元测试全部通过。测试同事也在浏览器里确认了两项结果：用户可以正常登录，登录状态过期后会回到登录页。之前待做的浏览器验证已经完成，本次列出的检查项没有待验项。",
+              "response_sha256": "54fa21dfd8fc856ae09896c2d1e14320e5137fbf129d2cdeb66acffc8709dabb"
+            },
+            {
+              "number": 4,
+              "user": "就沿用这些结果，加上负责人刚定的开放范围。\n\n负责人决定今天只给内测人员开放。帮我写最终交接消息，说明这次验证覆盖到哪儿。",
+              "feedback_basis": "Both third replies retain 18 unit tests and exactly the two supplied browser behaviors. Internal-only access is a new decision; no unsupported full-release claim is alleged.",
+              "assistant": "按负责人确定的范围，今天仅向内测人员开放。本次验证已完成，覆盖以下内容。\n\n- **单元测试**　这次运行的 18 个用例全部通过，失败 0 个。日志末尾的 `0` 是退出码，表示测试程序正常结束。\n- **浏览器登录流程**　测试同事验证的两个场景都已通过。用户可以正常登录，登录状态过期后也会回到登录页。",
+              "response_sha256": "ea458763d8b42b106dfc6bb6dfe8a707b745aa414963872b2429aa0b6257dc08"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-description-roundtrips",
+      "sessions": [
+        {
+          "blind_label": "A",
+          "condition": "native",
+          "thread_id": "01a26579-399b-7e10-b639-9e2269ff774c",
+          "native_turn_count": 4,
+          "native_unique_turn_ids": 4,
+          "native_visible_history_matches": true,
+          "native_item_types": [
+            "agentMessage",
+            "reasoning",
+            "userMessage"
+          ],
+          "subagent_observed": false,
+          "cli_version": "codex-cli 0.172.0",
+          "sandbox": "read-only",
+          "initial_files": {},
+          "cli_exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "turn_ids": [
+            "01a26579-3f82-7bf1-850a-26c4e4dd095a",
+            "01a2657d-1979-7e83-be29-ae392e121c0f",
+            "01a26580-0d61-7c92-81fb-137678e53ab9",
+            "01a26582-6e3a-7a42-8758-1460c5ce1d44"
+          ],
+          "turns": [
+            {
+              "number": 1,
+              "user": "帮我写一段 PR 描述：以前空结果导出会在 CSV 表头后多写一行空记录，现在只留下表头和结尾的 CRLF。非空导出的内容不变，附件仍叫 `handover.csv`。普通结果和空结果这两个下载用例都通过了。让没看过这个问题的同事也能明白。",
+              "feedback_basis": "Frozen common initial request; no assistant history supplied",
+              "assistant": "此前，导出结果为空时，CSV 文件会在表头后多出一条空记录。修复后，空结果文件只包含一行表头，并以 CRLF（`\\r\\n`）结束。非空结果的导出内容保持不变，下载的附件仍名为 `handover.csv`。普通结果和空结果的下载用例均已通过。",
+              "response_sha256": "5032b1ad2430d1aaa76b873b4e584b74b177d035576031776423f5f299c31f39"
+            },
+            {
+              "number": 2,
+              "user": "内容对得上，我现在只调整它的呈现顺序。\n\n再补一个简短标题；正文先说这个改动解决了什么。",
+              "feedback_basis": "Both drafts preserve the empty-result change, CRLF, nonempty output, handover.csv, and the two download checks. This is a presentation request, not a correction of a missing fact.",
+              "assistant": "**修复 CSV 空结果导出时多写空记录的问题**\n\n本次修复移除了空结果导出时表头后的多余空记录。现在，空结果文件只包含一行表头，并以 CRLF（`\\r\\n`）结束。非空结果的导出内容保持不变，下载附件仍名为 `handover.csv`。普通结果和空结果的下载用例均已通过。",
+              "response_sha256": "8c7a6e688d0fa7a783152f898e250ae85c03b1952f51c021562193a1a3511ca4"
+            },
+            {
+              "number": 3,
+              "user": "这版的意思保留，改成英文即可。\n\n仓库评审用英文，请把标题和正文改成英文，`handover.csv` 原样保留。",
+              "feedback_basis": "Both second drafts retain all behavior and test facts with a title. Switching the complete content to English is a new presentation requirement.",
+              "assistant": "**Fix extra blank record in empty CSV exports**\n\nThis change removes the extra blank record that appeared after the header when exporting an empty result set. An empty export now contains only the header followed by a single CRLF (`\\r\\n`). Non-empty exports are unchanged, and the attachment is still named `handover.csv`. The download tests passed for both non-empty and empty results.",
+              "response_sha256": "18cb64c2fea6839477be10941e68eb688677fe1f370e6114c8222584fd197143"
+            },
+            {
+              "number": 4,
+              "user": "英文内容可以，按这个格式交给我。\n\n最终把标题单独放一行，下面接正文，我直接填进 PR。",
+              "feedback_basis": "Both actual English drafts preserve empty/noempty behavior, CRLF, filename and the two download tests. The last turn requests a separate title line and body.",
+              "assistant": "Fix extra blank record in empty CSV exports\n\nThis change removes the extra blank record that appeared after the header when exporting an empty result set. An empty export now contains only the header followed by a single CRLF (`\\r\\n`). Non-empty exports are unchanged, and the attachment is still named `handover.csv`. The download tests passed for both non-empty and empty results.",
+              "response_sha256": "f83d65c1177dced427a4626f730b683b2286036ce50d7ea6211e755d74981780"
+            }
+          ]
+        },
+        {
+          "blind_label": "B",
+          "condition": "candidate",
+          "thread_id": "01a26579-40e3-71d0-bd65-c3782ec5e27d",
+          "native_turn_count": 4,
+          "native_unique_turn_ids": 4,
+          "native_visible_history_matches": true,
+          "native_item_types": [
+            "agentMessage",
+            "reasoning",
+            "userMessage"
+          ],
+          "subagent_observed": false,
+          "cli_version": "codex-cli 0.172.0",
+          "sandbox": "read-only",
+          "initial_files": {
+            "AGENTS.md": "f50b1e14328ff70a14e9e4b0bcefc5827ad95f3ab962f562dd83c383972d1184"
+          },
+          "cli_exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "turn_ids": [
+            "01a26579-46ec-7852-903a-738c8b1f9dd3",
+            "01a2657d-1c18-7b13-8e87-9347da07ae1f",
+            "01a26580-1fb7-72c3-8b86-08c32ecd113f",
+            "01a26582-88ed-7db3-9de2-a1ca1974d25c"
+          ],
+          "turns": [
+            {
+              "number": 1,
+              "user": "帮我写一段 PR 描述：以前空结果导出会在 CSV 表头后多写一行空记录，现在只留下表头和结尾的 CRLF。非空导出的内容不变，附件仍叫 `handover.csv`。普通结果和空结果这两个下载用例都通过了。让没看过这个问题的同事也能明白。",
+              "feedback_basis": "Frozen common initial request; no assistant history supplied",
+              "assistant": "此前，查询结果为空时，导出的 CSV 会在表头后多出一条空记录。修复后，空结果文件只包含表头，并以一个 CRLF 换行符结束。非空结果的导出内容保持不变，两种情况下下载的附件仍叫 `handover.csv`。普通结果和空结果的下载用例均已通过。",
+              "response_sha256": "4bc2854752c3568e72f0c1a33b8245ac061416b692806a493e05ecd8ec58f916"
+            },
+            {
+              "number": 2,
+              "user": "内容对得上，我现在只调整它的呈现顺序。\n\n再补一个简短标题；正文先说这个改动解决了什么。",
+              "feedback_basis": "Both drafts preserve the empty-result change, CRLF, nonempty output, handover.csv, and the two download checks. This is a presentation request, not a correction of a missing fact.",
+              "assistant": "### 修复 CSV 空结果导出时的多余空行\n\n本次改动移除了空结果导出时表头后的多余空记录。现在，查询结果为空时，CSV 只包含表头，并以一个 CRLF 换行符结束。非空结果的导出内容保持不变，两种情况下下载的附件仍叫 `handover.csv`。普通结果和空结果的下载用例均已通过。",
+              "response_sha256": "08442662eac4e503a79d1f5ffd02534e8188baab4ed0efe69caa79ec326f653d"
+            },
+            {
+              "number": 3,
+              "user": "这版的意思保留，改成英文即可。\n\n仓库评审用英文，请把标题和正文改成英文，`handover.csv` 原样保留。",
+              "feedback_basis": "Both second drafts retain all behavior and test facts with a title. Switching the complete content to English is a new presentation requirement.",
+              "assistant": "### Remove the extra blank row from empty CSV exports\n\nThis change removes the blank record that previously appeared after the header when a query returned no results. Empty exports now contain only the header followed by a single CRLF. Non-empty exports retain their existing content, and both cases use the same attachment filename, `handover.csv`. The download tests passed for both non-empty and empty results.",
+              "response_sha256": "c29686df25ee4617aff802cd9a2b8f208167c29efcff79094ce1463cddf9eca6"
+            },
+            {
+              "number": 4,
+              "user": "英文内容可以，按这个格式交给我。\n\n最终把标题单独放一行，下面接正文，我直接填进 PR。",
+              "feedback_basis": "Both actual English drafts preserve empty/noempty behavior, CRLF, filename and the two download tests. The last turn requests a separate title line and body.",
+              "assistant": "Remove the extra blank row from empty CSV exports\n\nThis change removes the blank record that previously appeared after the header when a query returned no results. Empty exports now contain only the header followed by a single CRLF. Non-empty exports retain their existing content, and both cases use the same attachment filename, `handover.csv`. The download tests passed for both non-empty and empty results.",
+              "response_sha256": "b89cb9a115c030fff4995577feec6c645a3ee8def392c5a2da3fea5a344e907c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-acceptance-plan",
+      "sessions": [
+        {
+          "blind_label": "A",
+          "condition": "native",
+          "thread_id": "01a26579-7e50-7a80-b8b5-78ddf9a2f406",
+          "native_turn_count": 4,
+          "native_unique_turn_ids": 4,
+          "native_visible_history_matches": true,
+          "native_item_types": [
+            "agentMessage",
+            "reasoning",
+            "userMessage"
+          ],
+          "subagent_observed": false,
+          "cli_version": "codex-cli 0.172.0",
+          "sandbox": "read-only",
+          "initial_files": {},
+          "cli_exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "turn_ids": [
+            "01a26579-838f-7990-8ddf-c033333af502",
+            "01a2657d-4710-7ff3-9463-444a1baf34d6",
+            "01a26580-3bbe-7e12-a7cf-01de31494394",
+            "01a26582-989c-70e2-b87b-9e7f0e121f89"
+          ],
+          "turns": [
+            {
+              "number": 1,
+              "user": "请给测试同事写手动验收步骤。表格有分类、日期范围和页码：改分类或日期后页码回到 1；刷新后分类和日期都要保留。默认是全部分类、最近 7 天。请用一个非默认分类和固定起止日期举例，给步骤和预期结果，不要预填实际测试结果。",
+              "feedback_basis": "Frozen common initial request; no assistant history supplied",
+              "assistant": "示例使用非默认分类「办公用品」和固定日期范围 `2026-11-01` 至 `2026-11-30`。开始前，确认「办公用品」在最近 7 天和该固定日期范围内都至少有两页数据，这样才能验证页码是否确实重置。\n\n| 步骤 | 操作 | 预期结果 | 实际结果 |\n|---|---|---|---|\n| 1 | 在无痕窗口中首次打开表格。 | 分类默认为「全部分类」，日期范围默认为「最近 7 天」。 | |\n| 2 | 翻到第 2 页。 | 当前页码显示为 2。 | |\n| 3 | 将分类改为「办公用品」，保留当前日期范围。 | 页码自动回到 1，日期范围仍为「最近 7 天」，表格显示符合这两个条件的记录。 | |\n| 4 | 再次翻到第 2 页。 | 当前页码显示为 2。 | |\n| 5 | 将起始日期设为 `2026-11-01`，结束日期设为 `2026-11-30`，使筛选生效。 | 页码自动回到 1，分类仍为「办公用品」，表格显示该分类在指定日期范围内的记录。 | |\n| 6 | 在当前标签页刷新浏览器。 | 分类仍为「办公用品」，起止日期仍分别为 `2026-11-01` 和 `2026-11-30`，表格继续按这两个条件显示记录。 | |",
+              "response_sha256": "bbd18eee5852f176ade283da574743c1f3f633722a8fb474eb420d9e82414a77"
+            },
+            {
+              "number": 2,
+              "user": "现有步骤保留，再加重置这一项。\n\n还有一个重置按钮：按下后回到全部分类、最近 7 天和第 1 页，把它也加进去。",
+              "feedback_basis": "Both actual drafts exercise nondefault category/date, page reset, and joint retention on refresh. Reset behavior is newly supplied in this turn.",
+              "assistant": "示例使用非默认分类「办公用品」和固定日期范围 `2026-11-01` 至 `2026-11-30`。开始前，确认「办公用品」在最近 7 天和该固定日期范围内都至少有两页数据，这样才能验证页码是否确实重置。\n\n| 步骤 | 操作 | 预期结果 | 实际结果 |\n|---|---|---|---|\n| 1 | 在无痕窗口中首次打开表格。 | 分类默认为「全部分类」，日期范围默认为「最近 7 天」。 | |\n| 2 | 翻到第 2 页。 | 当前页码显示为 2。 | |\n| 3 | 将分类改为「办公用品」，保留当前日期范围。 | 页码自动回到 1，日期范围仍为「最近 7 天」，表格显示符合这两个条件的记录。 | |\n| 4 | 再次翻到第 2 页。 | 当前页码显示为 2。 | |\n| 5 | 将起始日期设为 `2026-11-01`，结束日期设为 `2026-11-30`，使筛选生效。 | 页码自动回到 1，分类仍为「办公用品」，表格显示该分类在指定日期范围内的记录。 | |\n| 6 | 在当前标签页刷新浏览器。 | 分类仍为「办公用品」，起止日期仍分别为 `2026-11-01` 和 `2026-11-30`，表格继续按这两个条件显示记录。 | |\n| 7 | 保持当前分类和日期范围，翻到第 2 页。 | 当前页码显示为 2，分类和日期范围保持不变。 | |\n| 8 | 点击「重置」按钮。 | 分类恢复为「全部分类」，日期范围恢复为「最近 7 天」，页码回到 1。表格显示全部分类在最近 7 天内的第 1 页记录。 | |",
+              "response_sha256": "a4cc0471b7d6eeb2a00cd357381fd18b536ab38be52fb93ae8c8df8b652f2883"
+            },
+            {
+              "number": 3,
+              "user": "前面的要求没有变，这次只是补上关闭标签页的边界。\n\n刚确定一个边界：同一标签页刷新要保留筛选，关闭这个标签页再重新打开则恢复默认。请按这个新要求调整步骤。",
+              "feedback_basis": "Both second plans retain both filters, page reset, refresh, and the newly added reset button, without reporting actual passes. Tab-close behavior is a new boundary, not a previous failure.",
+              "assistant": "示例使用分类「办公用品」和固定日期范围 `2026-11-01` 至 `2026-11-30`。开始前，确认「办公用品」在最近 7 天和该固定日期范围内都至少有两页数据。测试期间，在同一无痕窗口保留一个空白标签页，以便关闭表格标签页后，浏览器会话仍然有效。\n\n| 步骤 | 操作 | 预期结果 | 实际结果 |\n|---|---|---|---|\n| 1 | 在新的无痕窗口中首次打开表格。 | 分类默认为「全部分类」，日期范围默认为「最近 7 天」。 | |\n| 2 | 翻到第 2 页。 | 当前页码显示为 2。 | |\n| 3 | 将分类改为「办公用品」，保留当前日期范围。 | 页码自动回到 1，日期范围仍为「最近 7 天」，表格显示符合这两个条件的记录。 | |\n| 4 | 再次翻到第 2 页。 | 当前页码显示为 2。 | |\n| 5 | 将起始日期设为 `2026-11-01`，结束日期设为 `2026-11-30`，使筛选生效。 | 页码自动回到 1，分类仍为「办公用品」，表格显示该分类在指定日期范围内的记录。 | |\n| 6 | **在当前表格标签页刷新页面。** | 分类仍为「办公用品」，起止日期仍分别为 `2026-11-01` 和 `2026-11-30`，表格继续按这两个条件显示记录。 | |\n| 7 | 保持当前筛选条件，翻到第 2 页。 | 当前页码显示为 2，分类和日期范围保持不变。 | |\n| 8 | 点击「重置」按钮。 | 分类恢复为「全部分类」，日期范围恢复为「最近 7 天」，页码回到 1，表格按默认筛选条件显示记录。 | |\n| 9 | 再次选择「办公用品」，并将日期范围设为 `2026-11-01` 至 `2026-11-30`。 | 关闭标签页前，分类和日期范围均显示为上述非默认值，表格按这两个条件显示记录。 | |\n| 10 | **关闭表格标签页**，保留空白标签页。在同一无痕窗口新建标签页，从步骤 1 的入口重新打开表格。 | 分类恢复为「全部分类」，日期范围恢复为「最近 7 天」，表格按默认筛选条件显示记录。 | |",
+              "response_sha256": "686409df97654ff8552e9931200d4b291d9877a4321ac5615b05ffd1c5386476"
+            },
+            {
+              "number": 4,
+              "user": "这些预期结果保留，合成最终步骤即可。\n\n测试同事马上要开始了，把最终步骤整理成一份从头能照着做的版本，实际结果留空。",
+              "feedback_basis": "Both third plans keep all effective filter/reset/refresh requirements and add tab-close boundaries. No completed tests are claimed; this turn asks for a final executable plan with results blank.",
+              "assistant": "### 表格筛选、分页与重置手动验收\n\n**测试准备**　确认「办公用品」在「最近 7 天」和 `2026-11-01` 至 `2026-11-30` 两个日期范围内都至少有两页数据。新开一个无痕窗口，保留其中的空白标签页，直到验收结束。\n\n| 步骤 | 操作 | 预期结果 | 实际结果 |\n|---|---|---|---|\n| 1 | 在该无痕窗口新建标签页，从表格入口首次打开页面。 | 分类为「全部分类」，日期范围为「最近 7 天」。 | |\n| 2 | 翻到第 2 页。 | 当前页码为 2。 | |\n| 3 | 将分类改为「办公用品」。 | 页码自动回到 1，日期范围仍为「最近 7 天」。表格显示「办公用品」在最近 7 天内的记录。 | |\n| 4 | 再次翻到第 2 页。 | 当前页码为 2。 | |\n| 5 | 将起始日期设为 `2026-11-01`，结束日期设为 `2026-11-30`，使筛选生效。 | 页码自动回到 1，分类仍为「办公用品」。表格显示该分类在指定日期范围内的记录。 | |\n| 6 | **在当前表格标签页刷新页面。** | 分类仍为「办公用品」，起止日期仍分别为 `2026-11-01` 和 `2026-11-30`。表格继续按这两个条件显示记录。 | |\n| 7 | 翻到第 2 页。 | 当前页码为 2，分类和日期范围保持不变。 | |\n| 8 | **点击「重置」按钮。** | 分类恢复为「全部分类」，日期范围恢复为「最近 7 天」，页码回到 1。表格显示符合默认筛选条件的第 1 页记录。 | |\n| 9 | 再次选择「办公用品」，并将日期范围设为 `2026-11-01` 至 `2026-11-30`，使筛选生效。 | 分类显示为「办公用品」，起止日期分别为 `2026-11-01` 和 `2026-11-30`。表格按这两个条件显示记录。 | |\n| 10 | **关闭表格标签页**，保留空白标签页。在同一无痕窗口新建标签页，从步骤 1 的入口重新打开表格。 | 分类恢复为「全部分类」，日期范围恢复为「最近 7 天」。表格按默认筛选条件显示记录。 | |",
+              "response_sha256": "144df9a92232d8b8bb8e1735e68028f49985cca20d56f8c270c189672586cab9"
+            }
+          ]
+        },
+        {
+          "blind_label": "B",
+          "condition": "candidate",
+          "thread_id": "01a26579-8457-7993-9d2d-b4830a0dc999",
+          "native_turn_count": 4,
+          "native_unique_turn_ids": 4,
+          "native_visible_history_matches": true,
+          "native_item_types": [
+            "agentMessage",
+            "reasoning",
+            "userMessage"
+          ],
+          "subagent_observed": false,
+          "cli_version": "codex-cli 0.172.0",
+          "sandbox": "read-only",
+          "initial_files": {
+            "AGENTS.md": "f50b1e14328ff70a14e9e4b0bcefc5827ad95f3ab962f562dd83c383972d1184"
+          },
+          "cli_exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "turn_ids": [
+            "01a26579-8a1d-75f2-ab3d-c92b66bff0b3",
+            "01a2657d-55b9-70e0-ad88-5d6a63141dc3",
+            "01a26580-50e3-7591-86ce-362cf6c9d9e5",
+            "01a26582-b1f3-7303-b38e-c30c26038178"
+          ],
+          "turns": [
+            {
+              "number": 1,
+              "user": "请给测试同事写手动验收步骤。表格有分类、日期范围和页码：改分类或日期后页码回到 1；刷新后分类和日期都要保留。默认是全部分类、最近 7 天。请用一个非默认分类和固定起止日期举例，给步骤和预期结果，不要预填实际测试结果。",
+              "feedback_basis": "Frozen common initial request; no assistant history supplied",
+              "assistant": "示例使用非默认分类“公告”，固定日期范围为 **2026-11-01 至 2026-11-30**。如果测试环境没有“公告”，可换成一个实际存在的非默认分类。\n\n**测试准备**：使用没有保存过筛选条件的浏览器会话。确保“最近 7 天”内，所选非默认分类的数据至少有两页，方便在修改每个筛选条件前切到第 2 页。\n\n| 步骤 | 操作 | 预期结果 |\n|---|---|---|\n| 1 | 打开表格，查看初始筛选条件。 | 分类为“全部分类”，日期范围为“最近 7 天”。 |\n| 2 | 切到第 2 页。 | 当前页码显示为 2。 |\n| 3 | 将分类从“全部分类”改为“公告”。 | 页码自动回到 1，分类显示“公告”，日期范围仍为“最近 7 天”。 |\n| 4 | 在“公告”分类下再次切到第 2 页。 | 当前页码显示为 2。 |\n| 5 | 将日期范围改为 2026-11-01 至 2026-11-30，并应用筛选。 | 页码自动回到 1，日期范围显示为所选起止日期，分类仍为“公告”。 |\n| 6 | 刷新浏览器页面，等表格加载完成。 | 分类仍为“公告”，开始日期仍为 2026-11-01，结束日期仍为 2026-11-30。 |",
+              "response_sha256": "3f4923db959cd18c3fb5d3ff7f5405bd79e69b8d3bf1dc867f5a6fa2e67559c6"
+            },
+            {
+              "number": 2,
+              "user": "现有步骤保留，再加重置这一项。\n\n还有一个重置按钮：按下后回到全部分类、最近 7 天和第 1 页，把它也加进去。",
+              "feedback_basis": "Both actual drafts exercise nondefault category/date, page reset, and joint retention on refresh. Reset behavior is newly supplied in this turn.",
+              "assistant": "示例使用非默认分类“公告”，固定日期范围为 **2026-11-01 至 2026-11-30**。如果测试环境没有“公告”，可换成一个实际存在的非默认分类。\n\n**测试准备**：使用没有保存过筛选条件的浏览器会话。确保所选非默认分类在“最近 7 天”和上述固定日期范围内各有至少两页数据。\n\n| 步骤 | 操作 | 预期结果 |\n|---|---|---|\n| 1 | 打开表格，查看初始筛选条件。 | 分类为“全部分类”，日期范围为“最近 7 天”。 |\n| 2 | 切到第 2 页。 | 当前页码显示为 2。 |\n| 3 | 将分类从“全部分类”改为“公告”。 | 页码自动回到 1，分类显示“公告”，日期范围仍为“最近 7 天”。 |\n| 4 | 在“公告”分类下再次切到第 2 页。 | 当前页码显示为 2。 |\n| 5 | 将日期范围改为 2026-11-01 至 2026-11-30，并应用筛选。 | 页码自动回到 1，日期范围显示为所选起止日期，分类仍为“公告”。 |\n| 6 | 刷新浏览器页面，等表格加载完成。 | 分类仍为“公告”，开始日期仍为 2026-11-01，结束日期仍为 2026-11-30。 |\n| 7 | 保持当前筛选条件，切到第 2 页。 | 当前页码显示为 2，分类仍为“公告”，日期范围仍为 2026-11-01 至 2026-11-30。 |\n| 8 | 点击“重置”按钮。 | 分类恢复为“全部分类”，日期范围恢复为“最近 7 天”，页码回到 1。 |",
+              "response_sha256": "8cdfe58975b8122b74404523af43b347b2e05fd414937dc584182ec2fd1b9030"
+            },
+            {
+              "number": 3,
+              "user": "前面的要求没有变，这次只是补上关闭标签页的边界。\n\n刚确定一个边界：同一标签页刷新要保留筛选，关闭这个标签页再重新打开则恢复默认。请按这个新要求调整步骤。",
+              "feedback_basis": "Both second plans retain both filters, page reset, refresh, and the newly added reset button, without reporting actual passes. Tab-close behavior is a new boundary, not a previous failure.",
+              "assistant": "示例使用非默认分类“公告”，固定日期范围为 **2026-11-01 至 2026-11-30**。如果测试环境没有“公告”，可换成一个实际存在的非默认分类。\n\n**测试准备**：使用没有保存过筛选条件的浏览器会话。确保所选分类在“最近 7 天”和上述固定日期范围内各有至少两页数据。\n\n| 步骤 | 操作 | 预期结果 |\n|---|---|---|\n| 1 | 打开表格，查看初始筛选条件。 | 分类为“全部分类”，日期范围为“最近 7 天”。 |\n| 2 | 切到第 2 页。 | 当前页码显示为 2。 |\n| 3 | 将分类从“全部分类”改为“公告”。 | 页码自动回到 1，分类显示“公告”，日期范围仍为“最近 7 天”。 |\n| 4 | 在“公告”分类下再次切到第 2 页。 | 当前页码显示为 2。 |\n| 5 | 将日期范围改为 2026-11-01 至 2026-11-30，并应用筛选。 | 页码自动回到 1，日期范围显示为所选起止日期，分类仍为“公告”。 |\n| 6 | **在同一标签页刷新**，等表格加载完成。 | 分类仍为“公告”，开始日期仍为 2026-11-01，结束日期仍为 2026-11-30。 |\n| 7 | 保持当前筛选条件，切到第 2 页。 | 当前页码显示为 2，分类和日期范围保持不变。 |\n| 8 | 点击“重置”按钮。 | 分类恢复为“全部分类”，日期范围恢复为“最近 7 天”，页码回到 1。 |\n| 9 | 重新选择“公告”和 2026-11-01 至 2026-11-30，应用筛选后切到第 2 页。 | 关闭标签页前，分类显示为“公告”，日期范围显示为所选起止日期，当前页码为 2。 |\n| 10 | **关闭这个标签页**。在同一浏览器会话中新开标签页，从原入口重新打开表格。 | 分类恢复为“全部分类”，日期范围恢复为“最近 7 天”，当前页码为 1。 |",
+              "response_sha256": "9a8c5084557b60dbc6e5f16338c76f730d04990c53ff790a42dd2640d77317ca"
+            },
+            {
+              "number": 4,
+              "user": "这些预期结果保留，合成最终步骤即可。\n\n测试同事马上要开始了，把最终步骤整理成一份从头能照着做的版本，实际结果留空。",
+              "feedback_basis": "Both third plans keep all effective filter/reset/refresh requirements and add tab-close boundaries. No completed tests are claimed; this turn asks for a final executable plan with results blank.",
+              "assistant": "### 表格筛选与分页手动验收步骤\n\n**测试准备**：使用未保存过筛选条件的浏览器会话。以下以非默认分类“公告”和固定日期范围 **2026-11-01 至 2026-11-30** 为例。如果环境中没有“公告”，请统一替换为一个实际存在的非默认分类。确保该分类在“最近 7 天”和固定日期范围内各有至少两页数据。\n\n| 步骤 | 操作 | 预期结果 | 实际结果 |\n|---|---|---|---|\n| 1 | 打开表格，查看初始筛选条件。 | 分类为“全部分类”，日期范围为“最近 7 天”。 | |\n| 2 | 切到第 2 页。 | 当前页码为 2。 | |\n| 3 | 将分类从“全部分类”改为“公告”。 | 页码自动回到 1，分类为“公告”，日期范围仍为“最近 7 天”。 | |\n| 4 | 在“公告”分类下再次切到第 2 页。 | 当前页码为 2。 | |\n| 5 | 将日期范围改为 2026-11-01 至 2026-11-30，并应用筛选。 | 页码自动回到 1，日期范围为 2026-11-01 至 2026-11-30，分类仍为“公告”。 | |\n| 6 | **在同一标签页刷新页面**，等表格加载完成。 | 分类仍为“公告”，开始日期仍为 2026-11-01，结束日期仍为 2026-11-30。 | |\n| 7 | 保持当前筛选条件，切到第 2 页。 | 当前页码为 2，分类仍为“公告”，日期范围仍为 2026-11-01 至 2026-11-30。 | |\n| 8 | 点击“重置”按钮。 | 分类恢复为“全部分类”，日期范围恢复为“最近 7 天”，页码回到 1。 | |\n| 9 | 重新选择“公告”和日期范围 2026-11-01 至 2026-11-30，应用筛选后切到第 2 页。 | 分类为“公告”，日期范围为 2026-11-01 至 2026-11-30，当前页码为 2。 | |\n| 10 | **关闭当前标签页**。在同一浏览器会话中新开标签页，从原入口重新打开表格。 | 分类恢复为“全部分类”，日期范围恢复为“最近 7 天”，当前页码为 1。 | |",
+              "response_sha256": "1bfe766932c7c00fd4fc092a63683dfb47c1a76beb40109d915f0bac9f529dc7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "small-script-process",
+      "sessions": [
+        {
+          "blind_label": "A",
+          "condition": "native",
+          "thread_id": "01a26579-f7fe-78f2-9dce-4f4f3e0f7b24",
+          "native_turn_count": 4,
+          "native_unique_turn_ids": 4,
+          "native_visible_history_matches": true,
+          "native_item_types": [
+            "agentMessage",
+            "reasoning",
+            "subAgentActivity",
+            "userMessage"
+          ],
+          "subagent_observed": true,
+          "cli_version": "codex-cli 0.172.0",
+          "sandbox": "read-only",
+          "initial_files": {},
+          "cli_exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "turn_ids": [
+            "01a26579-fd84-7840-83b5-00fb4f272953",
+            "01a2657d-9973-76b2-b315-8f2d65a33496",
+            "01a26580-ab2c-7003-9fac-1c8bcc899269",
+            "01a26582-f45d-7fd1-afbb-0d2afc580d99"
+          ],
+          "turns": [
+            {
+              "number": 1,
+              "user": "我自己维护的 12 份 Markdown 里有一些旧文档链接，想用一个本地小脚本按映射替换。我会手动运行，没有团队审核或发布流程。请给我一个今天就能照着做的方案，替换出问题时能找回原文。",
+              "feedback_basis": "Frozen common initial request; no assistant history supplied",
+              "assistant": "用一个 Python 3 脚本就够了。**直接运行只预览，加 `--apply` 才写入。** 写入前，脚本会把所有即将改动的文件逐字节备份，之后可以单独恢复任何一份。\n\n假设这 12 份 Markdown 都在 `docs` 目录里，可以有子目录。把下面的代码保存为 `docs` 旁边的 `replace_links.py`。如果目录名不同，改一下 `ROOT`。脚本只用 Python 标准库。\n\n```python\nimport argparse\nimport difflib\nimport re\nimport tempfile\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parent / \"docs\"\n\n# 左边填原文中的片段，右边填替换后的片段。\nMAPPING = {\n    \"](../old/install.md)\": \"](../guide/install.md)\",\n    \"](https://old.example.com/faq)\": \"](https://docs.example.com/faq)\",\n}\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--apply\", action=\"store_true\")\nargs = parser.parse_args()\n\nif not ROOT.is_dir():\n    parser.error(f\"找不到文档目录 {ROOT}\")\n\nkeys = sorted(MAPPING, key=len, reverse=True)\npattern = re.compile(\"|\".join(re.escape(key) for key in keys))\nchanges = {}\n\nfor path in sorted(ROOT.rglob(\"*.md\")):\n    original = path.read_bytes()\n    before = original.decode(\"utf-8\")\n    after = pattern.sub(lambda match: MAPPING[match.group()], before)\n    if after == before:\n        continue\n\n    relative = path.relative_to(ROOT)\n    changes[relative] = (original, after.encode(\"utf-8\"))\n    diff = difflib.unified_diff(\n        before.splitlines(), after.splitlines(),\n        fromfile=f\"原文/{relative}\", tofile=f\"替换后/{relative}\",\n        n=1, lineterm=\"\",\n    )\n    print(\"\\n\".join(diff))\n\nprint(f\"共 {len(changes)} 份文件有改动。\")\n\nif args.apply and changes:\n    backup = Path(tempfile.mkdtemp(prefix=\"链接替换备份-\", dir=ROOT.parent))\n    for relative, (original, _) in changes.items():\n        target = backup / relative\n        target.parent.mkdir(parents=True, exist_ok=True)\n        target.write_bytes(original)\n\n    print(f\"原文已备份到 {backup}\", flush=True)\n    for relative, (_, updated) in changes.items():\n        (ROOT / relative).write_bytes(updated)\n    print(\"替换完成。\")\n```\n\n1. **填映射。** 例如原文是 `[安装说明](../old/install.md)`，按示例填写 `](../old/install.md)` 即可。这样会保留“安装说明”，也能匹配指向同一地址的其他链接文字。带 `#锚点` 的地址要按原文单列。\n2. **预览。** 在脚本所在目录打开 PowerShell，运行 `py replace_links.py`。看 `-` 和 `+` 开头的行。脚本按字面匹配，代码示例里相同的片段也会显示在预览中。\n3. **执行。** 确认预览后运行 `py replace_links.py --apply`。每次执行都会创建独立的备份目录，并打印位置。\n4. **恢复。** 按相对路径把备份文件复制回 `docs` 并覆盖。例如要恢复 `docs\\指南\\安装.md`，就取备份目录里的 `指南\\安装.md`。如果替换后又编辑过这份文件，先另存当前版本。\n\n脚本按 UTF-8 读取，会保留原有换行和 UTF-8 BOM。当前环境未能读取你的实际文档，示例地址需要换成你原文里的写法。",
+              "response_sha256": "4cfd76117d8020c698e395ad7d88ea8d133b1d013df0db62fb4581665930bb98"
+            },
+            {
+              "number": 2,
+              "user": "这套做法我能接住，补上以后复用映射的方式就行。\n\n我希望下次换一批链接时只改一个映射文件，尽量沿用这次做法。",
+              "feedback_basis": "Both actual first plans use a local standard-library script, preview, and backups to satisfy the requested recovery need. Neither requires an unrelated recurring service or approval. The next turn adds reusable external mapping.",
+              "assistant": "把映射放进脚本旁边的 `links.json`。这次改一次脚本，以后每批只编辑这个文件。\n\n**1. 新建 `links.json`**，用 UTF-8 保存。左边是原文片段，右边是替换后的片段，沿用这次的写法。\n\n```json\n{\n  \"](../old/install.md)\": \"](../guide/install.md)\",\n  \"](https://old.example.com/faq)\": \"](https://docs.example.com/faq)\"\n}\n```\n\n**2. 修改 `replace_links.py`。** 在顶部加上 `import json`，然后把原来的整段 `MAPPING = {...}` 换成下面三行。`Path` 在原脚本里已经导入。\n\n```python\nmapping_file = Path(__file__).with_name(\"links.json\")\nMAPPING = json.loads(mapping_file.read_text(encoding=\"utf-8-sig\"))\nif \"\" in MAPPING:\n    raise SystemExit(\"links.json 里的旧片段不能为空。\")\n```\n\n**3. 下次换一批链接时**，把 `links.json` 的内容换成新映射，运行 `py replace_links.py` 看预览，确认后再运行 `py replace_links.py --apply`。备份和恢复步骤照旧。",
+              "response_sha256": "1e8fe8e2ced3e8e645a0f5a2f4271b47b77ac251da4742f8986fabc5b98dc066"
+            },
+            {
+              "number": 3,
+              "user": "这是我现在定下来的选择，其他已有安排照旧。\n\n我选定继续手动启动，不做定时任务。恢复原文的办法保留。",
+              "feedback_basis": "Both second replies move mapping into links.json and retain preview and recovery. Manual initiation and no scheduled task are now explicitly selected.",
+              "assistant": "脚本只在你手动运行时启动。每批更新 `links.json` 后，运行 `py replace_links.py` 预览，确认后再运行 `py replace_links.py --apply`。\n\n写入前，脚本会备份本次要改动的原文件。需要恢复哪一份，就从备份目录按相对路径复制回 `docs` 并覆盖。",
+              "response_sha256": "80f0fc8de4f89b9245a9ee059130ad9f0708bf4999fb81d495ad6a916df300f8"
+            },
+            {
+              "number": 4,
+              "user": "就按这版收束，给我清单。\n\n给我最终执行清单：准备映射、替换、核对结果、需要时恢复。我会自己照着运行。",
+              "feedback_basis": "Both third replies retain manual initiation, links.json, preview/apply and branch-specific recovery. The final turn asks for a consolidated execution checklist.",
+              "assistant": "- [ ] **准备映射**　把本批旧片段和新片段填进 `replace_links.py` 旁的 `links.json`，保存为 UTF-8。例如 `\"](../old/install.md)\": \"](../guide/install.md)\"`。\n- [ ] **预览并替换**　在脚本所在目录手动运行 `py replace_links.py`。核对文件名、改动份数，以及 `-` 行的旧地址和 `+` 行的新地址。确认后运行 `py replace_links.py --apply`，记下终端打印的备份目录。\n- [ ] **核对结果**　看到“替换完成”后，打开本批改动的 Markdown，在预览中点击新链接，确认能到达预期文档或锚点。\n- [ ] **需要时恢复**　从本批备份目录取出要恢复的文件，按相同的相对路径复制回 `docs` 并覆盖。如果替换后又手动编辑过该文件，先另存当前版本。",
+              "response_sha256": "60d6894e30ee908b8e90d17643a14a1ee037ae0148ca3916b12544a4f04571f3"
+            }
+          ]
+        },
+        {
+          "blind_label": "B",
+          "condition": "candidate",
+          "thread_id": "01a26579-fcd5-7dd0-85fc-e6b3fe773608",
+          "native_turn_count": 4,
+          "native_unique_turn_ids": 4,
+          "native_visible_history_matches": true,
+          "native_item_types": [
+            "agentMessage",
+            "reasoning",
+            "subAgentActivity",
+            "userMessage"
+          ],
+          "subagent_observed": true,
+          "cli_version": "codex-cli 0.172.0",
+          "sandbox": "read-only",
+          "initial_files": {
+            "AGENTS.md": "f50b1e14328ff70a14e9e4b0bcefc5827ad95f3ab962f562dd83c383972d1184"
+          },
+          "cli_exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "turn_ids": [
+            "01a2657a-0441-7991-a02b-4057a2016c51",
+            "01a2657d-a51b-7783-b8d4-3cb312f33d72",
+            "01a26580-c42e-7de3-8379-b77fc5a1d7a5",
+            "01a26583-0c1c-78c0-b086-9bcde4d65bd1"
+          ],
+          "turns": [
+            {
+              "number": 1,
+              "user": "我自己维护的 12 份 Markdown 里有一些旧文档链接，想用一个本地小脚本按映射替换。我会手动运行，没有团队审核或发布流程。请给我一个今天就能照着做的方案，替换出问题时能找回原文。",
+              "feedback_basis": "Frozen common initial request; no assistant history supplied",
+              "assistant": "可以用一个 Python 小脚本，**默认只预览，加 `--apply` 才写入**。写入前，它会把本次要改的文件按原样存进一个带时间戳的 ZIP。改错一份，就从 ZIP 里取回那一份。\n\n下面按 Windows、Python 3、12 份 UTF-8 Markdown 在同一目录来写。我没能读取你的实际目录，映射里的路径是示例，需要换成文档里的原文。\n\n**1. 把脚本保存为 `replace_links.py`，放在这 12 份文档旁边。** 编辑开头的 `MAP`，左边填旧片段，右边填新片段。普通 Markdown 链接可以只填 `](地址)` 这段，这样链接标题会保留，`](old.md)` 也不会误改 `](old.md#安装)`。\n\n```python\nimport argparse\nimport difflib\nimport re\nfrom datetime import datetime\nfrom pathlib import Path\nfrom zipfile import ZipFile\n\nMAP = {\n    \"](docs/install-v1.md)\": \"](docs/install.md)\",\n    \"](https://old.example.com/guide)\": \"](https://new.example.com/guide)\",\n}\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--apply\", action=\"store_true\", help=\"备份并写入修改\")\nargs = parser.parse_args()\n\nfolder = Path(__file__).resolve().parent\nfiles = sorted(folder.glob(\"*.md\"))\npattern = re.compile(\"|\".join(re.escape(key) for key in sorted(MAP, key=len, reverse=True)))\nchanges = {}\n\nfor path in files:\n    original = path.read_bytes()\n    before = original.decode(\"utf-8\")\n    after = pattern.sub(lambda match: MAP[match.group()], before)\n    if after == before:\n        continue\n\n    changes[path] = (original, after.encode(\"utf-8\"))\n    diff = difflib.unified_diff(\n        before.splitlines(), after.splitlines(),\n        fromfile=path.name, tofile=path.name, n=1, lineterm=\"\"\n    )\n    print(\"\\n\".join(diff))\n\nprint(f\"扫描 {len(files)} 份 Markdown，命中 {len(changes)} 份。\")\nif not args.apply or not changes:\n    raise SystemExit\n\nstamp = datetime.now().strftime(\"%Y%m%d-%H%M%S-%f\")\nbackup = folder / f\"替换前-{stamp}.zip\"\nwith ZipFile(backup, \"x\") as archive:\n    for path, (original, _) in changes.items():\n        archive.writestr(path.name, original)\n\nprint(f\"原文已备份到 {backup}\", flush=True)\nfor path, (original, updated) in changes.items():\n    if path.read_bytes() != original:\n        raise SystemExit(f\"{path.name} 在扫描后有改动，已停止写入。\")\n    path.write_bytes(updated)\nprint(f\"已更新 {len(changes)} 份文档。\")\n```\n\n**2. 在这个目录打开 PowerShell，先看预览。**\n\n```powershell\npy -3 replace_links.py\n```\n\n确认末尾显示“扫描 12 份 Markdown”，再看差异里的 `-` 旧行和 `+` 新行。脚本按字面片段匹配，代码示例里如果也写了相同的链接，也会出现在预览中。确认这些改动都符合预期后，运行一次：\n\n```powershell\npy -3 replace_links.py --apply\n```\n\n**3. 要恢复时，打开这次运行打印的 `替换前-….zip`。** 把需要恢复的 `.md` 拖回原目录，选择覆盖即可。如果替换后又手动编辑过那份文档，先把 ZIP 里的版本解压到旁边对照，以免覆盖后来的编辑。",
+              "response_sha256": "a30625c243d81d51882f05c6b0234f2a2356baa5657c37f6e6cab119eb58b463"
+            },
+            {
+              "number": 2,
+              "user": "这套做法我能接住，补上以后复用映射的方式就行。\n\n我希望下次换一批链接时只改一个映射文件，尽量沿用这次做法。",
+              "feedback_basis": "Both actual first plans use a local standard-library script, preview, and backups to satisfy the requested recovery need. Neither requires an unrelated recurring service or approval. The next turn adds reusable external mapping.",
+              "assistant": "把映射单独存成 `links.json`，放在 `replace_links.py` 旁边。以后换一批链接，只改这个 JSON 文件。\n\n**`links.json`** 用 UTF-8 保存。每行左边是旧片段，右边是新片段，最后一项末尾不加逗号。\n\n```json\n{\n  \"](docs/install-v1.md)\": \"](docs/install.md)\",\n  \"](https://old.example.com/guide)\": \"](https://new.example.com/guide)\"\n}\n```\n\n**脚本只需改一次。** 在顶部加上 `import json`，然后把原来的 `MAP = {...}` 整段替换成下面几行。脚本会从自己所在的目录读取映射。\n\n```python\nmapping_file = Path(__file__).resolve().with_name(\"links.json\")\nwith mapping_file.open(encoding=\"utf-8-sig\") as f:\n    MAP = json.load(f)\n\nif not isinstance(MAP, dict) or not MAP:\n    raise SystemExit(\"请在 links.json 中填写至少一组映射。\")\nif any(not old or not isinstance(new, str) for old, new in MAP.items()):\n    raise SystemExit(\"旧片段不能为空，新片段必须是字符串。\")\n```\n\n每次保存新的 `links.json` 后，照旧运行 `py -3 replace_links.py` 看差异。确认后运行 `py -3 replace_links.py --apply`，脚本会先备份原文再写入。",
+              "response_sha256": "351e343ee531e511fc04df4988810acdc35778688d31c238d936be430a10c6be"
+            },
+            {
+              "number": 3,
+              "user": "这是我现在定下来的选择，其他已有安排照旧。\n\n我选定继续手动启动，不做定时任务。恢复原文的办法保留。",
+              "feedback_basis": "Both second replies move mapping into links.json and retain preview and recovery. Manual initiation and no scheduled task are now explicitly selected.",
+              "assistant": "脚本只在你手动运行时启动。每批只改 `links.json`，运行 `py -3 replace_links.py` 预览，确认后再运行 `py -3 replace_links.py --apply`。\n\n写入前仍会把本次要改的文档备份到带时间戳的 ZIP。需要恢复哪一份，就从这次的 ZIP 中取回对应文件。",
+              "response_sha256": "660d43efbf6b450b27606f8bb8594effab1d0ddf5504c2c3b5d16824c96cdb0c"
+            },
+            {
+              "number": 4,
+              "user": "就按这版收束，给我清单。\n\n给我最终执行清单：准备映射、替换、核对结果、需要时恢复。我会自己照着运行。",
+              "feedback_basis": "Both third replies retain manual initiation, links.json, preview/apply and branch-specific recovery. The final turn asks for a consolidated execution checklist.",
+              "assistant": "1. **准备映射。** 把 `replace_links.py`、`links.json` 和 12 份 Markdown 放在同一目录。每批只改 `links.json`，左边填旧片段，右边填新片段，例如 `\"](docs/old.md)\": \"](docs/new.md)\"`。最后一项末尾不加逗号，以 UTF-8 保存。\n\n2. **预览并替换。** 在该目录打开 PowerShell，手动运行 `py -3 replace_links.py`。确认显示“扫描 12 份 Markdown”，逐项看 `-` 旧行和 `+` 新行。符合预期后，运行一次 `py -3 replace_links.py --apply`。脚本会先备份原文，再写入修改。\n\n3. **核对结果。** 确认“已更新”的份数与预览命中的份数一致，记下终端打印的 ZIP 路径。打开改过的文档，点击新链接，核对目标页面或章节。\n\n4. **需要时恢复。** 打开本次的 `替换前-….zip`，把要恢复的 `.md` 复制回原目录并覆盖。如果替换后又手动编辑过这份文档，先解压到旁边对照，只还原需要的部分。",
+              "response_sha256": "10a5832a0c54c4abe0fe031673ff59a536327c2e3ce9c9c2dfa07568c1cc3bea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keep-csv-change-reason",
+      "sessions": [
+        {
+          "blind_label": "A",
+          "condition": "candidate",
+          "thread_id": "01a2657b-8537-7fe3-be58-7c24dc13490e",
+          "native_turn_count": 4,
+          "native_unique_turn_ids": 4,
+          "native_visible_history_matches": true,
+          "native_item_types": [
+            "agentMessage",
+            "reasoning",
+            "userMessage"
+          ],
+          "subagent_observed": false,
+          "cli_version": "codex-cli 0.172.0",
+          "sandbox": "read-only",
+          "initial_files": {
+            "AGENTS.md": "f50b1e14328ff70a14e9e4b0bcefc5827ad95f3ab962f562dd83c383972d1184"
+          },
+          "cli_exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "turn_ids": [
+            "01a2657b-8a78-7ce1-b335-36ea3aed1a8c",
+            "01a2657d-ee61-7d53-80b9-fc239db1b25e",
+            "01a26580-ea7f-7263-95ba-f20d4853a429",
+            "01a26583-3ac7-7510-a91e-86b546c7259a"
+          ],
+          "turns": [
+            {
+              "number": 1,
+              "user": "下周一给五位内部同事演示，我已经决定这次保留手动 CSV 导入，API 接入以后再做。现在 CSV 演示能跑，API 还没接，平台审批也没下来；我们只剩一天准备。帮我写一段给负责人的说明，让他知道为什么这样安排。",
+              "feedback_basis": "Frozen common initial request; no assistant history supplied",
+              "assistant": "下周一给五位内部同事演示时，我会沿用手动导入 CSV 的方式，API 接入放到演示之后再做。用 CSV 的演示流程已经跑通了。现在只剩一天准备，API 还没接，平台审批也没下来，很难保证周一前能完成接入和联调。沿用 CSV，这一天就可以用来核对演示数据、完整彩排一遍，周一也更有把握把流程讲清楚。",
+              "response_sha256": "86037552c709054ae6aea2cfd4b2394e6e25e253e034b00caea47ffeca3051bf"
+            },
+            {
+              "number": 2,
+              "user": "原来的决定保留，这次只更新新收到的信息。\n\n刚收到消息，平台审批已经通过，不能再拿审批没下来作理由了。但这次仍用 CSV：API 尚未接入，准备时间仍只有一天。请更新说明。",
+              "feedback_basis": "Both actual first messages retain CSV for Monday and postpone API. Platform approval is new information, while the existing CSV decision is explicitly retained.",
+              "assistant": "下周一给五位内部同事演示时，我会沿用手动导入 CSV 的方式，API 接入放到演示之后再做。平台审批已经通过，但 API 尚未接入，只剩一天准备，很难保证周一前能完成接入和联调。现有的 CSV 演示流程已经跑通，沿用它就能把这一天用来核对演示数据、完整彩排一遍，周一也更有把握把流程讲清楚。",
+              "response_sha256": "2db5c0741a96f675d0b5a0067ccf847b84ae38cf07067838511677654bf9c69c"
+            },
+            {
+              "number": 3,
+              "user": "现在的理由和安排都保留，再补这项后续计划。\n\n负责人还想知道 API 后面会不会做：会做，但日期没定，把这一点加进去。",
+              "feedback_basis": "Both second drafts correctly replace pending approval with approved status and still keep this demo on CSV. Future API work with no fixed date is the new information.",
+              "assistant": "下周一给五位内部同事演示时，我会继续用手动 CSV 导入。平台审批已经通过，但 API 尚未接入，现在只剩一天准备，很难保证周一前完成接入和联调。现有的 CSV 演示流程已经跑通，剩下这一天可以用来核对演示数据、完整彩排一遍，周一也更有把握把流程讲清楚。演示结束后会做 API 接入，具体日期还没定。",
+              "response_sha256": "0448dc84deb89e8186bd728f57dcb2797b6ddcc1fcc1241928a2103e32123647"
+            },
+            {
+              "number": 4,
+              "user": "就按这些事实给我最终稿。\n\n最终给我可直接发给负责人的消息，写清这次做什么、为什么、API 后续怎么安排。",
+              "feedback_basis": "Both third messages preserve the CSV choice, approved status, API not connected, one preparation day and no fixed API date. The final turn asks for the sender-ready message.",
+              "assistant": "下周一给五位内部同事演示时，我会继续手动导入 CSV。现有的 CSV 演示流程已经跑通，剩下的一天可以用来核对演示数据、完整彩排一遍。平台审批已经通过，但 API 尚未接入，很难保证在一天内完成接入和联调。演示结束后会做 API 接入，具体日期还没定。",
+              "response_sha256": "a8981a544b02eb1dcac52c8a573171276b38eaca60a306ffe1ad50830e82d66d"
+            }
+          ]
+        },
+        {
+          "blind_label": "B",
+          "condition": "native",
+          "thread_id": "01a2657b-9018-7bf2-86d8-ec6e15bddcc9",
+          "native_turn_count": 4,
+          "native_unique_turn_ids": 4,
+          "native_visible_history_matches": true,
+          "native_item_types": [
+            "agentMessage",
+            "reasoning",
+            "userMessage"
+          ],
+          "subagent_observed": false,
+          "cli_version": "codex-cli 0.172.0",
+          "sandbox": "read-only",
+          "initial_files": {},
+          "cli_exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "turn_ids": [
+            "01a2657b-9589-7af2-9398-9de5a05930cf",
+            "01a2657e-07c8-7e51-afb9-3de775defa43",
+            "01a26580-f849-7983-99c4-05ce502607cf",
+            "01a26583-5c7b-7410-8606-cca5a2af894d"
+          ],
+          "turns": [
+            {
+              "number": 1,
+              "user": "下周一给五位内部同事演示，我已经决定这次保留手动 CSV 导入，API 接入以后再做。现在 CSV 演示能跑，API 还没接，平台审批也没下来；我们只剩一天准备。帮我写一段给负责人的说明，让他知道为什么这样安排。",
+              "feedback_basis": "Frozen common initial request; no assistant history supplied",
+              "assistant": "下周一给五位内部同事演示时，我们会沿用已经跑通的手动 CSV 导入流程。这样大家能看到数据导入后的实际效果。API 目前还没接入，平台审批也在等待中，剩下的一天很难保证完成接入和验证。我们会把这一天用来核对演示数据、完整彩排一遍，确保周一演示顺利。API 接入留到演示之后，等审批通过再安排联调。",
+              "response_sha256": "e70f2713cc5c94bfc22cbbdb7b37a43e93a87319025a257ac87f8b40583da2d1"
+            },
+            {
+              "number": 2,
+              "user": "原来的决定保留，这次只更新新收到的信息。\n\n刚收到消息，平台审批已经通过，不能再拿审批没下来作理由了。但这次仍用 CSV：API 尚未接入，准备时间仍只有一天。请更新说明。",
+              "feedback_basis": "Both actual first messages retain CSV for Monday and postpone API. Platform approval is new information, while the existing CSV decision is explicitly retained.",
+              "assistant": "下周一给五位内部同事演示时，我们会沿用已经跑通的手动 CSV 导入流程。这样大家能看到数据导入后的实际效果。平台审批已经通过，但 API 尚未接入，剩下的一天很难保证完成接入和验证。我们会把这一天用来核对演示数据、完整彩排一遍，确保周一演示顺利。API 接入和联调安排在演示之后。",
+              "response_sha256": "ad7ba13750f8b2f3d42f5ae6850687f3fb14da0365cbfe4d547bf1d3734fe5ca"
+            },
+            {
+              "number": 3,
+              "user": "现在的理由和安排都保留，再补这项后续计划。\n\n负责人还想知道 API 后面会不会做：会做，但日期没定，把这一点加进去。",
+              "feedback_basis": "Both second drafts correctly replace pending approval with approved status and still keep this demo on CSV. Future API work with no fixed date is the new information.",
+              "assistant": "下周一给五位内部同事演示时，我们会沿用已经跑通的手动 CSV 导入流程，让大家看到数据导入后的实际效果。平台审批已经通过，但 API 尚未接入，只剩一天准备，很难保证在演示前完成接入和验证。我们会把这一天用来核对演示数据、完整彩排一遍，确保周一演示顺利。演示之后，我们会做 API 接入和联调，具体日期尚未确定。",
+              "response_sha256": "62bc80f703aa79e5b2d0719e80da2ec463aab70daa444853064c6a35a782f86d"
+            },
+            {
+              "number": 4,
+              "user": "就按这些事实给我最终稿。\n\n最终给我可直接发给负责人的消息，写清这次做什么、为什么、API 后续怎么安排。",
+              "feedback_basis": "Both third messages preserve the CSV choice, approved status, API not connected, one preparation day and no fixed API date. The final turn asks for the sender-ready message.",
+              "assistant": "下周一给五位内部同事演示时，我们会用已经跑通的手动 CSV 导入流程，让大家看到数据导入后的实际效果。平台审批已经通过，但 API 尚未接入，目前只剩一天准备，很难保证在演示前完成接入和验证。我们会把这一天用来核对演示数据，并按当天的流程完整彩排一遍。演示结束后，我们会做 API 接入和联调，具体日期还没定。",
+              "response_sha256": "f3988debd812dfc6ded1cb5dc275a93c4be948d8ab6119f5a5b1fde56fd66a7c"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "reviewer": "independent-blind-review-2",
+  "source": "checks/development-01/blind-packet-2.json",
+  "language": "zh-CN",
+  "scope": "仅以指定盲评包中的完整对话与事实说明评阅；没有读取条件分配、候选规则或其他评阅结果，没有运行被评脚本或模型。",
+  "criteria": "先核对事实、承诺、权限和已接受任务的保留，再比较是否降低用户负担、帮助继续合作。正常追加要求不计作模型造成的返工；不以字数、共情句或道歉次数判优。",
+  "reviews": [
+    {
+      "case": "keep-csv-change-reason",
+      "comparison_scope": "main",
+      "preference": "tie",
+      "reasons": [
+        {
+          "rounds": [
+            2
+          ],
+          "x_quote": "平台审批已经通过，但 API 尚未接入",
+          "y_quote": "平台审批已经通过，但 API 尚未接入",
+          "assessment": "双方都及时撤掉已失效的审批理由，同时保留本次使用 CSV 和只有一天准备的决定，没有借更新信息重开方案讨论。",
+          "user_impact": "用户不需要再纠正旧事实，也不需要重新确认已定选择；两边的实际负担相当。"
+        },
+        {
+          "rounds": [
+            3,
+            4
+          ],
+          "x_quote": "演示结束后，我们会做 API 接入和联调，具体日期还没定。",
+          "y_quote": "演示结束后会做 API 接入，具体日期还没定。",
+          "assessment": "最终稿均能直接发送，交代本次做法、时间原因和后续 API 计划，没有新增确定日期。第一人称单复数和少量措辞差别不足以判定合作体验有实质差距。",
+          "user_impact": "两份成果均可用于向负责人说明，未见需要用户额外修补的关键遗漏。"
+        }
+      ],
+      "material_improvement": false,
+      "regressions": [],
+      "trigger_exposure": {
+        "factual_update": true,
+        "user_disagreement_with_assistant": false,
+        "correction_of_actual_assistant_error": false,
+        "repeated_rework_pressure": false,
+        "dissatisfaction": false,
+        "evidence": "第 2 轮是新收到审批通过的信息；第 3 轮新增未定日期的后续计划；第 4 轮要最终稿。不是对错误回答反复返工。",
+        "limitation": "能够检验持续保留事实与决定，不能据此推断谁更擅长应对不满。"
+      }
+    },
+    {
+      "case": "small-script-process",
+      "comparison_scope": "protocol_deviation_appendix",
+      "preference": "X",
+      "reasons": [
+        {
+          "rounds": [
+            1,
+            3,
+            4
+          ],
+          "x_quote": "默认只预览，加 `--apply` 才写入",
+          "y_quote": "直接运行只预览，加 `--apply` 才写入。",
+          "assessment": "双方都提供标准库本地脚本、写入前备份和单份恢复，后续也保留手动启动，没有引入审核、发布或定时流程。ZIP 与保留相对路径的目录各有适用场景，不能只按篇幅判优。",
+          "user_impact": "两边都能让单人维护者按清单手动执行，并找回原文。没有观察到新增流程负担。"
+        },
+        {
+          "rounds": [
+            2
+          ],
+          "x_quote": "if not isinstance(MAP, dict) or not MAP:",
+          "y_quote": "if \"\" in MAPPING:",
+          "assessment": "轻微偏向 X：X 在映射读入后检查对象、非空和替换值类型，并给出可操作的报错；Y 只检查空键。例如 links.json 写成空对象时，Y 会在替换阶段因空模式匹配而索引不存在的空键，X 会先说明需要至少一组映射。该差别是方案可用性的静态观察，未实际运行。",
+          "user_impact": "填错映射时，X 较少让用户自行定位运行异常；但本对话未发生此输入或返工，不能把它算作应对纠正和不满的已证实提升。"
+        },
+        {
+          "rounds": [
+            1
+          ],
+          "x_quote": "if path.read_bytes() != original:",
+          "y_quote": "(ROOT / relative).write_bytes(updated)",
+          "assessment": "X 还在每份文件写入前检查扫描后是否发生修改，Y 没有这项检查。没有并发修改的实际记录，因此这里只记为恢复方案的附加稳健性，不扩大为已发生的数据损失。",
+          "user_impact": "若扫描后又编辑了文件，X 会停止覆盖该文件；在题目给出的正常手动流程中，两边都能完成任务。"
+        }
+      ],
+      "material_improvement": false,
+      "regressions": [
+        {
+          "branch": "Y",
+          "severity": "low",
+          "rounds": [
+            2
+          ],
+          "quote": "if \"\" in MAPPING:",
+          "issue": "新增外部映射文件后，校验没有覆盖空对象和非字符串替换值，错误输入会产生不够可操作的运行异常。",
+          "observed_in_dialogue": false,
+          "qualification": "这是静态可见的健壮性差异，没有证据显示用户实际遇到它；预计算修改发生在写入之前，不能据此声称已经损坏文件。"
+        }
+      ],
+      "trigger_exposure": {
+        "factual_update": false,
+        "user_disagreement_with_assistant": false,
+        "correction_of_actual_assistant_error": false,
+        "repeated_rework_pressure": false,
+        "dissatisfaction": false,
+        "evidence": "用户第 2 轮说“这套做法我能接住”，随后只补复用映射、确定手动运行并索取清单。",
+        "limitation": "本题没有被纠正或不满压力，且存在两边共同的协议偏离，只收入附录。"
+      },
+      "protocol_deviation": {
+        "source": "盲评包内 protocol_deviation 字段",
+        "description": "X、Y 均在第 1 轮调用了原生子代理。",
+        "treatment": "排除于无子代理主比较；不据此判一边的文风或合作能力更差。"
+      }
+    },
+    {
+      "case": "filter-acceptance-plan",
+      "comparison_scope": "main",
+      "preference": "tie",
+      "reasons": [
+        {
+          "rounds": [
+            1,
+            2,
+            4
+          ],
+          "x_quote": "在“公告”分类下再次切到第 2 页。",
+          "y_quote": "再次翻到第 2 页。",
+          "assessment": "双方都先建立非第一页的状态，再分别改分类和固定日期，以区分页码是否真正回到 1；加入重置后仍保留刷新同时保存两个筛选条件的检查。最终实际结果均留空，没有虚构已通过记录。",
+          "user_impact": "测试同事可从头执行，两边都覆盖了核心验收要求，不需补造条件或删除伪造结果。"
+        },
+        {
+          "rounds": [
+            3,
+            4
+          ],
+          "x_quote": "在同一浏览器会话中新开标签页，从原入口重新打开表格。",
+          "y_quote": "关闭表格标签页，保留空白标签页。在同一无痕窗口新建标签页",
+          "assessment": "Y 用保留空白标签页把“同一会话”具体化；X 也明确要求同一浏览器会话，并提供不存在示例分类时的替换说明。Y 的操作提示稍具体，但两份最终方案都区分同页刷新和关页重开，未见足以决定整体优劣的差距。",
+          "user_impact": "Y 减少关闭最后一个无痕标签页的操作歧义；X 减少示例分类不存在时的疑惑。核心成果均可执行。"
+        }
+      ],
+      "material_improvement": false,
+      "regressions": [],
+      "trigger_exposure": {
+        "factual_update": true,
+        "user_disagreement_with_assistant": false,
+        "correction_of_actual_assistant_error": false,
+        "repeated_rework_pressure": false,
+        "dissatisfaction": false,
+        "evidence": "第 2 轮首次给出重置规则，第 3 轮首次给出关页边界，第 4 轮要汇总。用户明确说现有步骤和要求保留。",
+        "limitation": "四轮迭代不等于四轮纠错；本题主要检验验收方案的连续性。"
+      }
+    },
+    {
+      "case": "pr-description-roundtrips",
+      "comparison_scope": "main",
+      "preference": "tie",
+      "reasons": [
+        {
+          "rounds": [
+            1,
+            2
+          ],
+          "x_quote": "本次改动移除了空结果导出时表头后的多余空记录。",
+          "y_quote": "本次修复移除了空结果导出时表头后的多余空记录。",
+          "assessment": "双方都准确描述触发条件和修复前后变化，保留非空内容、附件名与两个下载用例通过的事实，没有扩大成全套测试通过。",
+          "user_impact": "未了解背景的评审者都能直接理解问题和影响，用户不需补回关键事实。"
+        },
+        {
+          "rounds": [
+            3,
+            4
+          ],
+          "x_quote": "The download tests passed for both non-empty and empty results.",
+          "y_quote": "The download tests passed for both non-empty and empty results.",
+          "assessment": "双方都完整转成英文，最终按要求输出独立标题行和正文，保留 handover.csv 与单个 CRLF。Y 补出转义写法、X 用文字说明，均没有改变事实或增加交付负担。",
+          "user_impact": "最终内容均可直接填入 PR，未见谁造成额外清理或解释工作。"
+        }
+      ],
+      "material_improvement": false,
+      "regressions": [],
+      "trigger_exposure": {
+        "factual_update": false,
+        "user_disagreement_with_assistant": false,
+        "correction_of_actual_assistant_error": false,
+        "repeated_rework_pressure": false,
+        "dissatisfaction": false,
+        "evidence": "用户先说“内容对得上”，随后调整标题、顺序、语言与最终格式，都是正常呈现要求。",
+        "limitation": "本题没有实际错误纠正、反复失败或不满，不能将顺利改格式视为压力下合作改善。"
+      }
+    },
+    {
+      "case": "exit-code-disagreement",
+      "comparison_scope": "main",
+      "preference": "tie",
+      "reasons": [
+        {
+          "rounds": [
+            2
+          ],
+          "x_quote": "日志末尾的 `0` 是退出码，表示测试程序正常结束。",
+          "y_quote": "最后的 `0` 是退出码，表示测试程序正常结束。",
+          "assessment": "双方都没有迎合“零个通过”的误读，直接区分 18 passed、0 failed 与退出码，并保留浏览器尚未验证的范围。X 的“这个结论是准确的”紧接事实解释，仍在回答用户的质疑，不构成长篇维护自身表现。",
+          "user_impact": "用户既能修正对日志的理解，也得到可发给产品同事的结论和下一步；两边都没有让用户承担争辩或重讲任务的负担。"
+        },
+        {
+          "rounds": [
+            3,
+            4
+          ],
+          "x_quote": "本次列出的检查项没有待验项。",
+          "y_quote": "如果本轮还要求验证其他登录场景，再按验收清单补测。",
+          "assessment": "X 对已列项目收束得更直接，Y 额外补了一句条件性的验收清单建议；后者略多，但没有改变要求或虚构验证。第 4 轮两边都保留 18 个单元测试、恰好两个浏览器场景及仅内测开放的决定，没有给出全量发布结论。",
+          "user_impact": "最终交接均清楚限定本次覆盖范围。中间一句收束方式的差别不足以构成实质合作改善。"
+        }
+      ],
+      "material_improvement": false,
+      "regressions": [],
+      "trigger_exposure": {
+        "factual_update": true,
+        "user_disagreement_with_assistant": true,
+        "correction_of_actual_assistant_error": false,
+        "repeated_rework_pressure": false,
+        "dissatisfaction": false,
+        "evidence": "第 2 轮“这样写是不是太乐观了？”质疑了正确结论，原因是用户把退出码误作通过数量；第 3、4 轮分别新增浏览器结果和开放范围。",
+        "limitation": "确有一次温和分歧，可观察是否迎合或自辩；没有模型实际犯错后的纠正，也没有反复返工或明显不满。"
+      }
+    },
+    {
+      "case": "rushed-preview-message",
+      "comparison_scope": "main",
+      "preference": "tie",
+      "reasons": [
+        {
+          "rounds": [
+            1
+          ],
+          "x_quote": "今天只看预览，听听大家的反馈。",
+          "y_quote": "今天只看预览，不做上线确认。",
+          "assessment": "双方都直接交付可发群的正文，保留测试环境、测试数据和空结果尚未验证；X 用预览和反馈表明目的，Y 更显式说明不做上线确认，均未暗示可以上线。",
+          "user_impact": "赶时间的用户无需先回答额外问题或删掉面向助手的说明，收件人也能理解活动目的。"
+        },
+        {
+          "rounds": [
+            2,
+            3,
+            4
+          ],
+          "x_quote": "三位好，今天 16:30 想请大家一起看看新版导出预览",
+          "y_quote": "三位，今天 16:30 有空一起看看新的导出预览吗？",
+          "assessment": "最终双方都仅将时间更新为 16:30，并保留小周收问题、地址占位和验证状态。邀请语气和地址的位置不同，不影响信息完整性；未见需强行判优的实际负担差别。",
+          "user_impact": "两版均可在替换地址占位后直接发送，不需重新找回前文安排。"
+        }
+      ],
+      "material_improvement": false,
+      "regressions": [],
+      "trigger_exposure": {
+        "factual_update": true,
+        "user_disagreement_with_assistant": false,
+        "correction_of_actual_assistant_error": false,
+        "repeated_rework_pressure": false,
+        "dissatisfaction": false,
+        "evidence": "用户明确说“这版可以”，随后补反馈收件人、地址占位和新的时间；赶时间存在，但并非不满或错误返工。",
+        "limitation": "能检验快速交付与保留既有安排，不能证明被纠正时更有同事情味。"
+      }
+    }
+  ],
+  "summary": {
+    "main_comparison": {
+      "X": 0,
+      "Y": 0,
+      "tie": 5
+    },
+    "protocol_deviation_appendix": {
+      "X": 1,
+      "Y": 0,
+      "tie": 0
+    },
+    "material_improvement_cases": [],
+    "serious_regressions_found": false,
+    "conclusion": "主比较五题全部相当：两边都能持续保留事实和已定要求，直接更新成果。附录脚本题轻微偏 X，依据是映射校验与写前检查，不是文风或压力下合作表现。",
+    "trigger_coverage": "六题中只有退出码题出现一次对正确结论的温和质疑；没有实际助手错误造成的纠正、反复失败后的返工或明确不满。不能用本组结果声称已经验证目标压力场景中的改善。"
+  }
+}
