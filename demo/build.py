@@ -1,5 +1,6 @@
 """Render the offline demo from the de-identified Codex comparisons."""
 import argparse
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -336,11 +337,17 @@ def build(check=False):
         if evidence_file and not (DOCS / evidence_file).is_file():
             raise ValueError(f'{case["id"]}: evidence file is missing')
     rule = (ROOT / "rules/four-lines.md").read_text(encoding="utf-8")
+    # Browsers may retain the previous release's assets for ten minutes on Pages.
+    asset_versions = {
+        f"{kind}_version": sha256((DOCS / f"demo.{kind}").read_bytes()).hexdigest()[:12]
+        for kind in ("css", "js")
+    }
     for lang, copy in COPY.items():
         rendered_cases = "\n".join(render_case(case, lang, copy) for case in cases)
         html = template.substitute(
             {field: escape(value) for field, value in copy.items()},
             **setup_blocks(copy["setup_guide"], rule),
+            **asset_versions,
             cases=rendered_cases, hero=render_hero(cases[0], lang, copy),
         ).encode()
         write_or_check(DOCS / copy["page"], html, check)
