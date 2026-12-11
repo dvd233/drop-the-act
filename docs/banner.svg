@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title description">
+  <title id="title">Drop the Act</title>
+  <desc id="description">Less theater. Straight answers. Four lines for your coding agent. An abstract four-line instruction file accompanies the project wordmark.</desc>
+  <rect width="1280" height="420" rx="24" fill="#f8faff"/>
+  <path d="M784 0h472a24 24 0 0 1 24 24v372a24 24 0 0 1-24 24H784Z" fill="#edf3ff"/>
+  <g fill="#2457f5" transform="translate(58 43)">
+    <rect width="38" height="5" rx="2.5"/>
+    <rect y="9" width="30" height="5" rx="2.5"/>
+    <rect y="18" width="38" height="5" rx="2.5"/>
+    <rect y="27" width="22" height="5" rx="2.5"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#17243b">
+    <text x="112" y="69" font-size="26" font-weight="650" letter-spacing="-.6">Drop the Act</text>
+    <text x="58" y="188" font-size="62" font-weight="650" letter-spacing="-2.5">Less theater.</text>
+    <text x="58" y="260" font-size="62" font-weight="650" letter-spacing="-2.5">Straight answers.</text>
+    <text x="61" y="323" font-size="23" fill="#53637c">Four lines for your coding agent.</text>
+  </g>
+  <rect x="831" y="82" width="386" height="284" rx="15" fill="#dae6fc"/>
+  <rect x="823" y="70" width="386" height="284" rx="15" fill="#fff" stroke="#d7e1f1"/>
+  <path d="M823 121h386" stroke="#e4eaf4"/>
+  <g fill="none" stroke="#2457f5" stroke-width="2" stroke-linejoin="round">
+    <path d="M848 87h11l6 6v14h-17Z"/>
+    <path d="M859 87v6h6"/>
+  </g>
+  <text x="879" y="103" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#17243b">four-lines.md</text>
+  <g font-family="Consolas, monospace" font-size="14" fill="#677a96">
+    <text x="848" y="157">1</text>
+    <text x="848" y="209">2</text>
+    <text x="848" y="261">3</text>
+    <text x="848" y="313">4</text>
+  </g>
+  <g fill="#2457f5">
+    <rect x="880" y="145" width="54" height="8" rx="4"/>
+    <rect x="880" y="197" width="42" height="8" rx="4"/>
+    <rect x="880" y="249" width="54" height="8" rx="4"/>
+    <rect x="880" y="301" width="32" height="8" rx="4"/>
+  </g>
+  <g fill="#c5d3e8">
+    <rect x="944" y="145" width="157" height="8" rx="4"/>
+    <rect x="1111" y="145" width="64" height="8" rx="4"/>
+    <rect x="932" y="197" width="181" height="8" rx="4"/>
+    <rect x="944" y="249" width="106" height="8" rx="4"/>
+    <rect x="1060" y="249" width="115" height="8" rx="4"/>
+    <rect x="922" y="301" width="143" height="8" rx="4"/>
+  </g>
+  <g fill="#e7edf6">
+    <rect x="880" y="162" width="212" height="6" rx="3"/>
+    <rect x="880" y="214" width="154" height="6" rx="3"/>
+    <rect x="880" y="266" width="228" height="6" rx="3"/>
+    <rect x="880" y="318" width="123" height="6" rx="3"/>
+  </g>
+</svg>

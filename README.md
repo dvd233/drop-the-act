@@ -1,8 +1,14 @@
 # Drop the Act
 
-## I just asked what changed.
+![Drop the Act. Less theater. Straight answers. Four lines for your coding agent.](docs/banner.svg)
 
 Open-source instructions for your coding agent. Get straight answers and see what it actually checked.
+
+**[English demo](https://dvd233.github.io/drop-the-act/)** · **[中文演示](https://dvd233.github.io/drop-the-act/zh.html)** · **[The four lines](rules/four-lines.md)**
+
+[English Quickstart](docs/quickstart.md) · [中文快速开始](docs/zh-CN.md) · [Text-only replay](docs/replay.md)
+
+## I just asked what changed.
 
 **Which file did you change?**
 
@@ -12,9 +18,7 @@ Open-source instructions for your coding agent. Get straight answers and see wha
 
 Both replies named the same file and matched the Git diff. These are English translations of two recorded Codex CLI replies. [View the Git diff](docs/demo-evidence/changed-file.diff) · [Reproduce this case](replay/README.md)
 
-**[Open the demo](https://dvd233.github.io/drop-the-act/)** · **[Set up in your project](docs/quickstart.md)** · [中文演示](https://dvd233.github.io/drop-the-act/zh.html) · [中文用法](docs/zh-CN.md)
-
-The demo also has a [text-only replay](docs/replay.md). To use the interactive demo offline, clone the repository and open `docs/index.html` in a browser. The second demo asks whether you can ship given two different CSV test records. The explanation case shows what caused an append to fail.
+The demo also asks whether you can ship given two different CSV test records, and shows what caused an append to fail. Every case links the recorded replies to their evidence. To use the interactive demo offline, clone the repository and open `docs/index.html` in a browser.
 
 **Human outcomes have not been verified. 真人效果尚未验证。**
 

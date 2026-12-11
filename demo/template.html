@@ -3,64 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="$description">
+  <meta name="description" content="$hero_description">
+  <meta name="theme-color" content="#f8faff">
+  <meta property="og:title" content="Drop the Act — $page_title">
+  <meta property="og:description" content="$hero_description">
+  <meta property="og:type" content="website">
   <title>Drop the Act · $page_title</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">$skip</a>
-  <header class="masthead">
-    <a class="brand" href="#main">Drop the Act<span aria-hidden="true">.</span></a>
-    <nav aria-label="$navigation">
-      <a href="$other_page" lang="$other_language">$other_label</a>
-      <a href="$text_url">$text_version</a>
-      <a href="https://github.com/dvd233/drop-the-act">GitHub</a>
+  <header class="masthead" id="top">
+    <a class="brand" href="#top" aria-label="Drop the Act"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Drop the Act<span class="brand-period">.</span></a>
+    <nav class="main-nav" aria-label="$navigation">
+      <a href="#demo">$nav_demo</a><a href="#principles">$nav_rules</a><a href="#source">$nav_source</a>
     </nav>
+    <div class="header-links">
+      <a href="$other_page" lang="$other_language" hreflang="$other_language" data-language-link>$other_label</a>
+      <a class="github-link" href="https://github.com/dvd233/drop-the-act" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-6.9A5.4 5.4 0 0 0 18.8 4 5 5 0 0 0 18.7.3S17.6 0 15 1.7a13.4 13.4 0 0 0-7 0C5.4 0 4.3.3 4.3.3A5 5 0 0 0 4.2 4a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.2 6.6 6.2 6.9A3.4 3.4 0 0 0 8 17.4v3.9" transform="translate(1 1) scale(.9)"/></svg><span>GitHub</span></a>
+    </div>
   </header>
-  <main id="main" class="page">
-    <section class="opening" aria-labelledby="page-title">
+  <main id="main">
+    <section class="opening wrap" aria-labelledby="page-title">
       <div class="opening-copy">
-        <h1 id="page-title">$page_title</h1>
-        <p class="description">$description</p>
-        <a class="setup-link" href="#setup">$setup</a>
+        <p class="hero-tag"><span aria-hidden="true"></span>$hero_tag</p>
+        <h1 id="page-title"><span>$hero_line_one</span><span>$hero_line_two</span></h1>
+        <p class="description">$hero_description</p>
+        <div class="hero-actions"><a class="button button-primary setup-link" href="#setup">$hero_action<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m-5-5 5 5 5-5"/></svg></a><a class="text-link" href="#demo">$hero_secondary</a></div>
+        <p class="hero-note">$hero_note</p>
       </div>
-      $lead_case
-    </section>
-
-    <section class="section" aria-labelledby="ship-title" id="ship">
-      <header class="section-heading">
-        <h2 id="ship-title">$ship_title</h2>
-        <p>$ship_description</p>
-      </header>
-      <div class="case-grid">
-        $ship_cases
+      <div class="hero-visual">
+        <div class="signal-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        $hero
+        <p class="hero-caption">$hero_caption</p>
       </div>
     </section>
-
-    <section class="section single-case" aria-labelledby="explain-title">
-      $explain_case
-    </section>
-
-    <section class="setup-panel" id="setup" aria-labelledby="setup-title">
-      <div>
-        <h2 id="setup-title">$setup</h2>
-        <p>$setup_description</p>
+    <section class="demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <header class="section-heading"><h2 id="demo-title">$demo_title</h2><p>$demo_description</p></header>
+        <div class="workbench">
+          <nav class="case-tabs" data-case-tabs aria-label="$nav_demo">
+            <a data-case-tab id="tab-changed-file" href="#changed-file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8zm0 0v5h5M8 12h8m-8 4h5"/></svg>$tab_changed</a>
+            <a data-case-tab id="tab-ship-normal" href="#ship-normal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 2 2 4-4m3 2h7M4 17h6m3 0h7"/></svg>$tab_normal</a>
+            <a data-case-tab id="tab-ship-full" href="#ship-full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 2 2 4-4m3 2h7M4 17l2 2 4-4m3 2h7"/></svg>$tab_full</a>
+            <a data-case-tab id="tab-explain" href="#explain"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M8 8l4 4m0-4-4 4"/></svg>$tab_explain</a>
+          </nav>
+          <div class="case-panels">$cases</div>
+        </div>
+        <p class="demo-note"><span class="note-symbol" aria-hidden="true">i</span>$human_status<a href="$text_url">$text_version</a></p>
       </div>
-      <details class="reveal setup-details">
-        <summary class="action">$setup_link</summary>
-        <ol class="setup-steps">
-          <li>$setup_try<pre id="setup-prompt" class="evidence-text">$setup_prompt</pre></li>
-          <li>$setup_install<pre id="setup-rules" class="evidence-text">$setup_rules</pre></li>
-          <li>$setup_verify</li>
-          <li>$setup_remove</li>
-        </ol>
-      </details>
     </section>
-
-    <footer class="page-footer">
-      <p>$human_status</p>
-      <a href="https://github.com/dvd233/drop-the-act/blob/main/LICENSE">MIT</a>
-    </footer>
+    <section class="principles-section wrap" id="principles" aria-labelledby="principles-title">
+      <div class="principles-intro">
+        <div class="large-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <h2 id="principles-title">$principles_title</h2><p>$principles_description</p>
+      </div>
+      <div class="principles-list"><ul><li>$principle_one</li><li>$principle_two</li><li>$principle_three</li><li>$principle_four</li></ul><p>$principle_note</p></div>
+    </section>
+    <section class="setup-section" id="setup" aria-labelledby="setup-title">
+      <div class="wrap">
+        <header class="section-heading"><h2 id="setup-title">$setup_title</h2><p>$setup_subtitle</p></header>
+        <div class="setup-grid">
+          <div class="install-block">
+            <div class="code-heading"><span>AGENTS.md</span><span>Markdown</span></div>
+            <p class="install-label">$install_label</p>
+            <pre id="setup-rules" class="rule-code" lang="zh-CN">$setup_rules</pre>
+            <div class="copy-row"><button class="button button-primary enhanced-only" type="button" data-copy="setup-rules" data-idle="$copy_rules" data-success="$copied">$copy_rules</button><a href="https://github.com/dvd233/drop-the-act/blob/main/rules/four-lines.md">$nav_source</a></div>
+            <p class="install-note">$install_note</p>
+          </div>
+          <ol class="setup-steps">
+            <li><details open><summary>$step_try</summary><div class="step-content"><p>$setup_try</p><pre id="setup-prompt">$setup_prompt</pre><button class="small-button enhanced-only" type="button" data-copy="setup-prompt" data-idle="$copy_prompt" data-success="$copied">$copy_prompt</button></div></details></li>
+            <li><details><summary>$step_install</summary><div class="step-content"><p>$setup_install</p><a href="https://github.com/dvd233/drop-the-act/blob/main/docs/$setup_guide">$setup_link</a></div></details></li>
+            <li><details><summary>$step_verify</summary><div class="step-content"><p>$setup_verify</p></div></details></li>
+            <li><details><summary>$step_remove</summary><div class="step-content"><p>$setup_remove</p></div></details></li>
+          </ol>
+        </div>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite" data-copy-failure="$copy_failure"></p>
+      </div>
+    </section>
+    <section class="source-section wrap" id="source" aria-labelledby="source-title">
+      <header class="section-heading"><h2 id="source-title">$source_title</h2><p>$source_description</p></header>
+      <div class="source-grid">
+        <a class="source-link" href="https://github.com/dvd233/drop-the-act/blob/main/replay/README.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5m8 0h6"/></svg><h3>$source_replay</h3><p>$source_replay_note</p><span aria-hidden="true">↗</span></a>
+        <a class="source-link" href="https://github.com/dvd233/drop-the-act/blob/main/docs/cases.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8m-8 5h8m-8 5h5"/></svg><h3>$source_records</h3><p>$source_records_note</p><span aria-hidden="true">↗</span></a>
+        <a class="source-link" href="https://github.com/dvd233/drop-the-act/issues/new?template=reproducible-case.yml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h5"/></svg><h3>$source_feedback</h3><p>$source_feedback_note</p><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </main>
+  <footer class="page-footer wrap">
+    <div><a class="brand" href="#top">Drop the Act<span class="brand-period">.</span></a><p>$footer_description</p></div>
+    <div class="footer-meta"><p>$human_status</p><nav aria-label="$navigation"><a href="https://github.com/dvd233/drop-the-act">GitHub</a><a href="https://github.com/dvd233/drop-the-act/blob/main/LICENSE">MIT License</a><a href="#top">$back_top</a></nav></div>
+  </footer>
 </body>
 </html>

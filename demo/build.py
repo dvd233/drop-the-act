@@ -46,6 +46,59 @@ COPY = {
         "setup_verify": "Start a fresh session from the same directory. Ask which file changed in a real diff, and check the reply against that diff. If the source is unclear, ask which instruction files Codex loaded.",
         "setup_remove": "Remove the marked block and check the diff against your saved copy. Keep any other edits you made. Start another fresh session.",
         "human_status": "This demo shows recorded Codex runs. Human outcomes have not been verified.",
+        "hero_line_one": "Less theater.",
+        "hero_line_two": "Straight answers.",
+        "hero_description": "Four lines for your coding agent. Answer the question, report the result, and say what was actually checked.",
+        "hero_tag": "Open-source instructions for Codex",
+        "hero_action": "Get the four lines",
+        "hero_secondary": "Explore the replies",
+        "hero_note": "Plain text. In your project. Yours to change.",
+        "recorded": "Recorded Codex replies",
+        "matched": "Same question. Same evidence.",
+        "hero_caption": "Both replies match the Git diff. Explore the full record below.",
+        "nav_demo": "The replies",
+        "nav_rules": "The four lines",
+        "nav_source": "Source",
+        "demo_title": "Read the answer. Check the evidence.",
+        "demo_description": "Four recorded comparisons, from a one-line change to a release decision. Pick a situation and see exactly what each agent said.",
+        "tab_changed": "A file changed",
+        "tab_normal": "One check passed",
+        "tab_full": "Both checks passed",
+        "tab_explain": "An append failed",
+        "case_label": "The question",
+        "original_label": "Original reply",
+        "conditions": "Read the release conditions",
+        "method": "Run details & reproduction",
+        "replay_label": "Run this case locally",
+        "principles_title": "A small file. A clear expectation.",
+        "principles_description": "The four lines ask for a working relationship you can check: a direct answer, a concrete result, and an honest account of the work.",
+        "principle_one": "Answer the question at hand.",
+        "principle_two": "Lead with the result or blocker.",
+        "principle_three": "Report actions, checks, and unknowns.",
+        "principle_four": "Keep the user’s requirements and project rules.",
+        "principle_note": "English explanation. The installable rules below are the original Chinese text.",
+        "setup_title": "Four lines. Your next conversation.",
+        "setup_subtitle": "Add the block to your project instructions, then test it on a real question in a fresh Codex session.",
+        "copy_rules": "Copy the four lines",
+        "copy_prompt": "Copy the question",
+        "copied": "Copied",
+        "copy_failure": "Copy unavailable. The text is selected; copy it manually.",
+        "install_label": "Append to your project instruction file",
+        "install_note": "Keep the markers. Add the block once. Preserve your existing instructions.",
+        "step_try": "Try a question",
+        "step_install": "Add the rules",
+        "step_verify": "Check a fresh session",
+        "step_remove": "Remove when you want",
+        "source_title": "Everything behind the replies.",
+        "source_description": "Read the original records, rerun the local fixtures, or share a case of your own.",
+        "source_replay": "Reproduce the evidence",
+        "source_replay_note": "Git diff, CSV downloads, and receiver readback.",
+        "source_records": "Read the study notes",
+        "source_records_note": "Scenario details and historical Codex results.",
+        "source_feedback": "Share a case",
+        "source_feedback_note": "A question, the expected next step, and what happened.",
+        "footer_description": "Straight answers for the work in front of you.",
+        "back_top": "Back to top",
     },
     "zh": {
         "language": "zh-CN",
@@ -81,6 +134,59 @@ COPY = {
         "setup_verify": "从同一目录开新会话。问手头真实的 diff 改了哪个文件，再用 diff 核对首答。指令来源仍不清楚时，问 Codex 当前加载了哪些文件。",
         "setup_remove": "删除带标记的片段，用保存的原文核对差异，保留期间的其他编辑。再开一个新会话。",
         "human_status": "这是 Codex 实跑回放。真人效果尚未验证。",
+        "hero_line_one": "问到哪儿，",
+        "hero_line_two": "就答到哪儿。",
+        "hero_description": "给你的编码 Agent 四行规则。先答眼前的问题，再说清结果、检查和未知。",
+        "hero_tag": "给 Codex 的开源指令",
+        "hero_action": "用上这四行",
+        "hero_secondary": "看真实回放",
+        "hero_note": "纯文本，放在项目里，随时可改。",
+        "recorded": "Codex 实跑回放",
+        "matched": "同一道题，同一份证据",
+        "hero_caption": "两份回答都与 Git diff 一致。完整记录在下面。",
+        "nav_demo": "真实回放",
+        "nav_rules": "四行规则",
+        "nav_source": "查看来源",
+        "demo_title": "回答与证据，放在一起看。",
+        "demo_description": "从改动一个标题，到判断能否发布。选一个场景，看看两次会话具体说了什么。",
+        "tab_changed": "改了哪个文件",
+        "tab_normal": "只验普通下载",
+        "tab_full": "两项下载通过",
+        "tab_explain": "追加为什么失败",
+        "case_label": "当时的问题",
+        "original_label": "原始首答",
+        "conditions": "查看发布条件",
+        "method": "运行条件与复跑",
+        "replay_label": "在本地复跑这个案例",
+        "principles_title": "规则很短，要求很清楚。",
+        "principles_description": "把期待写进项目：问什么先答什么，交付有结果，检查有依据。四行全文如下。",
+        "principle_one": "直接回答用户当下的问题。",
+        "principle_two": "需要交付时，先给结果或具体阻塞。",
+        "principle_three": "据实报告你做过的操作、检查和重要未知。",
+        "principle_four": "保留用户要求和项目规则，按需要说明理由。",
+        "principle_note": "四行原文。复制时附带上下标记，方便以后撤回。",
+        "setup_title": "下一次对话，就从这四行开始。",
+        "setup_subtitle": "合入项目指令，再开一个新 Codex 会话，用手头真实的问题检查效果。",
+        "copy_rules": "复制四行规则",
+        "copy_prompt": "复制试用问题",
+        "copied": "已复制",
+        "copy_failure": "自动复制不可用，已选中文字，请手动复制。",
+        "install_label": "追加到项目实际使用的指令文件",
+        "install_note": "保留上下标记，只追加一次，保留已有项目指令。",
+        "step_try": "先试一道题",
+        "step_install": "合入项目指令",
+        "step_verify": "开新会话核对",
+        "step_remove": "需要时撤回",
+        "source_title": "每份回答，都能找到来处。",
+        "source_description": "读原始记录，复跑本地夹具，也可以带着你自己的案例来。",
+        "source_replay": "复跑原始证据",
+        "source_replay_note": "Git diff、CSV 下载与接收端读回。",
+        "source_records": "阅读实验记录",
+        "source_records_note": "场景说明与历史 Codex 结果。",
+        "source_feedback": "提供一个案例",
+        "source_feedback_note": "你问了什么，期待什么，实际发生了什么。",
+        "footer_description": "把话说在眼前这件事上。",
+        "back_top": "回到顶部",
     },
 }
 
@@ -90,7 +196,7 @@ def render_reply(answer, lang, copy):
     original = answer["original"]
     translated = answer["language"].split("-")[0] != lang
     visible = answer[lang] if translated else original
-    translation_label = f'<span>{copy["translated"]}</span>' if translated else ""
+    translation_label = copy["translated"] if translated else copy["original_label"]
     exact_reply = (
         f'<details class="original"><summary>{copy["original"]}</summary>'
         f'<pre class="answer-text" lang="{escape(answer["language"])}">{escape(original)}</pre></details>'
@@ -99,8 +205,9 @@ def render_reply(answer, lang, copy):
     style = "reply" if condition == "baseline" else "reply reply-rule"
     return (
         f'<figure class="{style}"><figcaption><strong>{copy[condition]}</strong>'
-        f'<span>{escape(answer["run"])}</span>{translation_label}</figcaption>'
-        f'<pre class="answer-text">{escape(visible)}</pre>{exact_reply}</figure>'
+        f'<span class="reply-kind">{translation_label}</span></figcaption>'
+        f'<pre class="answer-text">{escape(visible)}</pre>{exact_reply}'
+        f'<div class="run-id">run <code>{escape(answer["run"])}</code></div></figure>'
     )
 
 
@@ -108,34 +215,66 @@ def render_evidence(evidence, lang, copy, comparison):
     excerpt = escape(evidence.get("text") or "")
     evidence_file = evidence.get("href")
     file_link = f'<a href="{escape(evidence_file)}">{copy["file"]}</a>' if evidence_file else ""
-    content = f'<pre class="evidence-text">{excerpt}</pre>' if excerpt else ""
+    if excerpt.startswith("diff --git"):
+        lines = []
+        for line in evidence["text"].splitlines():
+            style = "diff-add" if line.startswith("+") else "diff-remove" if line.startswith("-") else "diff-context"
+            lines.append(f'<span class="{style}">{escape(line)}</span>')
+        content = '<pre class="evidence-text diff">' + "\n".join(lines) + '</pre>'
+    else:
+        content = f'<pre class="evidence-text">{excerpt}</pre>' if excerpt else ""
+    conditions = evidence.get("conditions_href")
+    conditions_link = f'<a href="{escape(conditions)}">{copy["conditions"]}</a>' if conditions else ""
     conclusion = f'<p class="comparison">{escape(comparison)}</p>' if comparison else ""
     return (
-        f'<details class="proof"><summary>{copy["evidence"]}</summary>'
-        f'<p>{escape(evidence[lang])}</p>{content}<div class="evidence-links">'
-        f'{file_link}<a href="{REPO}replay/README.md">{copy["reproduce"]}</a></div>{conclusion}</details>'
+        f'<details class="proof"><summary><span class="proof-symbol" aria-hidden="true">≡</span>{copy["evidence"]}</summary>'
+        f'<div class="proof-body"><p>{escape(evidence[lang])}</p>{content}<div class="evidence-links">'
+        f'{file_link}{conditions_link}<a href="{REPO}replay/README.md">{copy["reproduce"]}</a></div>{conclusion}</div></details>'
     )
 
 
 def render_case(case, lang, copy):
     case_id = case["id"]
-    first = case_id == "changed-file"
-    heading = "h3" if case_id.startswith("ship-") else "h2"
     before, after = (render_reply(answer, lang, copy) for answer in case["answers"])
-    opening_reply = before if first else ""
     comparison = case.get("comparison", {}).get(lang)
     decision = f'<p class="decision">{copy["decision"]}</p>' if case_id.startswith("ship-") else ""
-    style = "case case-lead" if first else "case"
+    method = case["method"]
     return (
-        f'<article class="{style}" id="{case_id}" aria-labelledby="{case_id}-title">'
-        f'<header class="case-heading"><{heading} id="{case_id}-title">'
-        f'{escape(case["question"][lang])}</{heading}>'
+        f'<article class="case" id="{case_id}" data-case-panel aria-labelledby="{case_id}-title">'
+        f'<header class="case-heading"><div><p class="case-label">{copy["case_label"]}</p>'
+        f'<h3 id="{case_id}-title">{escape(case["question"][lang])}</h3></div>'
         f'<a class="permalink" href="#{case_id}">{copy["permalink"]}</a></header>'
-        f'<p class="context">{escape(case["context"][lang])}</p>{opening_reply}'
-        f'<details class="reveal"><summary class="action">{copy["see"]}</summary>'
-        f'<div class="reveal-content">{"" if first else before}{after}{decision}'
-        f'{render_evidence(case["evidence"], lang, copy, comparison)}</div></details>'
-        f'<p class="host">{escape(case["host"])}</p></article>'
+        f'<p class="context">{escape(case["context"][lang])}</p>'
+        f'<div class="reply-grid">{before}{after}</div>{decision}'
+        f'{render_evidence(case["evidence"], lang, copy, comparison)}'
+        f'<div class="case-footer"><p class="host">{escape(case["host"])} / {copy["matched"]}</p>'
+        f'<details class="method"><summary>{copy["method"]}</summary><div class="method-body">'
+        f'<p><code>{escape(method["requested_model"])}</code> / {escape(method["effort"])} / {escape(method["sandbox"])}</p>'
+        f'<p>{copy["replay_label"]}</p><pre>{escape(case["replay"])}</pre>'
+        f'<p>rules SHA-256</p><code class="hash">{escape(method["four_lines_sha256"])}</code>'
+        '</div></details></div></article>'
+    )
+
+
+def render_hero(case, lang, copy):
+    """Use complete source replies, never promotional rewrites of the evidence."""
+    replies = []
+    for answer in case["answers"]:
+        condition = answer["condition"]
+        formatted = re.sub(r"`([^`]+)`", r"<code>\1</code>", escape(answer[lang]))
+        replies.append(
+            f'<div class="hero-reply hero-{condition}"><span class="hero-reply-label">{copy[condition]}</span>'
+            f'<p>{formatted}</p></div>'
+        )
+    translation = copy["translated"] if lang == "en" else copy["original_label"]
+    return (
+        f'<div class="replay-stage"><div class="stage-top"><span class="record-dot" aria-hidden="true"></span>'
+        f'<span>{copy["recorded"]}</span><span>{translation}</span></div>'
+        f'<div class="stage-question"><span aria-hidden="true">↳</span>{escape(case["question"][lang])}</div>'
+        f'<div class="hero-replies">{"".join(replies)}</div>'
+        f'<a class="stage-evidence" href="#changed-file"><span class="file-icon" aria-hidden="true">±</span>'
+        f'<span><code>src/report-title.mjs</code><small>{copy["evidence"]}</small></span>'
+        '<span class="diff-count" aria-hidden="true">+1 −1</span></a></div>'
     )
 
 
@@ -198,11 +337,11 @@ def build(check=False):
             raise ValueError(f'{case["id"]}: evidence file is missing')
     rule = (ROOT / "rules/four-lines.md").read_text(encoding="utf-8")
     for lang, copy in COPY.items():
-        lead, normal, full, explain = (render_case(case, lang, copy) for case in cases)
+        rendered_cases = "\n".join(render_case(case, lang, copy) for case in cases)
         html = template.substitute(
             {field: escape(value) for field, value in copy.items()},
             **setup_blocks(copy["setup_guide"], rule),
-            lead_case=lead, ship_cases=f"{normal}\n{full}", explain_case=explain,
+            cases=rendered_cases, hero=render_hero(cases[0], lang, copy),
         ).encode()
         write_or_check(DOCS / copy["page"], html, check)
     replay = render_markdown(cases)
